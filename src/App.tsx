@@ -1,28 +1,32 @@
 import { useRef } from 'react'
-import { LazyMotion, MotionConfig } from 'motion/react'
+import { AnimatePresence, LazyMotion, MotionConfig } from 'motion/react'
+import * as m from 'motion/react-m'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { AppProvider, useApp } from './state'
+import { RouterProvider, useRouter, type Route } from './lib/router'
 import { Banner } from './components/Banner'
 import { Hero } from './components/Hero'
+import { PageHero } from './components/PageHero'
 import { QuickStrip } from './components/QuickStrip'
 import { Featured } from './components/Featured'
+import { RegistryTeaser } from './components/RegistryTeaser'
 import { Directory } from './components/Directory'
 import { About } from './components/About'
 import { Footer } from './components/Footer'
 import { CommandBar } from './components/CommandBar'
 import { useGlobalShortcuts } from './lib/useGlobalShortcuts'
 import { FloatingSearch, Toasts } from './components/Overlays'
+import { EASE_OUT } from './lib/motion'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 const loadFeatures = () => import('./lib/motionFeatures').then((mod) => mod.default)
 
-function Page() {
+function RouteView({ route }: { route: Route }) {
   const { t } = useApp()
-  const main = useRef<HTMLElement>(null)
-  useGlobalShortcuts()
+  const ref = useRef<HTMLDivElement>(null)
 
   useGSAP(
     () => {
@@ -36,40 +40,85 @@ function Page() {
           start: 'top 88%',
           once: true,
           onEnter: (els) =>
-            gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'power4.out', stagger: 0.08, overwrite: true, clearProps: 'transform' }),
+            gsap.to(els, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.07, overwrite: true, clearProps: 'transform' }),
         })
       })
       return () => mm.revert()
     },
-    { scope: main },
+    { scope: ref },
   )
 
   return (
+    <div ref={ref}>
+      {route === '/' && (
+        <>
+          <Hero />
+          <QuickStrip />
+          <Featured />
+          <RegistryTeaser />
+        </>
+      )}
+      {route === '/registry' && (
+        <>
+          <PageHero title={t('registry')} sub={t('registryPageSub')} />
+          <Directory standalone />
+        </>
+      )}
+      {route === '/method' && (
+        <>
+          <PageHero title={t('howTitle')} sub={t('howPageSub')} />
+          <About standalone />
+        </>
+      )}
+      <FloatingSearch />
+    </div>
+  )
+}
+
+function Page() {
+  const { t } = useApp()
+  const { route } = useRouter()
+  useGlobalShortcuts()
+
+  const settle = () => {
+    const target = window.location.hash ? document.getElementById('directory') : null
+    if (target) target.scrollIntoView({ behavior: 'instant' })
+    else window.scrollTo({ top: 0, behavior: 'instant' })
+    ScrollTrigger.refresh()
+  }
+
+  return (
     <>
-      <a className="skip-link" href="#directory">{t('skip')}</a>
+      <a className="skip-link" href="#main">{t('skip')}</a>
       <Banner />
-      <main ref={main}>
-        <Hero />
-        <QuickStrip />
-        <Featured />
-        <Directory />
-        <About />
+      <main id="main" tabIndex={-1}>
+        <AnimatePresence mode="wait" initial={false} onExitComplete={settle}>
+          <m.div
+            key={route}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0, transition: { duration: 0.38, ease: EASE_OUT } }}
+            exit={{ opacity: 0, transition: { duration: 0.14 } }}
+          >
+            <RouteView route={route} />
+          </m.div>
+        </AnimatePresence>
       </main>
       <Footer />
-      <FloatingSearch />
       <CommandBar />
       <Toasts />
     </>
   )
 }
 
-export default function App({ hydrating = false }: { hydrating?: boolean }) {
+export default function App({ hydrating = false, route }: { hydrating?: boolean; route?: Route }) {
   return (
     <LazyMotion features={loadFeatures} strict>
       <MotionConfig reducedMotion="user">
-        <AppProvider hydrating={hydrating}>
-          <Page />
-        </AppProvider>
+        <RouterProvider initial={route}>
+          <AppProvider hydrating={hydrating}>
+            <Page />
+          </AppProvider>
+        </RouterProvider>
       </MotionConfig>
     </LazyMotion>
   )

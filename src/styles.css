@@ -945,6 +945,90 @@ kbd {
   font-weight: 600;
 }
 
+/* ---------- Inner pages ---------- */
+
+.hero-panel.page-panel {
+  min-height: 0;
+}
+
+.page-hero-inner {
+  padding: clamp(36px, 6vw, 72px) var(--page-pad) clamp(48px, 7vw, 88px);
+  text-align: center;
+}
+
+.page-hero-inner .section-sub {
+  max-width: 34ch;
+  margin-inline: auto;
+}
+
+.section.standalone {
+  padding-top: clamp(40px, 5vw, 64px);
+}
+
+/* ---------- Registry teaser ---------- */
+
+.teaser {
+  max-width: var(--narrow);
+}
+
+.teaser-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(40px, 6vw, 64px) clamp(24px, 5vw, 48px);
+  border-radius: var(--r-xl);
+  background: var(--panel);
+}
+
+.teaser-cats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 28px 0 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.teaser-cats a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px 10px 16px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: box-shadow 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+
+.teaser-cats a:hover {
+  box-shadow: inset 0 0 0 1px var(--primary);
+  transform: translateY(-1px);
+}
+
+.teaser-count {
+  min-width: 26px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.teaser-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px 28px;
+}
+
 /* ---------- Quick strip ---------- */
 
 .task-strip {

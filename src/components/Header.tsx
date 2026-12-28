@@ -7,15 +7,16 @@ import { Icon, type IconName } from './Icons'
 import { spring } from '../lib/motion'
 import type { Lang } from '../i18n'
 import { useModKey } from '../lib/platform'
+import { Link, useRouter } from '../lib/router'
 
 export function Logo() {
   return (
-    <a className="logo" href="#top" aria-label="Nepali Registry home">
+    <Link className="logo" href="/" aria-label="Nepali Registry home">
       <img className="logo-mark" src="/logo.webp" width={32} height={32} alt="" />
       <span className="logo-word">
         Nepali <span>Registry</span>
       </span>
-    </a>
+    </Link>
   )
 }
 
@@ -159,6 +160,7 @@ function Segmented<T extends string>({
 function MenuPanel({ onClose }: { onClose: () => void }) {
   const { t, theme, setTheme, lang, setLang, setPaletteOpen } = useApp()
   const modKey = useModKey()
+  const { route, navigate } = useRouter()
   const ref = useRef<HTMLDivElement>(null)
   useFocusTrap(ref, true, onClose)
 
@@ -167,10 +169,10 @@ function MenuPanel({ onClose }: { onClose: () => void }) {
   }, [])
 
   const links: Array<[string, string]> = [
-    ['#top', t('navHome')],
-    ['#directory', t('navDirectory')],
-    ['#directory?bookmarked', t('navBookmarks')],
-    ['#how', t('navHow')],
+    ['/', t('navHome')],
+    ['/registry', t('navDirectory')],
+    ['/registry#bookmarked', t('navBookmarks')],
+    ['/method', t('navHow')],
   ]
 
   return (
@@ -228,13 +230,16 @@ function MenuPanel({ onClose }: { onClose: () => void }) {
           {links.map(([href, label], i) => (
             <m.a
               key={href}
-              href={href.split('?')[0]}
+              href={href}
+              aria-current={href === route ? 'page' : undefined}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ ...spring.snappy, delay: 0.03 + i * 0.03 }}
-              onClick={() => {
-                if (href.endsWith('?bookmarked')) window.dispatchEvent(new CustomEvent('nr:tab', { detail: 'bookmarked' }))
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+                e.preventDefault()
                 onClose()
+                navigate(href)
               }}
             >
               {label}

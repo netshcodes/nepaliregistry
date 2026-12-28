@@ -3,11 +3,11 @@ import { Icon } from './Icons'
 
 const SEALS = ['IRD', 'PSC', 'DoTM', 'NRB', 'ECN', 'SC', 'DoI', 'OAG', 'CIAA']
 
-export function About() {
+export function About({ standalone = false }: { standalone?: boolean }) {
   const { t } = useApp()
   return (
-    <section className="section about" id="how" aria-labelledby="how-title">
-      <h2 id="how-title" className="display-md center" data-reveal>{t('howTitle')}</h2>
+    <section className={`section about${standalone ? ' standalone' : ''}`} id="how" aria-labelledby={standalone ? 'page-title' : 'how-title'}>
+      {!standalone && <h2 id="how-title" className="display-md center" data-reveal>{t('howTitle')}</h2>}
 
       <div className="about-row" data-reveal>
         <div className="about-art art-seals" aria-hidden="true">

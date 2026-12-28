@@ -11,7 +11,7 @@ import { EASE_OUT, spring } from '../lib/motion'
 type Tab = 'all' | Category | 'bookmarked'
 const TABS: Tab[] = ['all', 'ministry', 'service', 'constitutional', 'province', 'bookmarked']
 
-export function Directory() {
+export function Directory({ standalone = false }: { standalone?: boolean }) {
   const { t, lang, bookmarks, index } = useApp()
   const [tab, setTab] = useState<Tab>('all')
   const [filter, setFilter] = useState('')
@@ -20,8 +20,19 @@ export function Directory() {
 
   useEffect(() => {
     const onTab = (e: Event) => setTab((e as CustomEvent<Tab>).detail)
+    const fromHash = () => {
+      const hash = window.location.hash.slice(1) as Tab
+      if (!TABS.includes(hash)) return
+      setTab(hash)
+      document.getElementById('directory')?.scrollIntoView({ behavior: 'smooth' })
+    }
+    fromHash()
     window.addEventListener('nr:tab', onTab)
-    return () => window.removeEventListener('nr:tab', onTab)
+    window.addEventListener('hashchange', fromHash)
+    return () => {
+      window.removeEventListener('nr:tab', onTab)
+      window.removeEventListener('hashchange', fromHash)
+    }
   }, [])
 
   const filtered = useMemo(() => {
@@ -62,13 +73,15 @@ export function Directory() {
   }
 
   return (
-    <section className="section directory" id="directory" aria-labelledby="dir-title">
-      <div className="section-head" data-reveal>
-        <h2 id="dir-title" className="display-md">{t('registry')}</h2>
-        <p className="section-sub">
-          <strong>{num(portals.length, lang)}</strong> {t('registrySub')}
-        </p>
-      </div>
+    <section className={`section directory${standalone ? ' standalone' : ''}`} id="directory" aria-labelledby={standalone ? 'page-title' : 'dir-title'}>
+      {!standalone && (
+        <div className="section-head" data-reveal>
+          <h2 id="dir-title" className="display-md">{t('registry')}</h2>
+          <p className="section-sub">
+            <strong>{num(portals.length, lang)}</strong> {t('registrySub')}
+          </p>
+        </div>
+      )}
 
       <div className="dir-controls">
         <div className="tabs" role="tablist" aria-label={t('navDirectory')}>

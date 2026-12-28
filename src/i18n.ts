@@ -52,9 +52,9 @@ const dict = {
   language: { en: 'Language', ne: 'भाषा' },
   navHome: { en: 'Home', ne: 'गृहपृष्ठ' },
   navTasks: { en: 'I need to…', ne: 'मलाई चाहिएको…' },
-  navDirectory: { en: 'Directory', ne: 'निर्देशिका' },
+  navDirectory: { en: 'Registry', ne: 'दर्ता' },
   navBookmarks: { en: 'Bookmarks', ne: 'बुकमार्क' },
-  navHow: { en: 'How it works', ne: 'कसरी काम गर्छ' },
+  navHow: { en: 'Method', ne: 'विधि' },
   navSearch: { en: 'Search', ne: 'खोज' },
   shortcuts: { en: 'Shortcuts', ne: 'सर्टकट' },
   scSearch: { en: 'Search', ne: 'खोज' },
@@ -90,7 +90,13 @@ const dict = {
   footStatus: { en: 'live', ne: 'प्रत्यक्ष' },
   footDns: { en: 'DNS-verified', ne: 'DNS-प्रमाणित' },
   source: { en: 'Source code', ne: 'स्रोत कोड' },
-  skip: { en: 'Skip to directory', ne: 'निर्देशिकामा जानुहोस्' },
+  skip: { en: 'Skip to content', ne: 'सामग्रीमा जानुहोस्' },
+  registryPageSub: {
+    en: 'Every official .gov.np portal, by category. Filter, bookmark and copy any address.',
+    ne: 'सबै आधिकारिक .gov.np पोर्टल, वर्गअनुसार। छान्नुहोस्, बुकमार्क गर्नुहोस् र ठेगाना कपी गर्नुहोस्।',
+  },
+  howPageSub: { en: 'How every address is found, checked and kept honest.', ne: 'हरेक ठेगाना कसरी भेटिन्छ, जाँचिन्छ र इमानदार राखिन्छ।' },
+  openRegistry: { en: 'Open the registry', ne: 'दर्ता खोल्नुहोस्' },
 } as const
 
 export type Key = keyof typeof dict

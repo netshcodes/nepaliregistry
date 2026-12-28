@@ -5,6 +5,7 @@ import { useApp } from '../state'
 import { portals } from '../data/portals'
 import { num } from '../i18n'
 import { Icon } from './Icons'
+import { Link } from '../lib/router'
 
 const WORD = 'Nepali Registry'
 
@@ -60,7 +61,8 @@ export function Footer() {
         <p className="foot-right">{t('footRight')}</p>
       </div>
       <div className="foot-links">
-        <a href="#how">{t('navHow')}</a>
+        <Link href="/registry">{t('navDirectory')}</Link>
+        <Link href="/method">{t('navHow')}</Link>
         <a href="https://github.com/netshcodes/nepaliregistry" target="_blank" rel="noopener noreferrer">
           <Icon name="github" size={15} /> {t('source')}
         </a>
