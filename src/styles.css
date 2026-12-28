@@ -480,6 +480,20 @@ kbd {
   border-radius: 8px;
 }
 
+.logo-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 4px 12px -6px rgb(0 12 31 / 0.5);
+  transition: transform 0.5s var(--ease-out);
+}
+
+.logo:hover .logo-mark {
+  transform: rotate(-6deg);
+}
+
 .logo-word {
   font-family: var(--font-serif);
   font-size: 22px;

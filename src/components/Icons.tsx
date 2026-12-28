@@ -45,15 +45,3 @@ export function Icon({ name, size = 20, ...rest }: { name: IconName; size?: numb
     </svg>
   )
 }
-
-/** Simplified Nepal flag: two stacked pennants with a crimson field and blue border. */
-export function NepalFlag({ size = 22 }: { size?: number }) {
-  return (
-    <svg width={size * 0.82} height={size} viewBox="0 0 82 100" aria-hidden="true" focusable="false">
-      <path d="M4 2 L78 46 L30 46 L78 98 L4 98 Z" fill="#003893" />
-      <path d="M11 13 L60 40 L15 40 L61 91 L11 91 Z" fill="#DC143C" />
-      <path d="M17 31 a9 9 0 0 0 18 0 a9 6 0 0 1 -18 0Z" fill="#fff" />
-      <circle cx="26" cy="72" r="7" fill="#fff" />
-    </svg>
-  )
-}

@@ -3,7 +3,7 @@ import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import { useApp, type ThemePref } from '../state'
 import { useFocusTrap } from '../lib/useFocusTrap'
-import { Icon, NepalFlag, type IconName } from './Icons'
+import { Icon, type IconName } from './Icons'
 import { spring } from '../lib/motion'
 import type { Lang } from '../i18n'
 import { useModKey } from '../lib/platform'
@@ -11,7 +11,7 @@ import { useModKey } from '../lib/platform'
 export function Logo() {
   return (
     <a className="logo" href="#top" aria-label="Nepali Registry home">
-      <NepalFlag size={24} />
+      <img className="logo-mark" src="/logo.webp" width={32} height={32} alt="" />
       <span className="logo-word">
         Nepali <span>Registry</span>
       </span>
