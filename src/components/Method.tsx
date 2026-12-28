@@ -58,15 +58,15 @@ export function Method() {
             {items.map((item) => (
               <motion.li
                 key={item.label}
-                initial={reduce ? false : { opacity: 0.25, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={reduce ? false : { y: 48 }}
+                whileInView={{ y: 0 }}
                 viewport={{ amount: 0.5 }}
                 transition={{ type: 'spring', stiffness: 110, damping: 22 }}
                 className="flex min-h-[46vh] flex-col justify-center border-t border-snow/10 py-12 first:border-t-0 first:pt-0 lg:min-h-[62vh]"
               >
                 <p className="flex items-baseline gap-3 font-display leading-none">
                   <span className="text-[clamp(84px,11vw,168px)] tracking-[-0.04em] text-snow">{item.stat}</span>
-                  {item.of && <span className="text-[clamp(32px,3.6vw,56px)] text-snow/35">/ {item.of}</span>}
+                  {item.of && <span className="text-[clamp(32px,3.6vw,56px)] text-snow/55">/ {item.of}</span>}
                   <span className="ml-2 font-mono text-[12px] uppercase tracking-[0.2em] text-[#d9bd85]">{item.label}</span>
                 </p>
                 <h3 className="mt-6 flex items-center gap-3 text-[20px] font-semibold text-snow">

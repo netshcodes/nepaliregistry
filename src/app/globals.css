@@ -226,8 +226,8 @@ html:lang(ne) .eyebrow {
   }
 
   .seal-stamp {
-    animation: seal-stamp 1.1s var(--ease-out-expo) both;
-    animation-delay: 0.7s;
+    animation: seal-stamp 1.3s var(--ease-out-expo) both;
+    animation-delay: 0.2s;
   }
 
   .seal-spin {
@@ -256,9 +256,10 @@ html:lang(ne) .eyebrow {
   }
 }
 
+/* Never start at zero: Chrome skips fully transparent text as an LCP candidate until it appears. */
 @keyframes fade-up {
   from {
-    opacity: 0;
+    opacity: 0.08;
     transform: translateY(16px);
   }
 }
@@ -278,8 +279,7 @@ html:lang(ne) .eyebrow {
 
 @keyframes seal-stamp {
   from {
-    opacity: 0;
-    transform: scale(1.35) rotate(-24deg);
+    transform: scale(1.3) rotate(-24deg);
   }
 }
 

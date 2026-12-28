@@ -11,7 +11,7 @@ export function Seal({ live, total, caption, className = '' }: { live: string; t
       <g className="seal-spin">
         <circle cx="100" cy="100" r="97" fill="none" stroke="#b8924a" strokeWidth="1.2" />
         <circle cx="100" cy="100" r="92" fill="none" stroke="#b8924a" strokeOpacity="0.5" strokeWidth="0.8" strokeDasharray="1.5 3.2" />
-        <text fill="#d9bd85" fontSize="11.5" fontFamily="var(--font-mono)">
+        <text fill="#d9bd85" fontSize="14" fontFamily="var(--font-display)">
           <textPath href={`#${id}`} textLength="492" lengthAdjust="spacing">
             VERIFIED · .GOV.NP · <tspan fontFamily="var(--font-deva-display)" fontSize="13">प्रमाणित</tspan> · VERIFIED · .GOV.NP ·{' '}
             <tspan fontFamily="var(--font-deva-display)" fontSize="13">प्रमाणित</tspan> ·
