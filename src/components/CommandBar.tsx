@@ -147,8 +147,8 @@ function Palette({ onClose }: { onClose: () => void }) {
             autoCorrect="off"
             spellCheck={false}
           />
-          <button type="button" className="kbd-btn" onClick={onClose} aria-label={t('close')}>
-            Esc
+          <button type="button" className="kbd-btn" onClick={onClose}>
+            Esc<span className="sr-only">, {t('close')}</span>
           </button>
         </div>
 
@@ -188,10 +188,9 @@ function Palette({ onClose }: { onClose: () => void }) {
                     </span>
                     <span className="palette-cat">{categoryLabel[p.category].short[lang]}</span>
                     {bookmarks.has(p.id) && <Icon name="bookmark" size={16} className="palette-bm" aria-label={t('bookmarked')} />}
-                    <button
-                      type="button"
+                    {/* Pointer shortcut only; keyboard users have Ctrl/⌘ + Enter, and an option can't hold a control. */}
+                    <span
                       className="palette-show"
-                      tabIndex={-1}
                       aria-hidden="true"
                       title={t('showInRegistry')}
                       onClick={(e) => {
@@ -200,7 +199,7 @@ function Palette({ onClose }: { onClose: () => void }) {
                       }}
                     >
                       <Icon name="list" size={17} />
-                    </button>
+                    </span>
                     <Icon name="arrowUpRight" size={18} className="palette-go" />
                   </li>
                 )

@@ -2601,6 +2601,7 @@ h1.stack {
   display: grid;
   place-items: center;
   flex: none;
+  cursor: pointer;
   width: 36px;
   height: 36px;
   border-radius: 10px;
