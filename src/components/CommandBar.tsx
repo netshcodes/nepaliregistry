@@ -3,8 +3,9 @@ import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import { useApp } from '../state'
 import { useFocusTrap } from '../lib/useFocusTrap'
-import { highlightRanges, search } from '../lib/fuzzy'
+import { highlightRanges, search, searchServices } from '../lib/fuzzy'
 import { hostOf, portalById, type Portal } from '../data/portals'
+import type { Service } from '../data/services'
 import { quickPortalIds } from '../data/tasks'
 import { categoryLabel, num } from '../i18n'
 import { useModKey } from '../lib/platform'
@@ -32,7 +33,7 @@ export function CommandBar() {
 }
 
 function Palette({ onClose }: { onClose: () => void }) {
-  const { t, lang, index, paletteSeed, bookmarks, toggleBookmark, copyUrl } = useApp()
+  const { t, lang, index, serviceIndex, paletteSeed, bookmarks, toggleBookmark, copyUrl } = useApp()
   const { navigate } = useRouter()
   const modKey = useModKey()
   const [query, setQuery] = useState(paletteSeed)
@@ -55,14 +56,20 @@ function Palette({ onClose }: { onClose: () => void }) {
     }
   }, [])
 
-  const items: Portal[] = useMemo(() => {
+  type Item = { kind: 'service'; service: Service } | { kind: 'portal'; portal: Portal }
+  const items: Item[] = useMemo(() => {
     if (!query.trim()) {
       const fromTasks = quickPortalIds.map((id) => portalById.get(id)!)
       const marked = [...bookmarks].map((id) => portalById.get(id)).filter((p): p is Portal => !!p && !fromTasks.includes(p))
-      return [...marked, ...fromTasks]
+      return [...marked, ...fromTasks].map((portal) => ({ kind: 'portal' as const, portal }))
     }
-    return search(index, query, 12).map((hit) => hit.portal)
-  }, [query, index, bookmarks])
+    // Services first, then the offices: the application page is what most searches are for.
+    const svc = searchServices(serviceIndex, query, 4).map((h) => ({ kind: 'service' as const, service: h.service }))
+    const lead = svc.map((x) => portalById.get(x.service.office)).filter((p): p is Portal => !!p)
+    const matched = search(index, query, 12).map((hit) => hit.portal)
+    const offices = [...new Set([...lead, ...matched])].slice(0, 12 - svc.length).map((portal) => ({ kind: 'portal' as const, portal }))
+    return [...svc, ...offices]
+  }, [query, index, serviceIndex, bookmarks])
 
   useEffect(() => {
     listRef.current?.querySelector<HTMLElement>(`[data-index="${active}"]`)?.scrollIntoView({ block: 'nearest' })
@@ -73,10 +80,18 @@ function Palette({ onClose }: { onClose: () => void }) {
     onClose()
   }
 
+  const openItem = (item: Item) => {
+    if (item.kind === 'portal') return openPortal(item.portal)
+    window.open(item.service.url, '_blank', 'noopener,noreferrer')
+    onClose()
+  }
+
   const showInRegistry = (p: Portal) => {
     onClose()
     navigate(`/#portal-${p.id}`)
   }
+
+  const showItem = (item: Item) => showInRegistry(item.kind === 'portal' ? item.portal : portalById.get(item.service.office)!)
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (!items.length) return
@@ -90,12 +105,13 @@ function Palette({ onClose }: { onClose: () => void }) {
       setActive(0)
     } else if (e.key === 'Enter') {
       e.preventDefault()
-      const p = items[active]
-      if (!p) return
-      if (e.metaKey || e.ctrlKey) showInRegistry(p)
-      else if (e.shiftKey) copyUrl(p)
-      else if (e.altKey) toggleBookmark(p)
-      else openPortal(p)
+      const item = items[active]
+      if (!item) return
+      if (e.metaKey || e.ctrlKey) showItem(item)
+      else if (item.kind === 'service') openItem(item)
+      else if (e.shiftKey) copyUrl(item.portal)
+      else if (e.altKey) toggleBookmark(item.portal)
+      else openPortal(item.portal)
     }
   }
 
@@ -161,33 +177,39 @@ function Palette({ onClose }: { onClose: () => void }) {
             <p className="palette-empty">{t('noResults')}</p>
           ) : (
             <ul ref={listRef} id={listId} role="listbox" aria-label={heading} className="palette-list">
-              {items.map((p, i) => {
-                const primary = lang === 'ne' ? p.nameNe : p.nameEn
-                const secondary = lang === 'ne' ? p.nameEn : p.nameNe
+              {items.map((item, i) => {
+                const p = item.kind === 'portal' ? item.portal : null
+                const svc = item.kind === 'service' ? item.service : null
+                const office = svc ? portalById.get(svc.office) : null
+                const primary = svc ? (lang === 'ne' ? svc.nameNe : svc.nameEn) : lang === 'ne' ? p!.nameNe : p!.nameEn
+                const secondary = svc
+                  ? `${t('handledBy')} ${office ? (lang === 'ne' ? office.nameNe : office.nameEn) : ''}`
+                  : lang === 'ne' ? p!.nameEn : p!.nameNe
+                const url = svc ? svc.url : p!.url
                 return (
                   <li
-                    key={p.id}
+                    key={svc ? `svc-${svc.id}` : p!.id}
                     id={optionId(i)}
                     data-index={i}
                     role="option"
                     aria-selected={i === active}
                     className="palette-item"
                     onMouseMove={() => i !== active && setActive(i)}
-                    onClick={() => openPortal(p)}
+                    onClick={() => openItem(item)}
                   >
                     {i === active && <m.span layoutId="palette-active" className="palette-active" transition={spring.snappy} />}
-                    <span className={`cat-dot cat-${p.category}`} aria-hidden="true" />
+                    <span className={`cat-dot ${svc ? 'cat-service' : `cat-${p!.category}`}`} aria-hidden="true" />
                     <span className="palette-text">
                       <span className={`palette-name ${lang === 'ne' ? 'ne' : ''}`}>
                         {lang === 'ne' ? primary : <Highlight text={primary} query={query} />}
                       </span>
                       <span className="palette-meta">
-                        <span className={lang === 'ne' ? '' : 'ne'}>{secondary}</span>
-                        <span className="palette-host">{hostOf(p.url)}</span>
+                        <span className={!svc && lang !== 'ne' ? 'ne' : undefined}>{secondary}</span>
+                        <span className="palette-host">{hostOf(url)}</span>
                       </span>
                     </span>
-                    <span className="palette-cat">{categoryLabel[p.category].short[lang]}</span>
-                    {bookmarks.has(p.id) && <Icon name="bookmark" size={16} className="palette-bm" aria-label={t('bookmarked')} />}
+                    <span className="palette-cat">{svc ? t('servicesHeading') : categoryLabel[p!.category].short[lang]}</span>
+                    {p && bookmarks.has(p.id) && <Icon name="bookmark" size={16} className="palette-bm" aria-label={t('bookmarked')} />}
                     {/* Pointer shortcut only; keyboard users have Ctrl/⌘ + Enter, and an option can't hold a control. */}
                     <span
                       className="palette-show"
@@ -195,7 +217,7 @@ function Palette({ onClose }: { onClose: () => void }) {
                       title={t('showInRegistry')}
                       onClick={(e) => {
                         e.stopPropagation()
-                        showInRegistry(p)
+                        showItem(item)
                       }}
                     >
                       <Icon name="list" size={17} />

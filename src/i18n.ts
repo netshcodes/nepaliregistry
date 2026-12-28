@@ -109,6 +109,9 @@ const dict = {
   dirSearchLabel: { en: 'Search the registry', ne: 'दर्तामा खोज्नुहोस्' },
   dirSearchPlaceholder: { en: 'Search an office, service or keyword…', ne: 'कार्यालय, सेवा वा शब्द खोज्नुहोस्…' },
   clearSearch: { en: 'Clear search', ne: 'खोज हटाउनुहोस्' },
+  servicesHeading: { en: 'Services', ne: 'सेवाहरू' },
+  officesHeading: { en: 'Offices', ne: 'कार्यालयहरू' },
+  handledBy: { en: 'Handled by', ne: 'जिम्मेवार कार्यालय:' },
 } as const
 
 export type Key = keyof typeof dict

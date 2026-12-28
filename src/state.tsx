@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { portals, type Portal } from './data/portals'
-import { buildIndex } from './lib/fuzzy'
+import { buildIndex, buildServiceIndex } from './lib/fuzzy'
+import { services } from './data/services'
 import { translate, type Key, type Lang } from './i18n'
 
 export type ThemePref = 'system' | 'light' | 'dark'
@@ -65,6 +66,7 @@ interface AppState {
   setPaletteOpen: (open: boolean, initialQuery?: string) => void
   paletteSeed: string
   index: ReturnType<typeof buildIndex>
+  serviceIndex: ReturnType<typeof buildServiceIndex>
 }
 
 const Ctx = createContext<AppState | null>(null)
@@ -95,6 +97,7 @@ export function AppProvider({ children, hydrating = false }: { children: ReactNo
   const t = useMemo(() => translate(lang), [lang])
   const bookmarks = useMemo(() => new Set(bookmarkList), [bookmarkList])
   const index = useMemo(() => buildIndex(portals), [])
+  const serviceIndex = useMemo(() => buildServiceIndex(services), [])
 
   useEffect(() => {
     document.documentElement.lang = lang === 'ne' ? 'ne' : 'en'
@@ -201,6 +204,7 @@ export function AppProvider({ children, hydrating = false }: { children: ReactNo
     setPaletteOpen,
     paletteSeed,
     index,
+    serviceIndex,
   }
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>

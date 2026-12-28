@@ -5,7 +5,7 @@ import { useApp } from '../state'
 import { hostOf, portalById, portals, type Category, type Portal } from '../data/portals'
 import { categoryLabel, num, translate, type Key } from '../i18n'
 import { Icon } from './Icons'
-import { search } from '../lib/fuzzy'
+import { search, searchServices } from '../lib/fuzzy'
 import { EASE_OUT, spring } from '../lib/motion'
 import { Both } from './Both'
 
@@ -34,7 +34,7 @@ export function scrollToRegistry({ focus = false, instant = false } = {}) {
 
 /** The registry section of the homepage: a heading, a search box and category tabs over the cards. */
 export function Directory() {
-  const { t, lang, bookmarks, index } = useApp()
+  const { t, lang, bookmarks, index, serviceIndex } = useApp()
   const [tab, setTab] = useState<Tab>('ministry')
   const [query, setQuery] = useState('')
   const [flash, setFlash] = useState<string | null>(null)
@@ -97,6 +97,14 @@ export function Directory() {
     () => (searching ? search(index, query, portals.length).map((hit) => hit.portal) : inTab),
     [searching, index, query, inTab],
   )
+  // Services come before offices: someone searching "driving license renewal" wants the application, not the department.
+  const serviceHits = useMemo(() => (searching ? searchServices(serviceIndex, query, 6).map((h) => h.service) : []), [searching, serviceIndex, query])
+  // Offices follow the services: those that run a matched service first, then the other matches.
+  const officeHits = useMemo(() => {
+    if (!searching) return visible
+    const lead = serviceHits.map((s) => portalById.get(s.office)).filter((p): p is Portal => !!p)
+    return [...new Set([...lead, ...visible])]
+  }, [searching, serviceHits, visible])
 
   const tabLabel = (x: Tab) => (x === 'bookmarked' ? t('bookmarked') : categoryLabel[x][lang])
   const tabLabelEn = (x: Tab) => (x === 'bookmarked' ? translate('en')('bookmarked') : categoryLabel[x].en)
@@ -199,22 +207,48 @@ export function Directory() {
       >
         {searching ? (
           <p className="dir-results" id="dir-results">
-            {num(visible.length, lang)} {t(visible.length === 1 ? 'resultCount' : 'resultsCount')}
+            {num(serviceHits.length + officeHits.length, lang)} {t(serviceHits.length + officeHits.length === 1 ? 'resultCount' : 'resultsCount')}
           </p>
         ) : (
           <h3 className="sr-only">{tabLabel(tab)}</h3>
         )}
         <p className="sr-only" aria-live="polite">
-          {num(visible.length, lang)} {t(visible.length === 1 ? 'resultCount' : 'resultsCount')}
+          {num(serviceHits.length + officeHits.length, lang)} {t(serviceHits.length + officeHits.length === 1 ? 'resultCount' : 'resultsCount')}
         </p>
-        {visible.length === 0 ? (
+        {serviceHits.length > 0 && (
+          <div className="svc-block">
+            <h3 className="svc-heading">{t('servicesHeading')}</h3>
+            <ul className="svc-list" role="list">
+              {serviceHits.map((s) => {
+                const office = portalById.get(s.office)
+                return (
+                  <li key={s.id} className="svc">
+                    <a className="svc-link" href={s.url} target="_blank" rel="noopener noreferrer">
+                      <span className={lang === 'ne' ? 'ne' : undefined}>{lang === 'ne' ? s.nameNe : s.nameEn}</span>
+                      <span className="sr-only"> ({t('opensNewTab')})</span>
+                    </a>
+                    <p className="svc-office">
+                      {t('handledBy')}{' '}
+                      {office ? (
+                        <a href={`#portal-${office.id}`}>{lang === 'ne' ? office.nameNe : office.nameEn}</a>
+                      ) : null}
+                      <span className="svc-host" lang="en">{hostOf(s.url)}</span>
+                    </p>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        )}
+        {searching && officeHits.length > 0 && <h3 className="svc-heading">{t('officesHeading')}</h3>}
+        {officeHits.length === 0 && serviceHits.length === 0 ? (
           <m.p className="dir-empty" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
             {searching ? t('noResults') : tab === 'bookmarked' ? t('noBookmarks') : t('noMatches')}
           </m.p>
         ) : (
           <ul className="grid" ref={gridRef} role="list" onKeyDown={(e) => gridKeys(e, gridRef.current)}>
             <AnimatePresence mode="popLayout" initial={false}>
-              {visible.map((p, i) => (
+              {officeHits.map((p, i) => (
                 <Card key={p.id} portal={p} order={i} flash={flash === p.id} layout={!searching} />
               ))}
             </AnimatePresence>

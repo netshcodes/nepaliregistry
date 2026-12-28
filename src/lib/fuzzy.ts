@@ -1,5 +1,6 @@
 import type { Portal } from '../data/portals'
 import { hostOf } from '../data/portals'
+import type { Service } from '../data/services'
 
 const DEVANAGARI = /[\u0900-\u097F]/
 const NON_WORD = new RegExp('[^a-z0-9\\u0900-\\u097F]+', 'g')
@@ -81,6 +82,11 @@ interface Indexed {
   fields: Field[]
 }
 
+interface ServiceIndexed {
+  service: Service
+  fields: Field[]
+}
+
 const makeField = (text: string, weight: number): Field => {
   const phrase = normalize(text)
   const tokens = phrase.split(' ').filter(Boolean).map(fold)
@@ -100,6 +106,32 @@ export function buildIndex(portals: Portal[]): Indexed[] {
       makeField(portal.descNe, 0.35),
     ],
   }))
+}
+
+export function buildServiceIndex(services: Service[]): ServiceIndexed[] {
+  return services.map((service) => ({
+    service,
+    fields: [
+      ...service.keywords.map((k) => makeField(k, 1)),
+      makeField(service.nameEn, 0.9),
+      makeField(service.nameNe, 0.9),
+      makeField(hostOf(service.url), 0.85),
+    ],
+  }))
+}
+
+/** Same scoring as office search, so "driving license renewal" finds the licence service by its keywords. */
+export function searchServices(index: ServiceIndexed[], query: string, limit = 20): Array<{ service: Service; score: number }> {
+  const qPhrase = normalize(query)
+  if (!qPhrase) return []
+  const qTokens = qPhrase.split(' ').map(fold)
+  const qFolded = qTokens.join(' ')
+  const results: Array<{ service: Service; score: number }> = []
+  for (const entry of index) {
+    const score = scoreFields(entry.fields, qPhrase, qTokens, qFolded)
+    if (score > 18) results.push({ service: entry.service, score })
+  }
+  return results.sort((a, b) => b.score - a.score || a.service.nameEn.localeCompare(b.service.nameEn)).slice(0, limit)
 }
 
 function tokenScore(q: string, field: Field): number {
@@ -126,6 +158,28 @@ export interface Match {
   score: number
 }
 
+/** 0 when the query does not match; otherwise the phrase bonus plus the average token score. */
+function scoreFields(fields: Field[], qPhrase: string, qTokens: string[], qFolded: string): number {
+  let phraseBonus = 0
+  for (const f of fields) {
+    let b = 0
+    if (f.phrase === qPhrase || f.folded === qFolded) b = 120
+    else if (qPhrase.length >= 2 && (f.phrase.startsWith(qPhrase) || f.folded.startsWith(qFolded))) b = 80
+    else if (qPhrase.length >= 3 && (f.phrase.includes(qPhrase) || f.folded.includes(qFolded))) b = 50
+    phraseBonus = Math.max(phraseBonus, b * f.weight)
+  }
+  let tokenTotal = 0
+  let allMatched = true
+  for (const qt of qTokens) {
+    let best = 0
+    for (const f of fields) best = Math.max(best, tokenScore(qt, f))
+    if (best < 0.2) allMatched = false
+    tokenTotal += best
+  }
+  if (!allMatched && phraseBonus === 0) return 0
+  return phraseBonus + (tokenTotal / qTokens.length) * 60
+}
+
 export function search(index: Indexed[], query: string, limit = 50): Match[] {
   const qPhrase = normalize(query)
   if (!qPhrase) return []
@@ -134,26 +188,7 @@ export function search(index: Indexed[], query: string, limit = 50): Match[] {
   const results: Match[] = []
 
   for (const entry of index) {
-    let phraseBonus = 0
-    for (const f of entry.fields) {
-      let b = 0
-      if (f.phrase === qPhrase || f.folded === qFolded) b = 120
-      else if (qPhrase.length >= 2 && (f.phrase.startsWith(qPhrase) || f.folded.startsWith(qFolded))) b = 80
-      else if (qPhrase.length >= 3 && (f.phrase.includes(qPhrase) || f.folded.includes(qFolded))) b = 50
-      phraseBonus = Math.max(phraseBonus, b * f.weight)
-    }
-
-    let tokenTotal = 0
-    let allMatched = true
-    for (const qt of qTokens) {
-      let best = 0
-      for (const f of entry.fields) best = Math.max(best, tokenScore(qt, f))
-      if (best < 0.2) allMatched = false
-      tokenTotal += best
-    }
-
-    if (!allMatched && phraseBonus === 0) continue
-    const score = phraseBonus + (tokenTotal / qTokens.length) * 60
+    const score = scoreFields(entry.fields, qPhrase, qTokens, qFolded)
     if (score > 18) results.push({ portal: entry.portal, score })
   }
 
