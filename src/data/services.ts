@@ -13,7 +13,7 @@ export interface Service {
   keywords: string[]
   descEn: string
   descNe: string
-  /** Page address under /registry/. Same as the id unless a portal already uses that id. */
+  /** Former page address. Service pages now redirect to the office that runs the service. */
   slug: string
 }
 

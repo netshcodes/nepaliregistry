@@ -6,9 +6,14 @@ import '@fontsource-variable/noto-sans-devanagari/wght.css'
 import '@fontsource-variable/noto-serif-devanagari/wght.css'
 import './styles.css'
 import App from './App'
+import { detailSlug } from './lib/router'
+import { redirectTarget } from './lib/pages'
 
 const container = document.getElementById('root')!
 const prerendered = container.hasAttribute('data-prerendered')
+const incoming = detailSlug(location.pathname)
+const moved = incoming ? redirectTarget(incoming) : null
+if (moved) history.replaceState(null, '', moved)
 const path = location.pathname.replace(/\/+$/, '') || '/'
 // Unknown /registry/<slug> URLs fall back to the homepage HTML on this host. Hydrating that
 // markup would flash the homepage, so those visits get a fresh render of the not-found page.

@@ -1973,6 +1973,7 @@ h1.stack,
 .svc-link {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   min-height: 44px;
   font-size: 18px;
   font-weight: 600;
@@ -3422,6 +3423,50 @@ h1.stack,
   min-height: 100svh;
 }
 
+.office-hero {
+  margin: 8px var(--page-pad) 0;
+  padding: clamp(22px, 4vw, 36px);
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 100%);
+}
+
+.office-hero .detail-title {
+  font-size: clamp(32px, 5vw, 56px);
+}
+
+.office-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 16px 0 0;
+}
+
+.office-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--badge-bg);
+  color: var(--badge-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.office-checked {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.office-hero,
+.office-hero p,
+.office-hero span,
+.office-hero a,
+.office-hero time {
+  font-family: var(--font-sans);
+}
+
 .detail-mobile-link {
   display: flex;
   justify-content: center;
@@ -3568,6 +3613,25 @@ h1.stack,
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+  gap: 6px;
+}
+
+.detail-service-desc {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.detail-services .detail-block {
+  margin-top: 10px;
+}
+
+.detail-services h3 {
+  margin: 8px 0 4px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink-2);
 }
 
 .detail-service-name:hover,
@@ -3605,8 +3669,13 @@ h1.stack,
 }
 
 @media (max-width: 420px) {
-  .detail-title {
+  .detail-title,
+  .office-hero .detail-title {
     font-size: 32px;
+  }
+
+  .office-hero {
+    padding: 18px 16px 20px;
   }
 }
 

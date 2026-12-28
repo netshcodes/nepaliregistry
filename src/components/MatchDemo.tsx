@@ -5,7 +5,8 @@ import { useApp } from '../state'
 import { hostOf, portalById, portals, type Portal } from '../data/portals'
 import { highlightRanges, normalize, search } from '../lib/fuzzy'
 import { num } from '../i18n'
-import { detailHref, Link } from '../lib/router'
+import { Link } from '../lib/router'
+import { pageHref } from '../lib/pages'
 import { Icon } from './Icons'
 import { Both } from './Both'
 import { spring } from '../lib/motion'
@@ -249,7 +250,7 @@ export function MatchDemo() {
                   transition={spring.soft}
                   className={`match-card${matched ? ' is-match' : ''}${matched && i === 0 ? ' is-top' : ''}`}
                 >
-                  <Link href={detailHref(p.id)}>
+                  <Link href={pageHref(p.id)}>
                     <span className={`match-card-name${lang === 'ne' ? ' ne' : ''}`}>{lang === 'ne' ? p.nameNe : p.nameEn}</span>
                     <span className="match-card-line">
                       {line ? (

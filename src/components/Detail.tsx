@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react'
 import { useApp } from '../state'
 import { hostOf, portalById, type Portal } from '../data/portals'
-import { serviceBySlug, servicesOf, type Service } from '../data/services'
+import type { Service } from '../data/services'
 import { publishedFacts, type PageFacts, type SourcedFact } from '../data/facts'
 import { categoryLabel, type Lang } from '../i18n'
-import { detailHref, Link } from '../lib/router'
+import { Link } from '../lib/router'
+import { pageHref, servicesOn, sitesOn } from '../lib/pages'
 import { checkOf, formatCheckDate } from './Directory'
 import { Header, MobileRegistryLink } from './Header'
 import { Icon } from './Icons'
@@ -174,16 +175,25 @@ const FACTS: { field: keyof PageFacts; id: string; en: string; ne: string }[] = 
   { field: 'processingTime', id: 'detail-time', en: 'Processing time', ne: 'लाग्ने समय' },
 ]
 
-function Facts({ slug }: { slug: string }) {
+function Facts({ slug, nested = false, scopeEn, scopeNe }: { slug: string; nested?: boolean; scopeEn?: string; scopeNe?: string }) {
+  const { lang } = useApp()
+  const Heading = nested ? 'h3' : 'h2'
   return (
     <>
       {FACTS.map((f) => {
         const items = publishedFacts(slug, f.field)
+        const id = nested ? `${slug}-${f.id}` : f.id
+        const scope = lang === 'ne' ? scopeNe : scopeEn
         return (
-          <section key={f.field} className="detail-block" aria-labelledby={f.id}>
-            <h2 id={f.id}>
+          <section
+            key={f.field}
+            className="detail-block"
+            aria-labelledby={scope ? undefined : id}
+            aria-label={scope ? `${scope}: ${lang === 'ne' ? f.ne : f.en}` : undefined}
+          >
+            <Heading id={id}>
               <Pair en={f.en} ne={f.ne} />
-            </h2>
+            </Heading>
             {items.length ? (
               <FactList items={items} />
             ) : (
@@ -198,54 +208,102 @@ function Facts({ slug }: { slug: string }) {
   )
 }
 
-function ServiceRows({ list }: { list: Service[] }) {
+function ServiceLink({ href, nameEn, nameNe }: { href: string; nameEn: string; nameNe: string }) {
   const { t } = useApp()
+  return (
+    <a className="detail-service-name" href={href} target="_blank" rel="noopener noreferrer">
+      <Pair en={nameEn} ne={nameNe} />
+      <span className="sr-only"> ({t('opensNewTab')})</span>
+      <Icon name="external" size={15} />
+    </a>
+  )
+}
+
+function ServiceRows({ list, sites }: { list: Service[]; sites: Portal[] }) {
   return (
     <ul className="detail-services">
       {list.map((s) => (
-        <li key={s.id}>
-          <Link className="detail-service-name" href={detailHref(s.slug)}>
-            <Pair en={s.nameEn} ne={s.nameNe} />
-          </Link>
-          <a className="detail-apply" href={s.url} target="_blank" rel="noopener noreferrer">
-            <Pair en="Apply on the official site" ne="आधिकारिक साइटमा आवेदन दिनुहोस्" />
-            <span className="sr-only"> ({t('opensNewTab')})</span>
-            <Icon name="external" size={15} />
-          </a>
+        <li key={s.id} id={`service-${s.slug}`}>
+          <ServiceLink href={s.url} nameEn={s.nameEn} nameNe={s.nameNe} />
+          <p className="detail-service-desc">
+            <Pair en={s.descEn} ne={s.descNe} />
+          </p>
           <span className="detail-host" lang="en">
             {hostOf(s.url)}
           </span>
+          <Facts slug={s.slug} nested scopeEn={s.nameEn} scopeNe={s.nameNe} />
+        </li>
+      ))}
+      {sites.map((site) => (
+        <li key={site.id} id={`portal-${site.id}`}>
+          <ServiceLink href={site.url} nameEn={site.nameEn} nameNe={site.nameNe} />
+          <p className="detail-service-desc">
+            <Pair en={site.descEn} ne={site.descNe} />
+          </p>
+          <span className="detail-host" lang="en">
+            {hostOf(site.url)}
+          </span>
+          <Facts slug={site.id} nested scopeEn={site.nameEn} scopeNe={site.nameNe} />
         </li>
       ))}
     </ul>
   )
 }
 
-function OfficePage({ portal }: { portal: Portal }) {
+function OfficeHeader({ portal }: { portal: Portal }) {
   const { t } = useApp()
-  const offered = servicesOf(portal.id)
+  const check = checkOf(portal)
+  const badge =
+    check.status === 'http'
+      ? { en: 'HTTP verified', ne: 'HTTP प्रमाणित' }
+      : check.status === 'dns'
+        ? { en: 'DNS verified', ne: 'DNS प्रमाणित' }
+        : { en: 'Not reachable', ne: 'पहुँच भएन' }
+  return (
+    <section className="office-hero" aria-labelledby="detail-title">
+      <p className="detail-kicker">
+        <Pair en={categoryLabel[portal.category].short.en} ne={categoryLabel[portal.category].short.ne} />
+      </p>
+      <h1 id="detail-title" className="detail-title stack">
+        <Pair en={portal.nameEn} ne={portal.nameNe} />
+      </h1>
+      <p className="detail-alt">
+        <AltName en={portal.nameEn} ne={portal.nameNe} />
+      </p>
+      <p className="office-hero-meta">
+        <span className="detail-host" lang="en">
+          {hostOf(portal.url)}
+        </span>
+        <span className={`office-badge check-${check.status === 'http' ? 'http' : check.status === 'dns' ? 'dns' : 'unreachable'}`}>
+          <Pair en={badge.en} ne={badge.ne} />
+        </span>
+        {check.checkedOn ? (
+          <span className="office-checked">
+            <Pair en="Last verified" ne="पछिल्लो पटक प्रमाणित" />{' '}
+            <time dateTime={check.checkedOn}>
+              <Pair en={formatCheckDate(check.checkedOn, 'en')} ne={formatCheckDate(check.checkedOn, 'ne')} />
+            </time>
+          </span>
+        ) : null}
+      </p>
+      <p className="detail-actions">
+        <a className="btn btn-primary" href={portal.url} target="_blank" rel="noopener noreferrer">
+          <Pair en="Official site" ne="आधिकारिक साइट" />
+          <span className="sr-only"> ({t('opensNewTab')})</span>
+          <Icon name="external" size={16} />
+        </a>
+      </p>
+    </section>
+  )
+}
+
+function OfficePage({ portal }: { portal: Portal }) {
+  const offered = servicesOn(portal.id)
+  const sites = sitesOn(portal.id)
   return (
     <Shell>
-      <article className="detail" aria-labelledby="detail-title">
-        <p className="detail-kicker">
-          <Pair en="Office" ne="कार्यालय" />
-          <span aria-hidden="true"> · </span>
-          <Pair en={categoryLabel[portal.category].short.en} ne={categoryLabel[portal.category].short.ne} />
-        </p>
-        <h1 id="detail-title" className="detail-title stack">
-          <Pair en={portal.nameEn} ne={portal.nameNe} />
-        </h1>
-        <p className="detail-alt">
-          <AltName en={portal.nameEn} ne={portal.nameNe} />
-        </p>
-        <section className="detail-block" aria-labelledby="detail-office">
-          <h2 id="detail-office">
-            <Pair en="Office" ne="कार्यालय" />
-          </h2>
-          <p>
-            <Pair en={portal.nameEn} ne={portal.nameNe} />
-          </p>
-        </section>
+      <OfficeHeader portal={portal} />
+      <article className="detail">
         <section className="detail-block" aria-labelledby="detail-about">
           <h2 id="detail-about">
             <Pair en="Description" ne="विवरण" />
@@ -254,22 +312,12 @@ function OfficePage({ portal }: { portal: Portal }) {
             <Pair en={portal.descEn} ne={portal.descNe} />
           </p>
         </section>
-        <p className="detail-actions">
-          <a className="btn btn-primary" href={portal.url} target="_blank" rel="noopener noreferrer">
-            <Pair en="Official site" ne="आधिकारिक साइट" />
-            <span className="sr-only"> ({t('opensNewTab')})</span>
-            <Icon name="external" size={16} />
-          </a>
-          <span className="detail-host" lang="en">
-            {hostOf(portal.url)}
-          </span>
-        </p>
         <section className="detail-block" aria-labelledby="detail-services">
           <h2 id="detail-services">
             <Pair en="Services" ne="सेवाहरू" />
           </h2>
-          {offered.length ? (
-            <ServiceRows list={offered} />
+          {offered.length || sites.length ? (
+            <ServiceRows list={offered} sites={sites} />
           ) : (
             <p className="detail-unpublished">
               <Pair en="No application service is listed for this office yet." ne="यस कार्यालयका लागि अहिले कुनै आवेदन सेवा सूचीकृत छैन।" />
@@ -288,78 +336,9 @@ function OfficePage({ portal }: { portal: Portal }) {
   )
 }
 
-function ServicePage({ service }: { service: Service }) {
-  const { t } = useApp()
-  const office = portalById.get(service.office)
-  return (
-    <Shell>
-      <article className="detail" aria-labelledby="detail-title">
-        <p className="detail-kicker">
-          <Pair en="Service" ne="सेवा" />
-        </p>
-        <h1 id="detail-title" className="detail-title stack">
-          <Pair en={service.nameEn} ne={service.nameNe} />
-        </h1>
-        <p className="detail-alt">
-          <AltName en={service.nameEn} ne={service.nameNe} />
-        </p>
-        <section className="detail-block" aria-labelledby="detail-office">
-          <h2 id="detail-office">
-            <Pair en="Office" ne="कार्यालय" />
-          </h2>
-          {office ? (
-            <p>
-              <Link href={detailHref(office.id)}>
-                <Pair en={office.nameEn} ne={office.nameNe} />
-              </Link>
-            </p>
-          ) : (
-            <p className="detail-unpublished">
-              <Pair en="Not published" ne="प्रकाशित छैन" />
-            </p>
-          )}
-        </section>
-        <section className="detail-block" aria-labelledby="detail-about">
-          <h2 id="detail-about">
-            <Pair en="Description" ne="विवरण" />
-          </h2>
-          <p className="detail-desc">
-            <Pair en={service.descEn} ne={service.descNe} />
-          </p>
-        </section>
-        <p className="detail-actions">
-          <a className="btn btn-primary" href={service.url} target="_blank" rel="noopener noreferrer">
-            <Pair en="Official site" ne="आधिकारिक साइट" />
-            <span className="sr-only"> ({t('opensNewTab')})</span>
-            <Icon name="external" size={16} />
-          </a>
-          <span className="detail-host" lang="en">
-            {hostOf(service.url)}
-          </span>
-        </p>
-        <section className="detail-block" aria-labelledby="detail-services">
-          <h2 id="detail-services">
-            <Pair en="Services" ne="सेवाहरू" />
-          </h2>
-          <ServiceRows list={[service]} />
-        </section>
-        {office ? <Verification portal={office} ofOffice /> : null}
-        <Facts slug={service.slug} />
-        <p className="detail-back">
-          <Link href="/#registry">
-            <Pair en="Back to the registry" ne="दर्तामा फर्कनुहोस्" />
-          </Link>
-        </p>
-      </article>
-    </Shell>
-  )
-}
-
-/** `/registry/<slug>`: a portal id, a service slug, or a not-found page. */
+/** `/registry/<slug>`: an office page, or a not-found page. Service and subdomain URLs redirect first. */
 export function Detail({ slug }: { slug: string }) {
   const portal = portalById.get(slug)
-  if (portal) return <OfficePage portal={portal} />
-  const service = serviceBySlug.get(slug)
-  if (service) return <ServicePage service={service} />
+  if (portal && pageHref(portal.id) === `/registry/${portal.id}`) return <OfficePage portal={portal} />
   return <NotFound />
 }

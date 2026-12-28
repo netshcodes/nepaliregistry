@@ -4,7 +4,7 @@ import { dirname, resolve } from 'node:path'
 
 const SITE = 'https://nepaliregistry.com'
 const root = fileURLToPath(new URL('..', import.meta.url))
-const { render, PRERENDER, titleFor } = await import(pathToFileURL(resolve(root, 'dist-ssr/entry-server.js')).href)
+const { render, PRERENDER, titleFor, redirectSlugs, redirectTarget } = await import(pathToFileURL(resolve(root, 'dist-ssr/entry-server.js')).href)
 const template = readFileSync(resolve(root, 'dist/index.html'), 'utf8')
 const assets = readdirSync(resolve(root, 'dist/assets'))
 
@@ -66,6 +66,32 @@ for (const file of ['registry/index.html', 'registry.html']) {
   writeFileSync(out, redirect)
 }
 console.log('redirect /registry -> /#registry')
+
+for (const slug of redirectSlugs) {
+  const target = redirectTarget(slug)
+  if (!target) continue
+  const page = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Nepali Registry</title>
+    <link rel="canonical" href="${SITE}${target === '/#registry' ? '/' : target}" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content="0; url=${target}" />
+    <script>location.replace(${JSON.stringify(target)})</script>
+  </head>
+  <body>
+    <p>This address now opens <a href="${target}">the office page</a>.</p>
+  </body>
+</html>
+`
+  for (const file of [`registry/${slug}/index.html`, `registry/${slug}.html`]) {
+    const out = resolve(root, 'dist', file)
+    mkdirSync(dirname(out), { recursive: true })
+    writeFileSync(out, page)
+  }
+  console.log(`redirect /registry/${slug} -> ${target}`)
+}
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

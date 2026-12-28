@@ -11,7 +11,8 @@ import { categoryLabel, num } from '../i18n'
 import { useModKey } from '../lib/platform'
 import { Icon } from './Icons'
 import { spring } from '../lib/motion'
-import { detailHref, useRouter } from '../lib/router'
+import { useRouter } from '../lib/router'
+import { pageHref } from '../lib/pages'
 
 function Highlight({ text, query }: { text: string; query: string }) {
   const ranges = highlightRanges(text, query)
@@ -77,13 +78,13 @@ function Palette({ onClose }: { onClose: () => void }) {
 
   const openPortal = (p: Portal) => {
     onClose()
-    navigate(detailHref(p.id))
+    navigate(pageHref(p.id))
   }
 
   const openItem = (item: Item) => {
     if (item.kind === 'portal') return openPortal(item.portal)
     onClose()
-    navigate(detailHref(item.service.slug))
+    window.open(item.service.url, '_blank', 'noopener,noreferrer')
   }
 
   const showInRegistry = (p: Portal) => {
@@ -222,7 +223,8 @@ function Palette({ onClose }: { onClose: () => void }) {
                     >
                       <Icon name="list" size={17} />
                     </span>
-                    <Icon name="arrowUpRight" size={18} className="palette-go" />
+                    {svc && <span className="sr-only"> ({t('opensNewTab')})</span>}
+                    <Icon name={svc ? 'external' : 'arrowUpRight'} size={18} className="palette-go" />
                   </li>
                 )
               })}

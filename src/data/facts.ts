@@ -5,7 +5,8 @@
  * `sourceUrl` is the official page the fact was read from, and `checkedOn` is the date that
  * page was read, as YYYY-MM-DD. A fact missing either is treated as unpublished.
  *
- * Keys are page slugs: a portal id, or a service slug from services.ts.
+ * Keys are an office id, a service slug, or a subdomain portal id. Service and subdomain
+ * facts are shown on the office page that lists that service.
  * The lists are empty until research records a source. Do not add a value without one.
  */
 export interface SourcedFact {

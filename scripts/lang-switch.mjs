@@ -1,6 +1,6 @@
 /**
  * First-load language switch. Fresh storage, then the first switch in both directions,
- * on /, /method, and the office and service detail pages. Phone widths tap the language chip.
+ * on /, /method, and office detail pages. Phone widths tap the language chip.
  *
  *   BASE=http://127.0.0.1:4173 node scripts/lang-switch.mjs
  *
@@ -27,7 +27,7 @@ if (!detail) {
   await browser.close()
   process.exit(1)
 }
-routes.push(detail, '/registry/driving-licence')
+routes.push(detail, '/registry/dotm')
 
 async function stateOf(page) {
   return page.evaluate(() => {

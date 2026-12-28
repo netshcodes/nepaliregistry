@@ -10,7 +10,8 @@ import { search, searchServices } from '../lib/fuzzy'
 import { EASE_OUT, spring } from '../lib/motion'
 import { Both } from './Both'
 import { useFocusTrap } from '../lib/useFocusTrap'
-import { detailHref, Link } from '../lib/router'
+import { Link } from '../lib/router'
+import { pageHref } from '../lib/pages'
 
 type Tab = Category | 'bookmarked'
 const TABS: Tab[] = ['ministry', 'service', 'constitutional', 'province', 'bookmarked']
@@ -303,13 +304,15 @@ export function Directory() {
                 const office = portalById.get(s.office)
                 return (
                   <li key={s.id} className="svc">
-                    <Link className="svc-link" href={detailHref(s.slug)}>
+                    <a className="svc-link" href={s.url} target="_blank" rel="noopener noreferrer">
                       <span className={lang === 'ne' ? 'ne' : undefined}>{lang === 'ne' ? s.nameNe : s.nameEn}</span>
-                    </Link>
+                      <span className="sr-only"> ({t('opensNewTab')})</span>
+                      <Icon name="external" size={16} />
+                    </a>
                     <p className="svc-office">
                       {t('handledBy')}{' '}
                       {office ? (
-                        <Link href={detailHref(office.id)}>{lang === 'ne' ? office.nameNe : office.nameEn}</Link>
+                        <Link href={pageHref(office.id)}>{lang === 'ne' ? office.nameNe : office.nameEn}</Link>
                       ) : null}
                       <span className="svc-host" lang="en">{hostOf(s.url)}</span>
                     </p>
@@ -480,7 +483,7 @@ const Card = memo(function Card({ portal: p, order, flash, layout }: { portal: P
       <h3 className={`card-name ${lang === 'ne' ? 'ne' : ''}`}>
         <Link
           className="card-link"
-          href={detailHref(p.id)}
+          href={pageHref(p.id)}
           aria-describedby={`desc-${p.id}`}
           onKeyDown={(e) => {
             if (e.metaKey || e.ctrlKey || e.altKey) return

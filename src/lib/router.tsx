@@ -1,8 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useState, type AnchorHTMLAttributes, type MouseEvent, type ReactNode } from 'react'
 import { portalById } from '../data/portals'
-import { serviceBySlug } from '../data/services'
+import { canonicalSlug, redirectTarget } from './pages'
 
-/** A page path: '/', '/method', '/registry/<portal id or service slug>', or any other path (not found). */
+/** A page path: '/', '/method', '/registry/<office id>', or any other path (not found). */
 export type Route = string
 /** Pages with a fixed title; detail pages build theirs from the data. */
 export const ROUTES = ['/', '/method'] as const
@@ -23,10 +23,9 @@ export function detailSlug(path: string): string | null {
 export function titleFor(path: string): string {
   if (TITLES[path]) return TITLES[path]
   const slug = detailSlug(path)
-  const portal = slug ? portalById.get(slug) : undefined
-  if (portal) return `${portal.nameEn} · Nepali Registry`
-  const service = slug ? serviceBySlug.get(slug) : undefined
-  if (service) return `${service.nameEn} · Nepali Registry`
+  const canonical = slug ? canonicalSlug(slug) : null
+  const portal = canonical ? portalById.get(canonical) : undefined
+  if (portal && canonical === slug) return `${portal.nameEn} · Nepali Registry`
   return NOT_FOUND_TITLE
 }
 
@@ -55,9 +54,18 @@ export function RouterProvider({ initial, children }: { initial?: Route; childre
   const [route, setRoute] = useState<Route>(() => initial ?? (typeof window === 'undefined' ? '/' : toRoute(window.location.pathname)))
 
   useEffect(() => {
+    const slug = detailSlug(location.pathname)
+    const moved = slug ? redirectTarget(slug) : null
+    if (moved) {
+      history.replaceState(null, '', moved)
+      setRoute(toRoute(location.pathname))
+    }
     const legacy = legacyRegistryTarget(location.pathname, location.hash)
     if (legacy) history.replaceState(null, '', legacy)
     const onPop = () => {
+      const slug = detailSlug(location.pathname)
+      const moved = slug ? redirectTarget(slug) : null
+      if (moved) history.replaceState(null, '', moved)
       const back = legacyRegistryTarget(location.pathname, location.hash)
       if (back) history.replaceState(null, '', back)
       setRoute(toRoute(location.pathname))
@@ -71,7 +79,7 @@ export function RouterProvider({ initial, children }: { initial?: Route; childre
     document.title = titleFor(route)
     // Keep the canonical URL in step when moving between pages in place.
     const slug = detailSlug(route)
-    const known = TITLES[route] || (slug && (portalById.has(slug) || serviceBySlug.has(slug)))
+    const known = TITLES[route] || (slug && canonicalSlug(slug) === slug)
     const canonical = `https://nepaliregistry.com${known ? route : '/'}`
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', known ? canonical : 'https://nepaliregistry.com/')
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', known ? canonical : 'https://nepaliregistry.com/')
@@ -80,6 +88,9 @@ export function RouterProvider({ initial, children }: { initial?: Route; childre
 
   const navigate = useCallback((href: string) => {
     const url = new URL(href, window.location.href)
+    const slug = detailSlug(url.pathname)
+    const moved = slug ? redirectTarget(slug) : null
+    if (moved) url.href = new URL(moved, url).href
     const legacy = legacyRegistryTarget(url.pathname, url.hash)
     if (legacy) url.href = new URL(legacy, url).href
     const next = toRoute(url.pathname)
