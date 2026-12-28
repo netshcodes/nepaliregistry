@@ -1,0 +1,1527 @@
+office_id,office_name,script,query
+dotm,Department of Transport Management,english,driving license
+dotm,Department of Transport Management,english,renew driving licence
+dotm,Department of Transport Management,english,vehicle registration
+dotm,Department of Transport Management,english,bluebook renewal
+dotm,Department of Transport Management,english,driving license online form
+dotm,Department of Transport Management,english,route permit
+dotm,Department of Transport Management,english,my driving license expired can I renew it online
+dotm,Department of Transport Management,english,driving trial
+dotm,Department of Transport Management,english,embossed number plate
+dotm,Department of Transport Management,romanized,sawari chalak anumati patra
+dotm,Department of Transport Management,romanized,lisens nabikaran
+dotm,Department of Transport Management,romanized,yatayat karyalaya
+dotm,Department of Transport Management,romanized,bluebook nabikaran
+dotm,Department of Transport Management,romanized,sabari darta
+dotm,Department of Transport Management,romanized,bike license likhit
+dotm,Department of Transport Management,romanized,gadi ko namsari kasari garne
+dotm,Department of Transport Management,devanagari,सवारी चालक अनुमतिपत्र
+dotm,Department of Transport Management,devanagari,लाइसेन्स नवीकरण
+dotm,Department of Transport Management,devanagari,सवारी दर्ता
+dotm,Department of Transport Management,devanagari,ब्लुबुक नवीकरण
+dotm,Department of Transport Management,devanagari,यातायात व्यवस्था विभाग
+dotm,Department of Transport Management,devanagari,लाइसेन्सको अनलाइन फारम कसरी भर्ने
+election,Election Commission,english,voter registration
+election,Election Commission,english,voter list
+election,Election Commission,english,voter id card
+election,Election Commission,english,election result
+election,Election Commission,english,election commission
+election,Election Commission,english,register to vote online
+election,Election Commission,english,where is my polling station
+election,Election Commission,romanized,matdata namawali
+election,Election Commission,romanized,matdata parichayapatra
+election,Election Commission,romanized,matdata darta
+election,Election Commission,romanized,nirvachan aayog
+election,Election Commission,romanized,nirbachan parinam
+election,Election Commission,romanized,chunaw parinam
+election,Election Commission,romanized,mero naam matdata suchi ma cha ki chaina
+election,Election Commission,devanagari,मतदाता दर्ता
+election,Election Commission,devanagari,मतदाता नामावली
+election,Election Commission,devanagari,निर्वाचन आयोग
+election,Election Commission,devanagari,मतदाता परिचयपत्र
+election,Election Commission,devanagari,निर्वाचन परिणाम
+election,Election Commission,devanagari,मतदाता नामावलीमा नाम कसरी सार्ने
+ocr,Office of the Company Registrar,english,company registration
+ocr,Office of the Company Registrar,english,private limited registration
+ocr,Office of the Company Registrar,english,company name reservation
+ocr,Office of the Company Registrar,english,company annual return
+ocr,Office of the Company Registrar,english,company deregistration
+ocr,Office of the Company Registrar,english,nonprofit company registration
+ocr,Office of the Company Registrar,english,what documents are needed to register a company
+ocr,Office of the Company Registrar,romanized,company darta
+ocr,Office of the Company Registrar,romanized,kampani darta
+ocr,Office of the Company Registrar,romanized,company khareji
+ocr,Office of the Company Registrar,romanized,company adyabadhik
+ocr,Office of the Company Registrar,romanized,company naam swikriti
+ocr,Office of the Company Registrar,romanized,kampani registrar
+ocr,Office of the Company Registrar,romanized,naya company darta garna kati lagcha
+ocr,Office of the Company Registrar,devanagari,कम्पनी दर्ता
+ocr,Office of the Company Registrar,devanagari,कम्पनी रजिस्ट्रार
+ocr,Office of the Company Registrar,devanagari,कम्पनी खारेजी
+ocr,Office of the Company Registrar,devanagari,नयाँ कम्पनी दर्ता
+ocr,Office of the Company Registrar,devanagari,कम्पनीको वार्षिक विवरण
+ocr,Office of the Company Registrar,devanagari,अनलाइनबाट कम्पनी दर्ता कसरी गर्ने
+passport,Department of Passports,english,passport
+passport,Department of Passports,english,renew passport
+passport,Department of Passports,english,passport online form
+passport,Department of Passports,english,e-passport status
+passport,Department of Passports,english,urgent passport
+passport,Department of Passports,english,lost passport replacement
+passport,Department of Passports,english,how long does a new passport take
+passport,Department of Passports,english,epassport
+passport,Department of Passports,english,mrp
+passport,Department of Passports,romanized,rahadani
+passport,Department of Passports,romanized,rahadani nabikaran
+passport,Department of Passports,romanized,raahadani form
+passport,Department of Passports,romanized,passport nabikaran
+passport,Department of Passports,romanized,naya rahadani
+passport,Department of Passports,romanized,rahadani harayo
+passport,Department of Passports,romanized,passport banauna kun kagajat chahincha
+passport,Department of Passports,devanagari,राहदानी
+passport,Department of Passports,devanagari,राहदानी नवीकरण
+passport,Department of Passports,devanagari,राहदानी अनलाइन फारम
+passport,Department of Passports,devanagari,नयाँ पासपोर्ट
+passport,Department of Passports,devanagari,राहदानी विभाग
+passport,Department of Passports,devanagari,राहदानी कहिले आउँछ कसरी हेर्ने
+psc,Public Service Commission (Lok Sewa Aayog),english,public service commission
+psc,Public Service Commission (Lok Sewa Aayog),english,psc vacancy
+psc,Public Service Commission (Lok Sewa Aayog),english,civil service exam
+psc,Public Service Commission (Lok Sewa Aayog),english,psc admit card
+psc,Public Service Commission (Lok Sewa Aayog),english,psc exam result
+psc,Public Service Commission (Lok Sewa Aayog),english,public service commission online form
+psc,Public Service Commission (Lok Sewa Aayog),english,I want to apply for the section officer exam
+psc,Public Service Commission (Lok Sewa Aayog),romanized,loksewa bigyapan
+psc,Public Service Commission (Lok Sewa Aayog),romanized,lok sewa aayog
+psc,Public Service Commission (Lok Sewa Aayog),romanized,lokseva natija
+psc,Public Service Commission (Lok Sewa Aayog),romanized,loksewa darkhaast
+psc,Public Service Commission (Lok Sewa Aayog),romanized,kharidar bigyapan
+psc,Public Service Commission (Lok Sewa Aayog),romanized,nayab subba pathyakram
+psc,Public Service Commission (Lok Sewa Aayog),romanized,shakha adhikrit ko form kasari bharne
+psc,Public Service Commission (Lok Sewa Aayog),devanagari,लोक सेवा आयोग
+psc,Public Service Commission (Lok Sewa Aayog),devanagari,लोकसेवा विज्ञापन
+psc,Public Service Commission (Lok Sewa Aayog),devanagari,लोक सेवा फारम
+psc,Public Service Commission (Lok Sewa Aayog),devanagari,लोकसेवा नतिजा
+psc,Public Service Commission (Lok Sewa Aayog),devanagari,लोक सेवा प्रवेशपत्र
+psc,Public Service Commission (Lok Sewa Aayog),devanagari,खरिदारको पाठ्यक्रम कहाँ पाइन्छ
+ird,Inland Revenue Department,english,pan registration
+ird,Inland Revenue Department,english,vat registration
+ird,Inland Revenue Department,english,income tax return
+ird,Inland Revenue Department,english,pan number check
+ird,Inland Revenue Department,english,tax clearance certificate
+ird,Inland Revenue Department,english,tds filing
+ird,Inland Revenue Department,english,where do I file my income tax return
+ird,Inland Revenue Department,english,personal pan
+ird,Inland Revenue Department,english,business pan
+ird,Inland Revenue Department,romanized,pan darta
+ird,Inland Revenue Department,romanized,aayakar
+ird,Inland Revenue Department,romanized,ayakar bibaran
+ird,Inland Revenue Department,romanized,kar chukta
+ird,Inland Revenue Department,romanized,aantarik rajaswa
+ird,Inland Revenue Department,romanized,vat darta
+ird,Inland Revenue Department,romanized,mero pan number kasari patta lagaune
+ird,Inland Revenue Department,devanagari,प्यान दर्ता
+ird,Inland Revenue Department,devanagari,आयकर
+ird,Inland Revenue Department,devanagari,भ्याट दर्ता
+ird,Inland Revenue Department,devanagari,कर चुक्ता प्रमाणपत्र
+ird,Inland Revenue Department,devanagari,आन्तरिक राजस्व विभाग
+ird,Inland Revenue Department,devanagari,अनलाइनबाट आय विवरण कसरी बुझाउने
+moha,Ministry of Home Affairs,english,citizenship certificate
+moha,Ministry of Home Affairs,english,duplicate citizenship
+moha,Ministry of Home Affairs,english,citizenship online form
+moha,Ministry of Home Affairs,english,district administration office
+moha,Ministry of Home Affairs,english,home ministry
+moha,Ministry of Home Affairs,english,cdo office
+moha,Ministry of Home Affairs,english,can I get citizenship through my mother
+moha,Ministry of Home Affairs,romanized,nagarikta
+moha,Ministry of Home Affairs,romanized,nagrikta pratilipi
+moha,Ministry of Home Affairs,romanized,nagarikta sansodhan
+moha,Ministry of Home Affairs,romanized,jilla prasasan karyalaya
+moha,Ministry of Home Affairs,romanized,griha mantralaya
+moha,Ministry of Home Affairs,romanized,nagarikta banaune
+moha,Ministry of Home Affairs,romanized,harayeko nagarikta kasari banaune
+moha,Ministry of Home Affairs,devanagari,नागरिकता
+moha,Ministry of Home Affairs,devanagari,नागरिकता प्रतिलिपि
+moha,Ministry of Home Affairs,devanagari,नागरिकता संशोधन
+moha,Ministry of Home Affairs,devanagari,जिल्ला प्रशासन कार्यालय
+moha,Ministry of Home Affairs,devanagari,गृह मन्त्रालय
+moha,Ministry of Home Affairs,devanagari,नागरिकताको अनलाइन फारम कसरी भर्ने
+dolma,Department of Land Management and Archive,english,land revenue office
+dolma,Department of Land Management and Archive,english,land ownership certificate
+dolma,Department of Land Management and Archive,english,land transfer
+dolma,Department of Land Management and Archive,english,inherited land transfer
+dolma,Department of Land Management and Archive,english,land records
+dolma,Department of Land Management and Archive,english,land registration fee
+dolma,Department of Land Management and Archive,english,transferring my father's land into my name
+dolma,Department of Land Management and Archive,romanized,malpot
+dolma,Department of Land Management and Archive,romanized,malpot karyalay
+dolma,Department of Land Management and Archive,romanized,lalpurja
+dolma,Department of Land Management and Archive,romanized,lalpurja pratilipi
+dolma,Department of Land Management and Archive,romanized,jagga namsari
+dolma,Department of Land Management and Archive,romanized,jagga pass
+dolma,Department of Land Management and Archive,romanized,jagga rajinama garna kun kagajat chahincha
+dolma,Department of Land Management and Archive,devanagari,मालपोत कार्यालय
+dolma,Department of Land Management and Archive,devanagari,लालपुर्जा
+dolma,Department of Land Management and Archive,devanagari,जग्गा नामसारी
+dolma,Department of Land Management and Archive,devanagari,लालपुर्जा प्रतिलिपि
+dolma,Department of Land Management and Archive,devanagari,जग्गाधनी प्रमाणपुर्जा
+dolma,Department of Land Management and Archive,devanagari,जग्गा पास गर्न कति दस्तुर लाग्छ
+immigration,Department of Immigration,english,tourist visa
+immigration,Department of Immigration,english,visa extension
+immigration,Department of Immigration,english,immigration department
+immigration,Department of Immigration,english,online visa form
+immigration,Department of Immigration,english,business visa nepal
+immigration,Department of Immigration,english,student visa nepal
+immigration,Department of Immigration,english,my tourist visa expires next week how to extend
+immigration,Department of Immigration,romanized,adhyagaman bibhag
+immigration,Department of Immigration,romanized,adhyagman karyalaya
+immigration,Department of Immigration,romanized,bhisa myad thap
+immigration,Department of Immigration,romanized,paryatak bhisa
+immigration,Department of Immigration,romanized,visa nabikaran
+immigration,Department of Immigration,romanized,byabasayik bhisa
+immigration,Department of Immigration,romanized,bideshi ko visa kasari renew garne
+immigration,Department of Immigration,devanagari,अध्यागमन विभाग
+immigration,Department of Immigration,devanagari,पर्यटक भिसा
+immigration,Department of Immigration,devanagari,भिसा म्याद थप
+immigration,Department of Immigration,devanagari,व्यावसायिक भिसा
+immigration,Department of Immigration,devanagari,अनलाइन भिसा फारम
+immigration,Department of Immigration,devanagari,भिसाको म्याद थप कहाँ गर्ने
+donidcr,Department of National ID and Civil Registration,english,national id card
+donidcr,Department of National ID and Civil Registration,english,nid number check
+donidcr,Department of National ID and Civil Registration,english,birth registration
+donidcr,Department of National ID and Civil Registration,english,marriage registration
+donidcr,Department of National ID and Civil Registration,english,death registration
+donidcr,Department of National ID and Civil Registration,english,national id online form
+donidcr,Department of National ID and Civil Registration,english,is my national id card ready yet
+donidcr,Department of National ID and Civil Registration,english,nid card status
+donidcr,Department of National ID and Civil Registration,romanized,rastriya parichaya patra
+donidcr,Department of National ID and Civil Registration,romanized,janma darta
+donidcr,Department of National ID and Civil Registration,romanized,bibaha darta
+donidcr,Department of National ID and Civil Registration,romanized,mritu darta
+donidcr,Department of National ID and Civil Registration,romanized,basai sarai darta
+donidcr,Department of National ID and Civil Registration,romanized,mero rastriya parichayapatra number kasari herne
+donidcr,Department of National ID and Civil Registration,devanagari,राष्ट्रिय परिचयपत्र
+donidcr,Department of National ID and Civil Registration,devanagari,जन्म दर्ता
+donidcr,Department of National ID and Civil Registration,devanagari,विवाह दर्ता
+donidcr,Department of National ID and Civil Registration,devanagari,मृत्यु दर्ता
+donidcr,Department of National ID and Civil Registration,devanagari,बसाइँसराइ दर्ता
+donidcr,Department of National ID and Civil Registration,devanagari,राष्ट्रिय परिचयपत्र कहिले आउँछ
+dofe,Department of Foreign Employment,english,labour permit
+dofe,Department of Foreign Employment,english,renew labor permit
+dofe,Department of Foreign Employment,english,re-entry labour permit
+dofe,Department of Foreign Employment,english,manpower agency list
+dofe,Department of Foreign Employment,english,manpower fraud complaint
+dofe,Department of Foreign Employment,english,labour permit online form
+dofe,Department of Foreign Employment,english,what documents do I need for a labour permit
+dofe,Department of Foreign Employment,romanized,shram swikriti
+dofe,Department of Foreign Employment,romanized,sram swikriti
+dofe,Department of Foreign Employment,romanized,punah shram swikriti
+dofe,Department of Foreign Employment,romanized,baidesik rojgar bibhag
+dofe,Department of Foreign Employment,romanized,manpower ujuri
+dofe,Department of Foreign Employment,romanized,labour permit nabikaran
+dofe,Department of Foreign Employment,romanized,manpower le thagyo kaha ujuri garne
+dofe,Department of Foreign Employment,devanagari,श्रम स्वीकृति
+dofe,Department of Foreign Employment,devanagari,पुनः श्रम स्वीकृति
+dofe,Department of Foreign Employment,devanagari,वैदेशिक रोजगार विभाग
+dofe,Department of Foreign Employment,devanagari,म्यानपावर सूची
+dofe,Department of Foreign Employment,devanagari,वैदेशिक रोजगार उजुरी
+dofe,Department of Foreign Employment,devanagari,श्रम स्वीकृति अनलाइनबाट कसरी लिने
+police,Nepal Police,english,police clearance
+police,Nepal Police,english,police report online form
+police,Nepal Police,english,police report status
+police,Nepal Police,english,nepal police
+police,Nepal Police,english,file police complaint
+police,Nepal Police,english,cyber crime complaint
+police,Nepal Police,english,I need a police clearance certificate urgently
+police,Nepal Police,english,pcc
+police,Nepal Police,english,character certificate
+police,Nepal Police,romanized,prahari prativedan
+police,Nepal Police,romanized,nepal prahari
+police,Nepal Police,romanized,prahari charitra praman patra
+police,Nepal Police,romanized,police report bharne
+police,Nepal Police,romanized,jaheri darkhast
+police,Nepal Police,romanized,prahari ma ujuri
+police,Nepal Police,romanized,mero police report aayo ki aayena
+police,Nepal Police,devanagari,नेपाल प्रहरी
+police,Nepal Police,devanagari,प्रहरी प्रतिवेदन
+police,Nepal Police,devanagari,प्रहरी चारित्रिक प्रमाणपत्र
+police,Nepal Police,devanagari,जाहेरी दरखास्त
+police,Nepal Police,devanagari,साइबर अपराध उजुरी
+police,Nepal Police,devanagari,प्रहरी प्रतिवेदन अनलाइनबाट कसरी लिने
+neb,National Examinations Board,english,neb
+neb,National Examinations Board,english,see result
+neb,National Examinations Board,english,class 12 result
+neb,National Examinations Board,english,+2 transcript
+neb,National Examinations Board,english,neb rechecking
+neb,National Examinations Board,english,grade increment exam
+neb,National Examinations Board,english,when will the see exam routine come out
+neb,National Examinations Board,english,neb migration certificate
+neb,National Examinations Board,romanized,see natija
+neb,National Examinations Board,romanized,kaksha 12 pariksha
+neb,National Examinations Board,romanized,neb ko marksheet
+neb,National Examinations Board,romanized,see ko gpa herne
+neb,National Examinations Board,romanized,plus two ko result kahile aauchha
+neb,National Examinations Board,romanized,rastriya parikshya board
+neb,National Examinations Board,romanized,gred badhaune
+neb,National Examinations Board,devanagari,राष्ट्रिय परीक्षा बोर्ड
+neb,National Examinations Board,devanagari,एसईई नतिजा
+neb,National Examinations Board,devanagari,कक्षा १२ परीक्षा
+neb,National Examinations Board,devanagari,पुनर्योग
+neb,National Examinations Board,devanagari,ग्रेड वृद्धि परीक्षा
+neb,National Examinations Board,devanagari,एसईईको ग्रेडसिट कसरी निकाल्ने
+ssf,Social Security Fund,english,ssf
+ssf,Social Security Fund,english,social security fund
+ssf,Social Security Fund,english,ssf registration
+ssf,Social Security Fund,english,ssf contribution
+ssf,Social Security Fund,english,ssf claim
+ssf,Social Security Fund,english,employer ssf enrollment
+ssf,Social Security Fund,english,how much of my salary goes to ssf
+ssf,Social Security Fund,romanized,samajik surakshya kosh
+ssf,Social Security Fund,romanized,ssf ma jodine
+ssf,Social Security Fund,romanized,ssf ko paisa jhikne
+ssf,Social Security Fund,romanized,ssf yogdan dar
+ssf,Social Security Fund,romanized,ssf id herne
+ssf,Social Security Fund,romanized,ssf ko pension
+ssf,Social Security Fund,romanized,ssf bata upachar kharcha kasari paune
+ssf,Social Security Fund,devanagari,सामाजिक सुरक्षा कोष
+ssf,Social Security Fund,devanagari,एसएसएफ दर्ता
+ssf,Social Security Fund,devanagari,योगदानमा आधारित सामाजिक सुरक्षा
+ssf,Social Security Fund,devanagari,एसएसएफ योगदान रकम
+ssf,Social Security Fund,devanagari,एसएसएफ दाबी भुक्तानी
+ssf,Social Security Fund,devanagari,विदेशमा बस्ने श्रमिक एसएसएफमा कसरी जोडिने
+nea,Nepal Electricity Authority,english,nea
+nea,Nepal Electricity Authority,english,electricity bill
+nea,Nepal Electricity Authority,english,new electricity connection
+nea,Nepal Electricity Authority,english,power outage
+nea,Nepal Electricity Authority,english,nea customer id
+nea,Nepal Electricity Authority,english,electricity meter transfer
+nea,Nepal Electricity Authority,english,my power is out who do I call
+nea,Nepal Electricity Authority,english,load shedding
+nea,Nepal Electricity Authority,romanized,bijuli bill tirne
+nea,Nepal Electricity Authority,romanized,bidhyut pradhikaran
+nea,Nepal Electricity Authority,romanized,naya bijuli mitar
+nea,Nepal Electricity Authority,romanized,batti gayo
+nea,Nepal Electricity Authority,romanized,bijuli mahsul
+nea,Nepal Electricity Authority,romanized,bijuli ko line aayena
+nea,Nepal Electricity Authority,romanized,ghar ma bijuli jodan garna kati lagcha
+nea,Nepal Electricity Authority,devanagari,विद्युत प्राधिकरण
+nea,Nepal Electricity Authority,devanagari,बिजुली महसुल
+nea,Nepal Electricity Authority,devanagari,नयाँ बिजुली मिटर
+nea,Nepal Electricity Authority,devanagari,बत्ती गयो
+nea,Nepal Electricity Authority,devanagari,विद्युत ग्राहक नम्बर
+nea,Nepal Electricity Authority,devanagari,बिजुलीको बिल अनलाइनबाट कसरी तिर्ने
+nta,Nepal Telecommunications Authority,english,nta
+nta,Nepal Telecommunications Authority,english,mdms
+nta,Nepal Telecommunications Authority,english,imei check
+nta,Nepal Telecommunications Authority,english,register phone from abroad
+nta,Nepal Telecommunications Authority,english,isp license
+nta,Nepal Telecommunications Authority,english,telecom complaint
+nta,Nepal Telecommunications Authority,english,is my new phone registered in nepal
+nta,Nepal Telecommunications Authority,romanized,mobail darta
+nta,Nepal Telecommunications Authority,romanized,dursanchar pradhikaran
+nta,Nepal Telecommunications Authority,romanized,imei darta bhayo ki nai
+nta,Nepal Telecommunications Authority,romanized,internet ko gunaso
+nta,Nepal Telecommunications Authority,romanized,sim ko niyam
+nta,Nepal Telecommunications Authority,romanized,bidesh bata lyako mobile
+nta,Nepal Telecommunications Authority,romanized,mobile darta nabhaye ke huncha
+nta,Nepal Telecommunications Authority,devanagari,दूरसञ्चार प्राधिकरण
+nta,Nepal Telecommunications Authority,devanagari,मोबाइल दर्ता
+nta,Nepal Telecommunications Authority,devanagari,आईएमईआई जाँच
+nta,Nepal Telecommunications Authority,devanagari,इन्टरनेट सेवा गुनासो
+nta,Nepal Telecommunications Authority,devanagari,सिम दर्ता
+nta,Nepal Telecommunications Authority,devanagari,विदेशबाट ल्याएको मोबाइल कसरी दर्ता गर्ने
+consular,Department of Consular Services,english,neats
+consular,Department of Consular Services,english,document attestation
+consular,Department of Consular Services,english,consular services
+consular,Department of Consular Services,english,certificate attestation online
+consular,Department of Consular Services,english,consular attestation
+consular,Department of Consular Services,english,consular help abroad
+consular,Department of Consular Services,english,how do I get my documents attested for use abroad
+consular,Department of Consular Services,english,mofa attestation
+consular,Department of Consular Services,romanized,kagajat pramanikaran
+consular,Department of Consular Services,romanized,consular sewa bibhag
+consular,Department of Consular Services,romanized,pramanikaran ko form
+consular,Department of Consular Services,romanized,shaikshik pramanikaran
+consular,Department of Consular Services,romanized,kaagaj attest garne
+consular,Department of Consular Services,romanized,bidesh ma nepali lai sahayata
+consular,Department of Consular Services,romanized,pramanikaran ko lagi kati shulka lagcha
+consular,Department of Consular Services,devanagari,कन्सुलर सेवा विभाग
+consular,Department of Consular Services,devanagari,कागजात प्रमाणीकरण
+consular,Department of Consular Services,devanagari,शैक्षिक प्रमाणपत्र प्रमाणीकरण
+consular,Department of Consular Services,devanagari,प्रमाणीकरण दस्तुर
+consular,Department of Consular Services,devanagari,कन्सुलर सहायता
+consular,Department of Consular Services,devanagari,विदेश लैजाने कागजात कसरी प्रमाणीकरण गर्ने
+doind,Department of Industry,english,industry department
+doind,Department of Industry,english,industry registration
+doind,Department of Industry,english,fdi approval
+doind,Department of Industry,english,trademark registration
+doind,Department of Industry,english,ipas
+doind,Department of Industry,english,patent application
+doind,Department of Industry,english,how can a foreigner invest in a nepali industry
+doind,Department of Industry,romanized,udyog darta
+doind,Department of Industry,romanized,udhyog bibhag
+doind,Department of Industry,romanized,videshi lagani
+doind,Department of Industry,romanized,trademark khojne
+doind,Department of Industry,romanized,patent darta
+doind,Department of Industry,romanized,audyogik sampati
+doind,Department of Industry,romanized,mero brand ko trademark kasari darta garne
+doind,Department of Industry,devanagari,उद्योग विभाग
+doind,Department of Industry,devanagari,उद्योग दर्ता
+doind,Department of Industry,devanagari,विदेशी लगानी
+doind,Department of Industry,devanagari,ट्रेडमार्क दर्ता
+doind,Department of Industry,devanagari,पेटेन्ट
+doind,Department of Industry,devanagari,उद्योग दर्ता गर्न के के कागजात चाहिन्छ
+dos,Department of Survey,english,department of survey
+dos,Department of Survey,english,cadastral map
+dos,Department of Survey,english,plot map
+dos,Department of Survey,english,land survey
+dos,Department of Survey,english,topographic map
+dos,Department of Survey,english,trace map
+dos,Department of Survey,english,how do I get a copy of my plot map
+dos,Department of Survey,romanized,napi karyalaya
+dos,Department of Survey,romanized,jagga ko naksha
+dos,Department of Survey,romanized,kitta napi
+dos,Department of Survey,romanized,napi bata trace
+dos,Department of Survey,romanized,naksa ko prati
+dos,Department of Survey,romanized,mero kitta naksa
+dos,Department of Survey,romanized,mero jagga ko naksa online kasari herne
+dos,Department of Survey,devanagari,नापी कार्यालय
+dos,Department of Survey,devanagari,जग्गाको नक्सा
+dos,Department of Survey,devanagari,कित्ता नापी
+dos,Department of Survey,devanagari,ट्रेस नक्सा
+dos,Department of Survey,devanagari,नापी विभाग
+dos,Department of Survey,devanagari,नापी विभागबाट नक्सा कसरी लिने
+eps-korea,EPS Korea Section (Employment Permit System),english,eps
+eps-korea,EPS Korea Section (Employment Permit System),english,eps topik
+eps-korea,EPS Korea Section (Employment Permit System),english,korean language test
+eps-korea,EPS Korea Section (Employment Permit System),english,eps roster
+eps-korea,EPS Korea Section (Employment Permit System),english,korea job application
+eps-korea,EPS Korea Section (Employment Permit System),english,eps topik result
+eps-korea,EPS Korea Section (Employment Permit System),english,when does the next eps form open
+eps-korea,EPS Korea Section (Employment Permit System),romanized,korea jane tarika
+eps-korea,EPS Korea Section (Employment Permit System),romanized,koriya bhasa parikshya
+eps-korea,EPS Korea Section (Employment Permit System),romanized,eps ko form
+eps-korea,EPS Korea Section (Employment Permit System),romanized,eps ko natija
+eps-korea,EPS Korea Section (Employment Permit System),romanized,korea ko kaam
+eps-korea,EPS Korea Section (Employment Permit System),romanized,eps ko roster herne
+eps-korea,EPS Korea Section (Employment Permit System),romanized,eps bata korea jana kati kharcha lagcha
+eps-korea,EPS Korea Section (Employment Permit System),devanagari,ईपीएस कोरिया
+eps-korea,EPS Korea Section (Employment Permit System),devanagari,कोरियाली भाषा परीक्षा
+eps-korea,EPS Korea Section (Employment Permit System),devanagari,ईपीएस फारम
+eps-korea,EPS Korea Section (Employment Permit System),devanagari,ईपीएस नतिजा
+eps-korea,EPS Korea Section (Employment Permit System),devanagari,कोरिया रोजगारी
+eps-korea,EPS Korea Section (Employment Permit System),devanagari,ईपीएसबाट कोरिया कसरी जाने
+supremecourt,Supreme Court of Nepal,english,supreme court
+supremecourt,Supreme Court of Nepal,english,sc case status
+supremecourt,Supreme Court of Nepal,english,cause list
+supremecourt,Supreme Court of Nepal,english,writ petition
+supremecourt,Supreme Court of Nepal,english,sc verdict
+supremecourt,Supreme Court of Nepal,english,sc hearing date
+supremecourt,Supreme Court of Nepal,english,check my court case status online
+supremecourt,Supreme Court of Nepal,romanized,sarbochha adalat
+supremecourt,Supreme Court of Nepal,romanized,peshi tarekh
+supremecourt,Supreme Court of Nepal,romanized,peshi suchi
+supremecourt,Supreme Court of Nepal,romanized,rit nivedan
+supremecourt,Supreme Court of Nepal,romanized,sarvochcha ko faisala
+supremecourt,Supreme Court of Nepal,romanized,mudda no herne
+supremecourt,Supreme Court of Nepal,romanized,mero mudda ko peshi kahile cha
+supremecourt,Supreme Court of Nepal,devanagari,सर्वोच्च अदालत
+supremecourt,Supreme Court of Nepal,devanagari,पेसी सूची
+supremecourt,Supreme Court of Nepal,devanagari,रिट निवेदन
+supremecourt,Supreme Court of Nepal,devanagari,मुद्दाको स्थिति
+supremecourt,Supreme Court of Nepal,devanagari,सर्वोच्चको फैसला
+supremecourt,Supreme Court of Nepal,devanagari,मेरो मुद्दाको पेसी कहिले छ
+nrb,Nepal Rastra Bank,english,nrb
+nrb,Nepal Rastra Bank,english,exchange rate
+nrb,Nepal Rastra Bank,english,forex rate today
+nrb,Nepal Rastra Bank,english,monetary policy
+nrb,Nepal Rastra Bank,english,dollar card limit
+nrb,Nepal Rastra Bank,english,bank complaint nrb
+nrb,Nepal Rastra Bank,english,what is today's dollar to rupee rate
+nrb,Nepal Rastra Bank,english,usd to npr
+nrb,Nepal Rastra Bank,romanized,rastra bank
+nrb,Nepal Rastra Bank,romanized,videshi mudra sataune
+nrb,Nepal Rastra Bank,romanized,maudrik niti
+nrb,Nepal Rastra Bank,romanized,dolar ko bhaau
+nrb,Nepal Rastra Bank,romanized,byajdar
+nrb,Nepal Rastra Bank,romanized,bank biruddha gunaso
+nrb,Nepal Rastra Bank,romanized,bidesh jada kati dollar saata paune
+nrb,Nepal Rastra Bank,devanagari,नेपाल राष्ट्र बैंक
+nrb,Nepal Rastra Bank,devanagari,विनिमय दर
+nrb,Nepal Rastra Bank,devanagari,मौद्रिक नीति
+nrb,Nepal Rastra Bank,devanagari,विदेशी मुद्रा सटही
+nrb,Nepal Rastra Bank,devanagari,बैंकविरुद्ध गुनासो
+nrb,Nepal Rastra Bank,devanagari,आज डलरको भाउ कति छ
+mowcsc,"Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",english,social security allowance
+mowcsc,"Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",english,senior citizen allowance
+mowcsc,"Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",english,widow allowance
+mowcsc,"Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",english,disability allowance
+mowcsc,"Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",english,child nutrition grant
+mowcsc,"Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",english,ministry of women and children
+mowcsc,"Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",english,am I eligible for the old age allowance
+mowcsc,"Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",romanized,briddha bhatta
+mowcsc,"Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",romanized,samajik suraksha bhatta
+mowcsc,"Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",romanized,ekal mahila bhatta
+mowcsc,"Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",romanized,apang bhatta
+mowcsc,"Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",romanized,mahila mantralaya
+mowcsc,"Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",romanized,balposhan anudan
+mowcsc,"Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",romanized,bhatta nabikaran kahile garne
+mowcsc,"Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",devanagari,ज्येष्ठ नागरिक भत्ता
+mowcsc,"Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",devanagari,सामाजिक सुरक्षा भत्ता
+mowcsc,"Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",devanagari,एकल महिला भत्ता
+mowcsc,"Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",devanagari,अपाङ्गता भत्ता
+mowcsc,"Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",devanagari,महिला मन्त्रालय
+mowcsc,"Ministry of Women, Children, Gender and Sexual Minorities, and Social Security",devanagari,वृद्ध भत्ता पाउन के गर्नुपर्छ
+molcfaga,"Ministry of Land Management, Co-operatives, Federal Affairs and General Administration",english,molcfaga
+molcfaga,"Ministry of Land Management, Co-operatives, Federal Affairs and General Administration",english,mofaga
+molcfaga,"Ministry of Land Management, Co-operatives, Federal Affairs and General Administration",english,cooperative regulation
+molcfaga,"Ministry of Land Management, Co-operatives, Federal Affairs and General Administration",english,local government
+molcfaga,"Ministry of Land Management, Co-operatives, Federal Affairs and General Administration",english,landless squatters
+molcfaga,"Ministry of Land Management, Co-operatives, Federal Affairs and General Administration",english,civil servant transfer
+molcfaga,"Ministry of Land Management, Co-operatives, Federal Affairs and General Administration",english,which ministry oversees municipalities in nepal
+molcfaga,"Ministry of Land Management, Co-operatives, Federal Affairs and General Administration",romanized,sahakari bibhag
+molcfaga,"Ministry of Land Management, Co-operatives, Federal Affairs and General Administration",romanized,sanghiya mamila mantralaya
+molcfaga,"Ministry of Land Management, Co-operatives, Federal Affairs and General Administration",romanized,sthaniya tah
+molcfaga,"Ministry of Land Management, Co-operatives, Federal Affairs and General Administration",romanized,gaupalika suchi
+molcfaga,"Ministry of Land Management, Co-operatives, Federal Affairs and General Administration",romanized,sukumbasi samasya
+molcfaga,"Ministry of Land Management, Co-operatives, Federal Affairs and General Administration",romanized,karmachari saruwa
+molcfaga,"Ministry of Land Management, Co-operatives, Federal Affairs and General Administration",romanized,samanya prasasan
+molcfaga,"Ministry of Land Management, Co-operatives, Federal Affairs and General Administration",devanagari,सहकारी मन्त्रालय
+molcfaga,"Ministry of Land Management, Co-operatives, Federal Affairs and General Administration",devanagari,सङ्घीय मामिला
+molcfaga,"Ministry of Land Management, Co-operatives, Federal Affairs and General Administration",devanagari,स्थानीय तह
+molcfaga,"Ministry of Land Management, Co-operatives, Federal Affairs and General Administration",devanagari,सुकुम्बासी
+molcfaga,"Ministry of Land Management, Co-operatives, Federal Affairs and General Administration",devanagari,कर्मचारी सरुवा
+molcfaga,"Ministry of Land Management, Co-operatives, Federal Affairs and General Administration",devanagari,सामान्य प्रशासन मन्त्रालय
+customs,Department of Customs,english,customs department
+customs,Department of Customs,english,customs duty
+customs,Department of Customs,english,import duty nepal
+customs,Department of Customs,english,customs tariff
+customs,Department of Customs,english,exim code
+customs,Department of Customs,english,customs baggage limit
+customs,Department of Customs,english,how much gold can I bring through customs
+customs,Department of Customs,english,customs clearance
+customs,Department of Customs,romanized,bhansar bibhag
+customs,Department of Customs,romanized,bhansar mahasul
+customs,Department of Customs,romanized,bansar karyalaya
+customs,Department of Customs,romanized,aayat bhansar
+customs,Department of Customs,romanized,niryat bhansar prakriya
+customs,Department of Customs,romanized,bhansar chhut
+customs,Department of Customs,romanized,bidesh bata auda kati saman lyauna paincha
+customs,Department of Customs,devanagari,भन्सार विभाग
+customs,Department of Customs,devanagari,भन्सार महसुल
+customs,Department of Customs,devanagari,आयात भन्सार
+customs,Department of Customs,devanagari,निर्यात प्रक्रिया
+customs,Department of Customs,devanagari,भन्सार दरबन्दी
+customs,Department of Customs,devanagari,विदेशबाट आउँदा कति सामान ल्याउन पाइन्छ
+moest,Ministry of Education and Sports,english,moest
+moest,Ministry of Education and Sports,english,education ministry
+moest,Ministry of Education and Sports,english,study abroad noc
+moest,Ministry of Education and Sports,english,noc portal
+moest,Ministry of Education and Sports,english,moest scholarship
+moest,Ministry of Education and Sports,english,educational consultancy license
+moest,Ministry of Education and Sports,english,how do I get an noc to study in australia
+moest,Ministry of Education and Sports,english,no objection certificate
+moest,Ministry of Education and Sports,romanized,shiksha mantralaya
+moest,Ministry of Education and Sports,romanized,sikshya niti
+moest,Ministry of Education and Sports,romanized,baideshik adhyayan anumati
+moest,Ministry of Education and Sports,romanized,noc banaune tarika
+moest,Ministry of Education and Sports,romanized,moest ko chhatravritti
+moest,Ministry of Education and Sports,romanized,rastriya khelkud niti
+moest,Ministry of Education and Sports,romanized,bidesh padhna jana noc kasari line
+moest,Ministry of Education and Sports,devanagari,शिक्षा मन्त्रालय
+moest,Ministry of Education and Sports,devanagari,वैदेशिक अध्ययन अनुमति
+moest,Ministry of Education and Sports,devanagari,एनओसी आवेदन
+moest,Ministry of Education and Sports,devanagari,विदेशी छात्रवृत्ति
+moest,Ministry of Education and Sports,devanagari,खेलकुद मन्त्रालय
+moest,Ministry of Education and Sports,devanagari,विदेश पढ्न जान एनओसी कसरी लिने
+opmcm,Office of the Prime Minister and Council of Ministers,english,opmcm
+opmcm,Office of the Prime Minister and Council of Ministers,english,prime minister office
+opmcm,Office of the Prime Minister and Council of Ministers,english,cabinet decision
+opmcm,Office of the Prime Minister and Council of Ministers,english,hello sarkar
+opmcm,Office of the Prime Minister and Council of Ministers,english,1111 complaint hotline
+opmcm,Office of the Prime Minister and Council of Ministers,english,pm office nepal
+opmcm,Office of the Prime Minister and Council of Ministers,english,where can I report a government office that ignores me
+opmcm,Office of the Prime Minister and Council of Ministers,romanized,pradhanmantri karyalaya
+opmcm,Office of the Prime Minister and Council of Ministers,romanized,mantriparishad ko nirnaya
+opmcm,Office of the Prime Minister and Council of Ministers,romanized,pradhanmantri lai gunaso
+opmcm,Office of the Prime Minister and Council of Ministers,romanized,sarkari kam ko gunaso
+opmcm,Office of the Prime Minister and Council of Ministers,romanized,baluwatar pm karyalaya
+opmcm,Office of the Prime Minister and Council of Ministers,romanized,1111 ma gunaso
+opmcm,Office of the Prime Minister and Council of Ministers,romanized,sarkari karyalaya le kaam garena kaha gunaso garne
+opmcm,Office of the Prime Minister and Council of Ministers,devanagari,प्रधानमन्त्री कार्यालय
+opmcm,Office of the Prime Minister and Council of Ministers,devanagari,मन्त्रिपरिषद्को निर्णय
+opmcm,Office of the Prime Minister and Council of Ministers,devanagari,हेलो सरकार
+opmcm,Office of the Prime Minister and Council of Ministers,devanagari,११११ गुनासो
+opmcm,Office of the Prime Minister and Council of Ministers,devanagari,प्रधानमन्त्रीलाई उजुरी
+opmcm,Office of the Prime Minister and Council of Ministers,devanagari,सरकारी कार्यालयको कामबारे कहाँ गुनासो गर्ने
+nec,Nepal Engineering Council,english,engineering council
+nec,Nepal Engineering Council,english,engineer registration
+nec,Nepal Engineering Council,english,nec license
+nec,Nepal Engineering Council,english,nec exam
+nec,Nepal Engineering Council,english,registered engineer search
+nec,Nepal Engineering Council,english,nec renewal
+nec,Nepal Engineering Council,english,how do I register as a civil engineer
+nec,Nepal Engineering Council,romanized,injiniyaring parishad
+nec,Nepal Engineering Council,romanized,engineer darta
+nec,Nepal Engineering Council,romanized,nec ko pariksha
+nec,Nepal Engineering Council,romanized,nec ko natija
+nec,Nepal Engineering Council,romanized,injiniyar license nabikaran
+nec,Nepal Engineering Council,romanized,nec form bharne
+nec,Nepal Engineering Council,romanized,engineering license lina ke garnu parcha
+nec,Nepal Engineering Council,devanagari,इन्जिनियरिङ परिषद्
+nec,Nepal Engineering Council,devanagari,इन्जिनियर दर्ता
+nec,Nepal Engineering Council,devanagari,इन्जिनियरिङ लाइसेन्स परीक्षा
+nec,Nepal Engineering Council,devanagari,इन्जिनियर नवीकरण
+nec,Nepal Engineering Council,devanagari,इन्जिनियरिङ काउन्सिल
+nec,Nepal Engineering Council,devanagari,इन्जिनियरको नाम दर्ता कसरी गर्ने
+ntb,Nepal Tourism Board,english,nepal tourism board
+ntb,Nepal Tourism Board,english,tims card
+ntb,Nepal Tourism Board,english,tims online
+ntb,Nepal Tourism Board,english,trekker registration
+ntb,Nepal Tourism Board,english,tourist places in nepal
+ntb,Nepal Tourism Board,english,ntb office
+ntb,Nepal Tourism Board,english,do I need a tims card for annapurna
+ntb,Nepal Tourism Board,romanized,paryatan board
+ntb,Nepal Tourism Board,romanized,tims banaune
+ntb,Nepal Tourism Board,romanized,padyatri darta
+ntb,Nepal Tourism Board,romanized,nepal ma ghumne thau
+ntb,Nepal Tourism Board,romanized,paryatakiya sthal
+ntb,Nepal Tourism Board,romanized,tims ko shulka
+ntb,Nepal Tourism Board,romanized,trekking jana tims card kaha paincha
+ntb,Nepal Tourism Board,devanagari,नेपाल पर्यटन बोर्ड
+ntb,Nepal Tourism Board,devanagari,टिम्स कार्ड
+ntb,Nepal Tourism Board,devanagari,पदयात्रा दर्ता
+ntb,Nepal Tourism Board,devanagari,पर्यटकीय गन्तव्य
+ntb,Nepal Tourism Board,devanagari,टिम्स शुल्क
+ntb,Nepal Tourism Board,devanagari,ट्रेकिङ जान टिम्स कार्ड कहाँ पाइन्छ
+dhm,Nepal Meteorological Department,english,weather forecast
+dhm,Nepal Meteorological Department,english,nepal weather today
+dhm,Nepal Meteorological Department,english,rainfall forecast
+dhm,Nepal Meteorological Department,english,flood warning
+dhm,Nepal Meteorological Department,english,monsoon update
+dhm,Nepal Meteorological Department,english,meteorological department
+dhm,Nepal Meteorological Department,english,will it rain in kathmandu tomorrow
+dhm,Nepal Meteorological Department,english,dhm weather
+dhm,Nepal Meteorological Department,romanized,mausam purvanuman
+dhm,Nepal Meteorological Department,romanized,aaja ko mausam
+dhm,Nepal Meteorological Department,romanized,pani parcha ki pardaina
+dhm,Nepal Meteorological Department,romanized,baadhi chetawani
+dhm,Nepal Meteorological Department,romanized,barsha ko anuman
+dhm,Nepal Meteorological Department,romanized,mausam bigyan bibhag
+dhm,Nepal Meteorological Department,romanized,bholi kathmandu ma pani parla
+dhm,Nepal Meteorological Department,devanagari,मौसम पूर्वानुमान
+dhm,Nepal Meteorological Department,devanagari,आजको मौसम
+dhm,Nepal Meteorological Department,devanagari,वर्षा पूर्वानुमान
+dhm,Nepal Meteorological Department,devanagari,बाढी चेतावनी
+dhm,Nepal Meteorological Department,devanagari,मनसुन कहिले सुरु हुन्छ
+dhm,Nepal Meteorological Department,devanagari,भोलि पानी पर्छ कि पर्दैन
+sebon,Securities Board of Nepal,english,sebon
+sebon,Securities Board of Nepal,english,securities board
+sebon,Securities Board of Nepal,english,ipo approval
+sebon,Securities Board of Nepal,english,upcoming ipo nepal
+sebon,Securities Board of Nepal,english,stock broker license
+sebon,Securities Board of Nepal,english,sebon investor complaint
+sebon,Securities Board of Nepal,english,which companies have applied for an ipo
+sebon,Securities Board of Nepal,romanized,dhitopatra bord
+sebon,Securities Board of Nepal,romanized,ipo swikriti
+sebon,Securities Board of Nepal,romanized,aagami ipo
+sebon,Securities Board of Nepal,romanized,share broker ijajat
+sebon,Securities Board of Nepal,romanized,share laganikarta gunaso
+sebon,Securities Board of Nepal,romanized,punji bazar niyamak
+sebon,Securities Board of Nepal,romanized,sebon ma ipo ko lagi kun company le aavedan gareko cha
+sebon,Securities Board of Nepal,devanagari,धितोपत्र बोर्ड
+sebon,Securities Board of Nepal,devanagari,आईपीओ स्वीकृति
+sebon,Securities Board of Nepal,devanagari,सेयर ब्रोकर इजाजत
+sebon,Securities Board of Nepal,devanagari,लगानीकर्ता गुनासो
+sebon,Securities Board of Nepal,devanagari,आईपीओ पाइपलाइन
+sebon,Securities Board of Nepal,devanagari,आईपीओका लागि कुन कम्पनीले आवेदन दिए
+nia,Nepal Insurance Authority,english,insurance authority
+nia,Nepal Insurance Authority,english,life insurance rules
+nia,Nepal Insurance Authority,english,insurance complaint
+nia,Nepal Insurance Authority,english,insurance agent license
+nia,Nepal Insurance Authority,english,insurance regulator nepal
+nia,Nepal Insurance Authority,english,list of insurance companies
+nia,Nepal Insurance Authority,english,my insurer refused my claim where do I complain
+nia,Nepal Insurance Authority,romanized,bima pradhikaran
+nia,Nepal Insurance Authority,romanized,beema gunaso
+nia,Nepal Insurance Authority,romanized,jiban bima niyam
+nia,Nepal Insurance Authority,romanized,bima abhikarta license
+nia,Nepal Insurance Authority,romanized,bima company suchi
+nia,Nepal Insurance Authority,romanized,bima samiti
+nia,Nepal Insurance Authority,romanized,bima company le dabi diyena kaha jane
+nia,Nepal Insurance Authority,devanagari,बीमा प्राधिकरण
+nia,Nepal Insurance Authority,devanagari,बीमा गुनासो
+nia,Nepal Insurance Authority,devanagari,बीमा समिति
+nia,Nepal Insurance Authority,devanagari,बीमा अभिकर्ता
+nia,Nepal Insurance Authority,devanagari,बीमा कम्पनी सूची
+nia,Nepal Insurance Authority,devanagari,बीमा दाबी नदिए कहाँ उजुरी गर्ने
+dda,Department of Drug Administration,english,drug administration
+dda,Department of Drug Administration,english,dda nepal
+dda,Department of Drug Administration,english,pharmacy license
+dda,Department of Drug Administration,english,medicine registration
+dda,Department of Drug Administration,english,pharmacy renewal
+dda,Department of Drug Administration,english,banned medicines nepal
+dda,Department of Drug Administration,english,how do I open a pharmacy shop
+dda,Department of Drug Administration,romanized,ausadhi byabastha bibhag
+dda,Department of Drug Administration,romanized,ausadhi pasal darta
+dda,Department of Drug Administration,romanized,pharmacy ko ijajat patra
+dda,Department of Drug Administration,romanized,aushadhi pasal nabikaran
+dda,Department of Drug Administration,romanized,pratibandhit ausadhi
+dda,Department of Drug Administration,romanized,ausadhi ko gunastar janch
+dda,Department of Drug Administration,romanized,medicine pasal kholna ke chahincha
+dda,Department of Drug Administration,devanagari,औषधि व्यवस्था विभाग
+dda,Department of Drug Administration,devanagari,औषधि पसल दर्ता
+dda,Department of Drug Administration,devanagari,फार्मेसी इजाजत
+dda,Department of Drug Administration,devanagari,औषधि आयात अनुमति
+dda,Department of Drug Administration,devanagari,प्रतिबन्धित औषधि
+dda,Department of Drug Administration,devanagari,औषधि पसल खोल्न के चाहिन्छ
+ciaa,Commission for the Investigation of Abuse of Authority,english,ciaa
+ciaa,Commission for the Investigation of Abuse of Authority,english,anti corruption commission
+ciaa,Commission for the Investigation of Abuse of Authority,english,corruption complaint
+ciaa,Commission for the Investigation of Abuse of Authority,english,report bribery
+ciaa,Commission for the Investigation of Abuse of Authority,english,ciaa complaint online
+ciaa,Commission for the Investigation of Abuse of Authority,english,abuse of authority
+ciaa,Commission for the Investigation of Abuse of Authority,english,a government officer asked me for a bribe
+ciaa,Commission for the Investigation of Abuse of Authority,english,107
+ciaa,Commission for the Investigation of Abuse of Authority,romanized,akhtiyar
+ciaa,Commission for the Investigation of Abuse of Authority,romanized,bhrashtachar ko suchana
+ciaa,Commission for the Investigation of Abuse of Authority,romanized,ghus magyo
+ciaa,Commission for the Investigation of Abuse of Authority,romanized,akhtiyar ma ujuri dine
+ciaa,Commission for the Investigation of Abuse of Authority,romanized,bhrastachar ujuri form
+ciaa,Commission for the Investigation of Abuse of Authority,romanized,akhtiyar durupayog aayog
+ciaa,Commission for the Investigation of Abuse of Authority,romanized,karmachari le ghus magyo kaha ujuri garne
+ciaa,Commission for the Investigation of Abuse of Authority,devanagari,अख्तियार
+ciaa,Commission for the Investigation of Abuse of Authority,devanagari,भ्रष्टाचार उजुरी
+ciaa,Commission for the Investigation of Abuse of Authority,devanagari,घुस माग्यो
+ciaa,Commission for the Investigation of Abuse of Authority,devanagari,अख्तियार दुरुपयोग
+ciaa,Commission for the Investigation of Abuse of Authority,devanagari,घुसखोरी
+ciaa,Commission for the Investigation of Abuse of Authority,devanagari,कर्मचारीले घुस मागे कहाँ उजुरी गर्ने
+mof,Ministry of Finance,english,finance ministry
+mof,Ministry of Finance,english,nepal budget
+mof,Ministry of Finance,english,budget speech
+mof,Ministry of Finance,english,economic survey
+mof,Ministry of Finance,english,red book budget
+mof,Ministry of Finance,english,fiscal policy nepal
+mof,Ministry of Finance,english,where can I download this year's budget
+mof,Ministry of Finance,romanized,artha mantralaya
+mof,Ministry of Finance,romanized,nepal ko bajet
+mof,Ministry of Finance,romanized,arthik barsa ko bajet
+mof,Ministry of Finance,romanized,aarthik sarvekshan
+mof,Ministry of Finance,romanized,rato kitab
+mof,Ministry of Finance,romanized,arthamantri
+mof,Ministry of Finance,romanized,yo barsa ko bajet kaha herne
+mof,Ministry of Finance,devanagari,अर्थ मन्त्रालय
+mof,Ministry of Finance,devanagari,नेपालको बजेट
+mof,Ministry of Finance,devanagari,बजेट वक्तव्य
+mof,Ministry of Finance,devanagari,आर्थिक सर्वेक्षण
+mof,Ministry of Finance,devanagari,रातो किताब
+mof,Ministry of Finance,devanagari,यो वर्षको बजेट कहाँ हेर्ने
+caan,Civil Aviation Authority of Nepal,english,caan
+caan,Civil Aviation Authority of Nepal,english,civil aviation authority
+caan,Civil Aviation Authority of Nepal,english,drone permit
+caan,Civil Aviation Authority of Nepal,english,aviation complaint
+caan,Civil Aviation Authority of Nepal,english,tribhuvan airport
+caan,Civil Aviation Authority of Nepal,english,pilot license nepal
+caan,Civil Aviation Authority of Nepal,english,where do I complain about a cancelled flight
+caan,Civil Aviation Authority of Nepal,english,tia flight
+caan,Civil Aviation Authority of Nepal,romanized,nagarik uddayan pradhikaran
+caan,Civil Aviation Authority of Nepal,romanized,drone udaune anumati
+caan,Civil Aviation Authority of Nepal,romanized,airlines gunaso
+caan,Civil Aviation Authority of Nepal,romanized,tribhuwan bimanstal
+caan,Civil Aviation Authority of Nepal,romanized,hawai udaan suraksha
+caan,Civil Aviation Authority of Nepal,romanized,pilot license banaune
+caan,Civil Aviation Authority of Nepal,romanized,aaja ko tia flight kahile cha
+caan,Civil Aviation Authority of Nepal,devanagari,नागरिक उड्डयन प्राधिकरण
+caan,Civil Aviation Authority of Nepal,devanagari,ड्रोन अनुमति
+caan,Civil Aviation Authority of Nepal,devanagari,एयरलाइन्स गुनासो
+caan,Civil Aviation Authority of Nepal,devanagari,त्रिभुवन विमानस्थल
+caan,Civil Aviation Authority of Nepal,devanagari,पाइलट अनुमतिपत्र
+caan,Civil Aviation Authority of Nepal,devanagari,ड्रोन उडाउन अनुमति कसरी लिने
+mec-entrance,Medical Education Commission Entrance Registration (ERA),english,medical education commission
+mec-entrance,Medical Education Commission Entrance Registration (ERA),english,cee exam
+mec-entrance,Medical Education Commission Entrance Registration (ERA),english,mbbs entrance
+mec-entrance,Medical Education Commission Entrance Registration (ERA),english,nursing entrance
+mec-entrance,Medical Education Commission Entrance Registration (ERA),english,bds entrance
+mec-entrance,Medical Education Commission Entrance Registration (ERA),english,mec admit card
+mec-entrance,Medical Education Commission Entrance Registration (ERA),english,when does the cee form open this year
+mec-entrance,Medical Education Commission Entrance Registration (ERA),english,mec era
+mec-entrance,Medical Education Commission Entrance Registration (ERA),romanized,chikitsa shiksha aayog
+mec-entrance,Medical Education Commission Entrance Registration (ERA),romanized,mbbs pravesh pariksha
+mec-entrance,Medical Education Commission Entrance Registration (ERA),romanized,nursing padhna pravesh
+mec-entrance,Medical Education Commission Entrance Registration (ERA),romanized,cee ko aavedan
+mec-entrance,Medical Education Commission Entrance Registration (ERA),romanized,cee parinam
+mec-entrance,Medical Education Commission Entrance Registration (ERA),romanized,md ms ko pravesh
+mec-entrance,Medical Education Commission Entrance Registration (ERA),romanized,cee dina kun kagajat chahincha
+mec-entrance,Medical Education Commission Entrance Registration (ERA),devanagari,चिकित्सा शिक्षा आयोग
+mec-entrance,Medical Education Commission Entrance Registration (ERA),devanagari,एमबीबीएस प्रवेश परीक्षा
+mec-entrance,Medical Education Commission Entrance Registration (ERA),devanagari,नर्सिङ प्रवेश परीक्षा
+mec-entrance,Medical Education Commission Entrance Registration (ERA),devanagari,दन्त चिकित्सा प्रवेश परीक्षा
+mec-entrance,Medical Education Commission Entrance Registration (ERA),devanagari,सीईई नतिजा
+mec-entrance,Medical Education Commission Entrance Registration (ERA),devanagari,सीईई परीक्षा कहिले हुन्छ
+farmer-registration,Farmer Registration System,english,farmer registration
+farmer-registration,Farmer Registration System,english,farmer id card
+farmer-registration,Farmer Registration System,english,farmer listing
+farmer-registration,Farmer Registration System,english,farmer category
+farmer-registration,Farmer Registration System,english,farmer id for subsidy
+farmer-registration,Farmer Registration System,english,farmer id verification
+farmer-registration,Farmer Registration System,english,how do I get a farmer identity number
+farmer-registration,Farmer Registration System,romanized,kisan suchikaran
+farmer-registration,Farmer Registration System,romanized,kisan card
+farmer-registration,Farmer Registration System,romanized,krishak darta
+farmer-registration,Farmer Registration System,romanized,kisan parichayapatra
+farmer-registration,Farmer Registration System,romanized,kisan ko bibaran adyabadhik
+farmer-registration,Farmer Registration System,romanized,krishak anudan yogyata
+farmer-registration,Farmer Registration System,romanized,kisan ko rup ma kasari darta garne
+farmer-registration,Farmer Registration System,devanagari,किसान सूचीकरण
+farmer-registration,Farmer Registration System,devanagari,किसान परिचयपत्र
+farmer-registration,Farmer Registration System,devanagari,कृषक दर्ता
+farmer-registration,Farmer Registration System,devanagari,किसान कार्ड
+farmer-registration,Farmer Registration System,devanagari,कृषि अनुदान सूचीकरण
+farmer-registration,Farmer Registration System,devanagari,किसानको परिचय नम्बर कसरी पाउने
+parks-tickets,National Parks Online Ticketing,english,national park ticket
+parks-tickets,National Parks Online Ticketing,english,chitwan park ticket
+parks-tickets,National Parks Online Ticketing,english,sagarmatha park permit
+parks-tickets,National Parks Online Ticketing,english,dnpwc
+parks-tickets,National Parks Online Ticketing,english,wildlife reserve entry
+parks-tickets,National Parks Online Ticketing,english,langtang park entry
+parks-tickets,National Parks Online Ticketing,english,how much is the entry fee for foreigners at chitwan
+parks-tickets,National Parks Online Ticketing,romanized,nikunj ticket
+parks-tickets,National Parks Online Ticketing,romanized,chitwan nikunj jana
+parks-tickets,National Parks Online Ticketing,romanized,sagarmatha nikunj pravesh
+parks-tickets,National Parks Online Ticketing,romanized,banyajantu aarakshya
+parks-tickets,National Parks Online Ticketing,romanized,nikunj pravesh shulka
+parks-tickets,National Parks Online Ticketing,romanized,bardiya nikunj
+parks-tickets,National Parks Online Ticketing,romanized,rastriya nikunj ko ticket online kasari kinne
+parks-tickets,National Parks Online Ticketing,devanagari,निकुञ्ज टिकट
+parks-tickets,National Parks Online Ticketing,devanagari,चितवन निकुञ्ज
+parks-tickets,National Parks Online Ticketing,devanagari,सगरमाथा निकुञ्ज प्रवेश
+parks-tickets,National Parks Online Ticketing,devanagari,वन्यजन्तु आरक्ष
+parks-tickets,National Parks Online Ticketing,devanagari,निकुञ्ज प्रवेश शुल्क
+parks-tickets,National Parks Online Ticketing,devanagari,निकुञ्जको टिकट अनलाइनबाट कसरी किन्ने
+lawcommission,Nepal Law Commission,english,law commission
+lawcommission,Nepal Law Commission,english,nepal constitution
+lawcommission,Nepal Law Commission,english,nepal acts
+lawcommission,Nepal Law Commission,english,muluki civil code
+lawcommission,Nepal Law Commission,english,evidence act pdf
+lawcommission,Nepal Law Commission,english,where can I download nepali laws in english
+lawcommission,Nepal Law Commission,romanized,muluki ain
+lawcommission,Nepal Law Commission,romanized,kanun aayog
+lawcommission,Nepal Law Commission,romanized,nepal ko sambidhan
+lawcommission,Nepal Law Commission,romanized,muluki dewani sanhita
+lawcommission,Nepal Law Commission,romanized,ain niyamawali
+lawcommission,Nepal Law Commission,romanized,upabhokta sanrakshan ain
+lawcommission,Nepal Law Commission,romanized,faujdari samhita
+lawcommission,Nepal Law Commission,romanized,nepal ka ain haru kaha download garne
+lawcommission,Nepal Law Commission,devanagari,नेपाल कानून आयोग
+lawcommission,Nepal Law Commission,devanagari,नेपालको संविधान
+lawcommission,Nepal Law Commission,devanagari,मुलुकी देवानी संहिता
+lawcommission,Nepal Law Commission,devanagari,ऐन नियमावली
+lawcommission,Nepal Law Commission,devanagari,उपभोक्ता संरक्षण ऐन
+lawcommission,Nepal Law Commission,devanagari,नेपालका ऐनहरू कहाँ पाइन्छन्
+dohs,Department of Health Services,english,dohs
+dohs,Department of Health Services,english,department of health services
+dohs,Department of Health Services,english,vaccination schedule
+dohs,Department of Health Services,english,tuberculosis control program
+dohs,Department of Health Services,english,dengue prevention
+dohs,Department of Health Services,english,family planning program
+dohs,Department of Health Services,english,which vaccines does my child need
+dohs,Department of Health Services,romanized,swasthya sewa bibhag
+dohs,Department of Health Services,romanized,khop karyakram
+dohs,Department of Health Services,romanized,dadura ko khop
+dohs,Department of Health Services,romanized,dengue roktham
+dohs,Department of Health Services,romanized,pariwar niyojan
+dohs,Department of Health Services,romanized,surakshit matritwa
+dohs,Department of Health Services,romanized,bachcha lai kun kun khop lagaunu parcha
+dohs,Department of Health Services,devanagari,स्वास्थ्य सेवा विभाग
+dohs,Department of Health Services,devanagari,राष्ट्रिय खोप कार्यक्रम
+dohs,Department of Health Services,devanagari,खोप तालिका
+dohs,Department of Health Services,devanagari,डेंगु रोकथाम
+dohs,Department of Health Services,devanagari,परिवार नियोजन
+dohs,Department of Health Services,devanagari,बच्चालाई कुन कुन खोप लगाउनुपर्छ
+dor,Department of Roads,english,department of roads
+dor,Department of Roads,english,highway status
+dor,Department of Roads,english,road closure update
+dor,Department of Roads,english,prithvi highway
+dor,Department of Roads,english,bridge construction projects
+dor,Department of Roads,english,national highway projects
+dor,Department of Roads,english,is the narayanghat mugling road open today
+dor,Department of Roads,romanized,sadak bibhag
+dor,Department of Roads,romanized,rajmarg
+dor,Department of Roads,romanized,sadak banda
+dor,Department of Roads,romanized,pul nirman
+dor,Department of Roads,romanized,madhya pahadi lokmarg
+dor,Department of Roads,romanized,sadak bistar
+dor,Department of Roads,romanized,mugling bato khula cha ki chaina
+dor,Department of Roads,devanagari,सडक विभाग
+dor,Department of Roads,devanagari,राजमार्ग
+dor,Department of Roads,devanagari,सडक अवरुद्ध
+dor,Department of Roads,devanagari,पुल निर्माण
+dor,Department of Roads,devanagari,मध्यपहाडी लोकमार्ग
+dor,Department of Roads,devanagari,मुग्लिनको बाटो खुला छ कि छैन
+nso,National Statistics Office,english,national statistics office
+nso,National Statistics Office,english,nepal census
+nso,National Statistics Office,english,census report
+nso,National Statistics Office,english,nepal population data
+nso,National Statistics Office,english,economic census
+nso,National Statistics Office,english,gdp of nepal
+nso,National Statistics Office,english,what is the population of my district
+nso,National Statistics Office,english,cbs nepal
+nso,National Statistics Office,romanized,rastriya tathyanka karyalaya
+nso,National Statistics Office,romanized,janaganana
+nso,National Statistics Office,romanized,janaganana pratibedan
+nso,National Statistics Office,romanized,janasankhya tathyanka
+nso,National Statistics Office,romanized,aarthik ganana
+nso,National Statistics Office,romanized,kul gharelu utpadan
+nso,National Statistics Office,romanized,mero jilla ko janasankhya kati cha
+nso,National Statistics Office,devanagari,राष्ट्रिय तथ्याङ्क कार्यालय
+nso,National Statistics Office,devanagari,जनगणना
+nso,National Statistics Office,devanagari,कुल गार्हस्थ्य उत्पादन
+nso,National Statistics Office,devanagari,जनसङ्ख्या तथ्याङ्क
+nso,National Statistics Office,devanagari,आर्थिक गणना
+nso,National Statistics Office,devanagari,मेरो जिल्लाको जनसङ्ख्या कति छ
+fcgo,Financial Comptroller General Office,english,fcgo
+fcgo,Financial Comptroller General Office,english,financial comptroller general
+fcgo,Financial Comptroller General Office,english,district treasury office
+fcgo,Financial Comptroller General Office,english,revenue voucher
+fcgo,Financial Comptroller General Office,english,rmis payment
+fcgo,Financial Comptroller General Office,english,government expenditure report
+fcgo,Financial Comptroller General Office,english,how do I generate a revenue voucher
+fcgo,Financial Comptroller General Office,english,ebp number
+fcgo,Financial Comptroller General Office,romanized,mahalekha niyantrak
+fcgo,Financial Comptroller General Office,romanized,kosh tatha lekha niyantrak
+fcgo,Financial Comptroller General Office,romanized,ekal khata kosh
+fcgo,Financial Comptroller General Office,romanized,sarkari kharcha bibaran
+fcgo,Financial Comptroller General Office,romanized,rajaswa dakhila
+fcgo,Financial Comptroller General Office,romanized,sutra pranali
+fcgo,Financial Comptroller General Office,romanized,sarkari rajaswa voucher kasari banaune
+fcgo,Financial Comptroller General Office,devanagari,महालेखा नियन्त्रक कार्यालय
+fcgo,Financial Comptroller General Office,devanagari,कोष तथा लेखा नियन्त्रक
+fcgo,Financial Comptroller General Office,devanagari,एकल खाता कोष
+fcgo,Financial Comptroller General Office,devanagari,सरकारी खर्च विवरण
+fcgo,Financial Comptroller General Office,devanagari,एकीकृत राजस्व व्यवस्थापन
+fcgo,Financial Comptroller General Office,devanagari,सरकारी राजस्व भौचर कसरी बनाउने
+parliament,Federal Parliament of Nepal,english,federal parliament
+parliament,Federal Parliament of Nepal,english,house of representatives
+parliament,Federal Parliament of Nepal,english,national assembly nepal
+parliament,Federal Parliament of Nepal,english,parliament bill
+parliament,Federal Parliament of Nepal,english,list of mps
+parliament,Federal Parliament of Nepal,english,parliament session
+parliament,Federal Parliament of Nepal,english,what bills is parliament discussing now
+parliament,Federal Parliament of Nepal,romanized,sanghiya sansad
+parliament,Federal Parliament of Nepal,romanized,pratinidhi sabha
+parliament,Federal Parliament of Nepal,romanized,rastriya sabha
+parliament,Federal Parliament of Nepal,romanized,bidheyak
+parliament,Federal Parliament of Nepal,romanized,sansadharu ko suchi
+parliament,Federal Parliament of Nepal,romanized,sansad baithak
+parliament,Federal Parliament of Nepal,romanized,sansad ma kun bidheyak chhalfal hudai cha
+parliament,Federal Parliament of Nepal,devanagari,सङ्घीय संसद
+parliament,Federal Parliament of Nepal,devanagari,प्रतिनिधि सभा
+parliament,Federal Parliament of Nepal,devanagari,राष्ट्रिय सभा
+parliament,Federal Parliament of Nepal,devanagari,विधेयक
+parliament,Federal Parliament of Nepal,devanagari,सांसद सूची
+parliament,Federal Parliament of Nepal,devanagari,संसदमा अहिले कुन विधेयक छलफल हुँदैछ
+nwc,National Women Commission,english,national women commission
+nwc,National Women Commission,english,1145
+nwc,National Women Commission,english,domestic violence helpline
+nwc,National Women Commission,english,gender based violence complaint
+nwc,National Women Commission,english,report harassment of women
+nwc,National Women Commission,english,nwc complaint
+nwc,National Women Commission,english,who can help a woman facing domestic abuse
+nwc,National Women Commission,romanized,mahila aayog
+nwc,National Women Commission,romanized,gharelu hinsa
+nwc,National Women Commission,romanized,laingik hinsa
+nwc,National Women Commission,romanized,1145 ma phone
+nwc,National Women Commission,romanized,mahila mathi bhedbhav
+nwc,National Women Commission,romanized,mahila mathi hinsa ujuri
+nwc,National Women Commission,romanized,ghar ma kutaai khane mahila le kaha samparka garne
+nwc,National Women Commission,devanagari,राष्ट्रिय महिला आयोग
+nwc,National Women Commission,devanagari,घरेलु हिंसा
+nwc,National Women Commission,devanagari,लैङ्गिक हिंसा
+nwc,National Women Commission,devanagari,११४५ हेल्पलाइन
+nwc,National Women Commission,devanagari,महिलामाथिको विभेद
+nwc,National Women Commission,devanagari,हिंसापीडित महिलाले कहाँ सहयोग पाउँछन्
+mofa,Ministry of Foreign Affairs,english,mofa
+mofa,Ministry of Foreign Affairs,english,foreign ministry
+mofa,Ministry of Foreign Affairs,english,nepali embassy
+mofa,Ministry of Foreign Affairs,english,embassy in qatar
+mofa,Ministry of Foreign Affairs,english,diplomatic relations
+mofa,Ministry of Foreign Affairs,english,foreign affairs nepal
+mofa,Ministry of Foreign Affairs,english,how do I contact the nepali embassy in malaysia
+mofa,Ministry of Foreign Affairs,romanized,pararastra mantralaya
+mofa,Ministry of Foreign Affairs,romanized,nepali dutawas
+mofa,Ministry of Foreign Affairs,romanized,bidesh niti
+mofa,Ministry of Foreign Affairs,romanized,dutawas ko thegana
+mofa,Ministry of Foreign Affairs,romanized,kutnitik sambandha
+mofa,Ministry of Foreign Affairs,romanized,qatar ma nepali rajdut
+mofa,Ministry of Foreign Affairs,romanized,malaysia ma nepali dutawas ko number
+mofa,Ministry of Foreign Affairs,devanagari,परराष्ट्र मन्त्रालय
+mofa,Ministry of Foreign Affairs,devanagari,नेपाली दूतावास
+mofa,Ministry of Foreign Affairs,devanagari,विदेशस्थित नेपाली नियोग
+mofa,Ministry of Foreign Affairs,devanagari,कूटनीतिक सम्बन्ध
+mofa,Ministry of Foreign Affairs,devanagari,राजदूत नियुक्ति
+mofa,Ministry of Foreign Affairs,devanagari,मलेसियाको नेपाली दूतावासमा कसरी सम्पर्क गर्ने
+moless,"Ministry of Youth, Labour and Employment",english,labour ministry
+moless,"Ministry of Youth, Labour and Employment",english,minimum wage nepal
+moless,"Ministry of Youth, Labour and Employment",english,youth self employment
+moless,"Ministry of Youth, Labour and Employment",english,workplace safety rules
+moless,"Ministry of Youth, Labour and Employment",english,employment service centre
+moless,"Ministry of Youth, Labour and Employment",english,moless
+moless,"Ministry of Youth, Labour and Employment",english,what is the minimum monthly wage in nepal
+moless,"Ministry of Youth, Labour and Employment",romanized,shram mantralaya
+moless,"Ministry of Youth, Labour and Employment",romanized,nyunatam jyala
+moless,"Ministry of Youth, Labour and Employment",romanized,yuwa rojgar karyakram
+moless,"Ministry of Youth, Labour and Employment",romanized,rojgar sewa kendra
+moless,"Ministry of Youth, Labour and Employment",romanized,shram sambandha
+moless,"Ministry of Youth, Labour and Employment",romanized,yuwa bikas karyakram
+moless,"Ministry of Youth, Labour and Employment",romanized,nepal ma nyunatam talab kati cha
+moless,"Ministry of Youth, Labour and Employment",devanagari,श्रम मन्त्रालय
+moless,"Ministry of Youth, Labour and Employment",devanagari,न्यूनतम ज्याला
+moless,"Ministry of Youth, Labour and Employment",devanagari,युवा रोजगार
+moless,"Ministry of Youth, Labour and Employment",devanagari,रोजगार सेवा केन्द्र
+moless,"Ministry of Youth, Labour and Employment",devanagari,श्रम सम्बन्ध
+moless,"Ministry of Youth, Labour and Employment",devanagari,नेपालमा न्यूनतम तलब कति छ
+mohp,Ministry of Health and Food Safety,english,health ministry
+mohp,Ministry of Health and Food Safety,english,mohp
+mohp,Ministry of Health and Food Safety,english,public health policy
+mohp,Ministry of Health and Food Safety,english,government hospital list
+mohp,Ministry of Health and Food Safety,english,food safety nepal
+mohp,Ministry of Health and Food Safety,english,health sector reform nepal
+mohp,Ministry of Health and Food Safety,english,which ministry handles food safety now
+mohp,Ministry of Health and Food Safety,romanized,swasthya mantralaya
+mohp,Ministry of Health and Food Safety,romanized,swasthya mantri ko ho
+mohp,Ministry of Health and Food Safety,romanized,sarkari aspatal
+mohp,Ministry of Health and Food Safety,romanized,khadya swachchhata
+mohp,Ministry of Health and Food Safety,romanized,janaswasthya niti
+mohp,Ministry of Health and Food Safety,romanized,swasthya kshetra sudhar
+mohp,Ministry of Health and Food Safety,romanized,swasthya tatha khadya swachchhata mantralaya kaha cha
+mohp,Ministry of Health and Food Safety,devanagari,स्वास्थ्य मन्त्रालय
+mohp,Ministry of Health and Food Safety,devanagari,स्वास्थ्यमन्त्री
+mohp,Ministry of Health and Food Safety,devanagari,सरकारी अस्पताल
+mohp,Ministry of Health and Food Safety,devanagari,खाद्य स्वच्छता
+mohp,Ministry of Health and Food Safety,devanagari,जनस्वास्थ्य नीति
+mohp,Ministry of Health and Food Safety,devanagari,खाद्य स्वच्छताको जिम्मा कुन मन्त्रालयको हो
+moafe,"Ministry of Agriculture, Forests and Environment",english,agriculture ministry
+moafe,"Ministry of Agriculture, Forests and Environment",english,moald
+moafe,"Ministry of Agriculture, Forests and Environment",english,forest ministry
+moafe,"Ministry of Agriculture, Forests and Environment",english,mofe nepal
+moafe,"Ministry of Agriculture, Forests and Environment",english,environment ministry
+moafe,"Ministry of Agriculture, Forests and Environment",english,climate change policy nepal
+moafe,"Ministry of Agriculture, Forests and Environment",english,where can farmers get subsidized fertilizer
+moafe,"Ministry of Agriculture, Forests and Environment",romanized,krishi mantralaya
+moafe,"Ministry of Agriculture, Forests and Environment",romanized,ban mantralaya
+moafe,"Ministry of Agriculture, Forests and Environment",romanized,paryavaran mantralaya
+moafe,"Ministry of Agriculture, Forests and Environment",romanized,jalvayu parivartan niti
+moafe,"Ministry of Agriculture, Forests and Environment",romanized,pashupanchhi bikas
+moafe,"Ministry of Agriculture, Forests and Environment",romanized,rasayanik mal ko abhav
+moafe,"Ministry of Agriculture, Forests and Environment",romanized,anudan ko mal kaha bata paune
+moafe,"Ministry of Agriculture, Forests and Environment",devanagari,कृषि मन्त्रालय
+moafe,"Ministry of Agriculture, Forests and Environment",devanagari,वन मन्त्रालय
+moafe,"Ministry of Agriculture, Forests and Environment",devanagari,पर्यावरण मन्त्रालय
+moafe,"Ministry of Agriculture, Forests and Environment",devanagari,जलवायु परिवर्तन नीति
+moafe,"Ministry of Agriculture, Forests and Environment",devanagari,पशुपन्छी विकास
+moafe,"Ministry of Agriculture, Forests and Environment",devanagari,किसानले अनुदानको मल कहाँबाट पाउँछन्
+moic,Ministry of Information and Communication,english,information ministry
+moic,Ministry of Information and Communication,english,mocit
+moic,Ministry of Information and Communication,english,communication ministry
+moic,Ministry of Information and Communication,english,media policy nepal
+moic,Ministry of Information and Communication,english,press pass nepal
+moic,Ministry of Information and Communication,english,digital nepal framework
+moic,Ministry of Information and Communication,english,who regulates online media in nepal
+moic,Ministry of Information and Communication,romanized,suchana tatha sanchar mantralaya
+moic,Ministry of Information and Communication,romanized,sanchar mantri
+moic,Ministry of Information and Communication,romanized,aam sanchar niti
+moic,Ministry of Information and Communication,romanized,online media suchikaran
+moic,Ministry of Information and Communication,romanized,patrakar parichayapatra
+moic,Ministry of Information and Communication,romanized,digital nepal karyadancha
+moic,Ministry of Information and Communication,romanized,online news portal kasari suchikrit garne
+moic,Ministry of Information and Communication,devanagari,सूचना तथा सञ्चार मन्त्रालय
+moic,Ministry of Information and Communication,devanagari,सञ्चारमन्त्री
+moic,Ministry of Information and Communication,devanagari,आमसञ्चार नीति
+moic,Ministry of Information and Communication,devanagari,अनलाइन सञ्चारमाध्यम सूचीकरण
+moic,Ministry of Information and Communication,devanagari,डिजिटल नेपाल फ्रेमवर्क
+moic,Ministry of Information and Communication,devanagari,पत्रकार परिचयपत्र कसरी लिने
+moics,"Ministry of Industry, Commerce and Supplies",english,moics
+moics,"Ministry of Industry, Commerce and Supplies",english,commerce ministry
+moics,"Ministry of Industry, Commerce and Supplies",english,industry ministry
+moics,"Ministry of Industry, Commerce and Supplies",english,supplies ministry
+moics,"Ministry of Industry, Commerce and Supplies",english,market monitoring nepal
+moics,"Ministry of Industry, Commerce and Supplies",english,trade policy nepal
+moics,"Ministry of Industry, Commerce and Supplies",english,where do I report black marketing
+moics,"Ministry of Industry, Commerce and Supplies",english,1137
+moics,"Ministry of Industry, Commerce and Supplies",romanized,udyog banijya mantralaya
+moics,"Ministry of Industry, Commerce and Supplies",romanized,nitya upabhogya bastu
+moics,"Ministry of Industry, Commerce and Supplies",romanized,aapurti mantralaya
+moics,"Ministry of Industry, Commerce and Supplies",romanized,bazar anugaman
+moics,"Ministry of Industry, Commerce and Supplies",romanized,kalo bazari niyantran
+moics,"Ministry of Industry, Commerce and Supplies",romanized,byapar niti
+moics,"Ministry of Industry, Commerce and Supplies",romanized,kalo bazari bhayo kaha ujuri garne
+moics,"Ministry of Industry, Commerce and Supplies",devanagari,उद्योग वाणिज्य मन्त्रालय
+moics,"Ministry of Industry, Commerce and Supplies",devanagari,आपूर्ति मन्त्रालय
+moics,"Ministry of Industry, Commerce and Supplies",devanagari,बजार अनुगमन
+moics,"Ministry of Industry, Commerce and Supplies",devanagari,कालोबजारी नियन्त्रण
+moics,"Ministry of Industry, Commerce and Supplies",devanagari,व्यापार नीति
+moics,"Ministry of Industry, Commerce and Supplies",devanagari,कालोबजारी भए कहाँ उजुरी गर्ने
+moewri,"Ministry of Energy, Water Resources and Irrigation",english,energy ministry
+moewri,"Ministry of Energy, Water Resources and Irrigation",english,moewri
+moewri,"Ministry of Energy, Water Resources and Irrigation",english,hydropower project
+moewri,"Ministry of Energy, Water Resources and Irrigation",english,irrigation ministry
+moewri,"Ministry of Energy, Water Resources and Irrigation",english,water resources ministry
+moewri,"Ministry of Energy, Water Resources and Irrigation",english,hydropower permit
+moewri,"Ministry of Energy, Water Resources and Irrigation",english,which hydropower projects are under construction
+moewri,"Ministry of Energy, Water Resources and Irrigation",romanized,urja mantralaya
+moewri,"Ministry of Energy, Water Resources and Irrigation",romanized,jalvidyut aayojana
+moewri,"Ministry of Energy, Water Resources and Irrigation",romanized,sinchai mantralaya
+moewri,"Ministry of Energy, Water Resources and Irrigation",romanized,jalsrot mantralaya
+moewri,"Ministry of Energy, Water Resources and Irrigation",romanized,sinchai aayojana
+moewri,"Ministry of Energy, Water Resources and Irrigation",romanized,jalbidhyut ijajat
+moewri,"Ministry of Energy, Water Resources and Irrigation",romanized,nirmanadhin jalvidyut aayojana kun kun hun
+moewri,"Ministry of Energy, Water Resources and Irrigation",devanagari,ऊर्जा मन्त्रालय
+moewri,"Ministry of Energy, Water Resources and Irrigation",devanagari,जलविद्युत् आयोजना
+moewri,"Ministry of Energy, Water Resources and Irrigation",devanagari,सिँचाइ मन्त्रालय
+moewri,"Ministry of Energy, Water Resources and Irrigation",devanagari,जलस्रोत मन्त्रालय
+moewri,"Ministry of Energy, Water Resources and Irrigation",devanagari,सिँचाइ आयोजना
+moewri,"Ministry of Energy, Water Resources and Irrigation",devanagari,निर्माणाधीन जलविद्युत् आयोजना कुन कुन हुन्
+moid,Ministry of Infrastructure Development,english,infrastructure ministry
+moid,Ministry of Infrastructure Development,english,mopit
+moid,Ministry of Infrastructure Development,english,moud nepal
+moid,Ministry of Infrastructure Development,english,urban development ministry
+moid,Ministry of Infrastructure Development,english,housing ministry
+moid,Ministry of Infrastructure Development,english,railway project nepal
+moid,Ministry of Infrastructure Development,english,which ministry replaced the transport ministry
+moid,Ministry of Infrastructure Development,romanized,purvadhar bikas mantralaya
+moid,Ministry of Infrastructure Development,romanized,bhautik purvadhar mantralaya
+moid,Ministry of Infrastructure Development,romanized,sahari bikas mantralaya
+moid,Ministry of Infrastructure Development,romanized,awas mantralaya
+moid,Ministry of Infrastructure Development,romanized,yatayat mantralaya
+moid,Ministry of Infrastructure Development,romanized,relmarg aayojana
+moid,Ministry of Infrastructure Development,romanized,purwadhar mantralaya ko kaam ke ho
+moid,Ministry of Infrastructure Development,devanagari,पूर्वाधार विकास मन्त्रालय
+moid,Ministry of Infrastructure Development,devanagari,भौतिक पूर्वाधार मन्त्रालय
+moid,Ministry of Infrastructure Development,devanagari,सहरी विकास मन्त्रालय
+moid,Ministry of Infrastructure Development,devanagari,आवास मन्त्रालय
+moid,Ministry of Infrastructure Development,devanagari,यातायात मन्त्रालय
+moid,Ministry of Infrastructure Development,devanagari,रेलमार्ग आयोजना कहाँ पुग्यो
+moljpa,"Ministry of Law, Justice and Parliamentary Affairs",english,law ministry
+moljpa,"Ministry of Law, Justice and Parliamentary Affairs",english,moljpa
+moljpa,"Ministry of Law, Justice and Parliamentary Affairs",english,justice ministry
+moljpa,"Ministry of Law, Justice and Parliamentary Affairs",english,parliamentary affairs ministry
+moljpa,"Ministry of Law, Justice and Parliamentary Affairs",english,legal drafting nepal
+moljpa,"Ministry of Law, Justice and Parliamentary Affairs",english,law minister nepal
+moljpa,"Ministry of Law, Justice and Parliamentary Affairs",english,which ministry drafts new laws
+moljpa,"Ministry of Law, Justice and Parliamentary Affairs",romanized,kanun mantralaya
+moljpa,"Ministry of Law, Justice and Parliamentary Affairs",romanized,kanoon mantri
+moljpa,"Ministry of Law, Justice and Parliamentary Affairs",romanized,nyaya mantralaya
+moljpa,"Ministry of Law, Justice and Parliamentary Affairs",romanized,sansadiya mamila
+moljpa,"Ministry of Law, Justice and Parliamentary Affairs",romanized,kanun masyauda
+moljpa,"Ministry of Law, Justice and Parliamentary Affairs",romanized,kanuni sudhar
+moljpa,"Ministry of Law, Justice and Parliamentary Affairs",romanized,naya kanun ko masyauda kasle banaucha
+moljpa,"Ministry of Law, Justice and Parliamentary Affairs",devanagari,कानून मन्त्रालय
+moljpa,"Ministry of Law, Justice and Parliamentary Affairs",devanagari,कानूनमन्त्री
+moljpa,"Ministry of Law, Justice and Parliamentary Affairs",devanagari,न्याय मन्त्रालय
+moljpa,"Ministry of Law, Justice and Parliamentary Affairs",devanagari,संसदीय मामिला मन्त्रालय
+moljpa,"Ministry of Law, Justice and Parliamentary Affairs",devanagari,कानून मस्यौदा
+moljpa,"Ministry of Law, Justice and Parliamentary Affairs",devanagari,नयाँ कानूनको मस्यौदा कसले बनाउँछ
+mod,Ministry of Defence,english,defence ministry
+mod,Ministry of Defence,english,army headquarters nepal
+mod,Ministry of Defence,english,who is the defence minister
+mod,Ministry of Defence,english,nepali army
+mod,Ministry of Defence,english,military policy nepal
+mod,Ministry of Defence,english,nepali army recruitment
+mod,Ministry of Defence,english,what are the requirements to join the army
+mod,Ministry of Defence,romanized,raksha mantralaya
+mod,Ministry of Defence,romanized,rakshamantri
+mod,Ministry of Defence,romanized,nepali sena
+mod,Ministry of Defence,romanized,sena bharti
+mod,Ministry of Defence,romanized,sainik sewa
+mod,Ministry of Defence,romanized,sena ko khula bharti
+mod,Ministry of Defence,romanized,army ma jana kun yogyata chahincha
+mod,Ministry of Defence,devanagari,रक्षा मन्त्रालय
+mod,Ministry of Defence,devanagari,रक्षामन्त्री
+mod,Ministry of Defence,devanagari,नेपाली सेना
+mod,Ministry of Defence,devanagari,सेना भर्ना
+mod,Ministry of Defence,devanagari,सैनिक सेवा
+mod,Ministry of Defence,devanagari,सेनामा जान कुन योग्यता चाहिन्छ
+tourism,"Ministry of Culture, Tourism and Civil Aviation",english,tourism ministry
+tourism,"Ministry of Culture, Tourism and Civil Aviation",english,moctca
+tourism,"Ministry of Culture, Tourism and Civil Aviation",english,culture ministry
+tourism,"Ministry of Culture, Tourism and Civil Aviation",english,mountaineering permit
+tourism,"Ministry of Culture, Tourism and Civil Aviation",english,everest climbing royalty
+tourism,"Ministry of Culture, Tourism and Civil Aviation",english,heritage conservation nepal
+tourism,"Ministry of Culture, Tourism and Civil Aviation",english,how much does it cost to get an everest permit
+tourism,"Ministry of Culture, Tourism and Civil Aviation",romanized,paryatan mantralaya
+tourism,"Ministry of Culture, Tourism and Civil Aviation",romanized,sanskriti mantralaya
+tourism,"Ministry of Culture, Tourism and Civil Aviation",romanized,parbatarohan anumati
+tourism,"Ministry of Culture, Tourism and Civil Aviation",romanized,everest aarohan royalty
+tourism,"Ministry of Culture, Tourism and Civil Aviation",romanized,sanskritik sampada
+tourism,"Ministry of Culture, Tourism and Civil Aviation",romanized,paryatan niti
+tourism,"Ministry of Culture, Tourism and Civil Aviation",romanized,himal chadhna anumati kasari line
+tourism,"Ministry of Culture, Tourism and Civil Aviation",devanagari,पर्यटन मन्त्रालय
+tourism,"Ministry of Culture, Tourism and Civil Aviation",devanagari,संस्कृति मन्त्रालय
+tourism,"Ministry of Culture, Tourism and Civil Aviation",devanagari,पर्वतारोहण अनुमति
+tourism,"Ministry of Culture, Tourism and Civil Aviation",devanagari,हिमाल आरोहण रोयल्टी
+tourism,"Ministry of Culture, Tourism and Civil Aviation",devanagari,सांस्कृतिक सम्पदा
+tourism,"Ministry of Culture, Tourism and Civil Aviation",devanagari,हिमाल चढ्न अनुमति कसरी लिने
+mosti,"Ministry of Science, Technology and Innovation",english,science ministry
+mosti,"Ministry of Science, Technology and Innovation",english,mosti
+mosti,"Ministry of Science, Technology and Innovation",english,technology ministry
+mosti,"Ministry of Science, Technology and Innovation",english,innovation ministry
+mosti,"Ministry of Science, Technology and Innovation",english,research grant nepal
+mosti,"Ministry of Science, Technology and Innovation",english,science and technology policy
+mosti,"Ministry of Science, Technology and Innovation",english,does the government fund scientific research
+mosti,"Ministry of Science, Technology and Innovation",romanized,bigyan mantralaya
+mosti,"Ministry of Science, Technology and Innovation",romanized,prabidhi mantralaya
+mosti,"Ministry of Science, Technology and Innovation",romanized,navapravartan mantralaya
+mosti,"Ministry of Science, Technology and Innovation",romanized,baigyanik anusandhan
+mosti,"Ministry of Science, Technology and Innovation",romanized,vigyan niti
+mosti,"Ministry of Science, Technology and Innovation",romanized,prabidhi startup sahayog
+mosti,"Ministry of Science, Technology and Innovation",romanized,anusandhan ma sarkari lagani kasari paune
+mosti,"Ministry of Science, Technology and Innovation",devanagari,विज्ञान मन्त्रालय
+mosti,"Ministry of Science, Technology and Innovation",devanagari,प्रविधि मन्त्रालय
+mosti,"Ministry of Science, Technology and Innovation",devanagari,नवप्रवर्तन मन्त्रालय
+mosti,"Ministry of Science, Technology and Innovation",devanagari,अनुसन्धान अनुदान
+mosti,"Ministry of Science, Technology and Innovation",devanagari,विज्ञान नीति
+mosti,"Ministry of Science, Technology and Innovation",devanagari,वैज्ञानिक अनुसन्धानमा सरकारी सहयोग कसरी पाउने
+cehrd,Center for Education and Human Resource Development,english,cehrd
+cehrd,Center for Education and Human Resource Development,english,department of education nepal
+cehrd,Center for Education and Human Resource Development,english,teacher training
+cehrd,Center for Education and Human Resource Development,english,flash report education
+cehrd,Center for Education and Human Resource Development,english,iemis
+cehrd,Center for Education and Human Resource Development,english,free school textbooks
+cehrd,Center for Education and Human Resource Development,english,where can I find the number of schools in nepal
+cehrd,Center for Education and Human Resource Development,romanized,shiksha tatha manav srot bikas kendra
+cehrd,Center for Education and Human Resource Development,romanized,shiksha bibhag
+cehrd,Center for Education and Human Resource Development,romanized,shikshak talim
+cehrd,Center for Education and Human Resource Development,romanized,vidyalaya ko sankhya
+cehrd,Center for Education and Human Resource Development,romanized,nishulka pathyapustak
+cehrd,Center for Education and Human Resource Development,romanized,samudayik vidyalaya suchi
+cehrd,Center for Education and Human Resource Development,romanized,shikshak ko talim kaha huncha
+cehrd,Center for Education and Human Resource Development,devanagari,शिक्षा तथा मानव स्रोत विकास केन्द्र
+cehrd,Center for Education and Human Resource Development,devanagari,शिक्षा विभाग
+cehrd,Center for Education and Human Resource Development,devanagari,शिक्षक तालिम
+cehrd,Center for Education and Human Resource Development,devanagari,विद्यालयको सङ्ख्या
+cehrd,Center for Education and Human Resource Development,devanagari,निःशुल्क पाठ्यपुस्तक
+cehrd,Center for Education and Human Resource Development,devanagari,सामुदायिक विद्यालयको विवरण कहाँ पाइन्छ
+oag,Office of the Auditor General,english,auditor general
+oag,Office of the Auditor General,english,oag nepal
+oag,Office of the Auditor General,english,government audit report
+oag,Office of the Auditor General,english,audit arrears
+oag,Office of the Auditor General,english,public audit nepal
+oag,Office of the Auditor General,english,audit of public spending
+oag,Office of the Auditor General,english,how much beruju did the government have this year
+oag,Office of the Auditor General,romanized,mahalekha parikshak
+oag,Office of the Auditor General,romanized,sarkari lekha parikshan
+oag,Office of the Auditor General,romanized,beruju rakam
+oag,Office of the Auditor General,romanized,mahalekha ko barshik pratibedan
+oag,Office of the Auditor General,romanized,sampareekshan
+oag,Office of the Auditor General,romanized,beruju pharchhyaut
+oag,Office of the Auditor General,romanized,yo barsa kati beruju niskiyo
+oag,Office of the Auditor General,devanagari,महालेखा परीक्षक
+oag,Office of the Auditor General,devanagari,सरकारी लेखापरीक्षण
+oag,Office of the Auditor General,devanagari,बेरुजु
+oag,Office of the Auditor General,devanagari,महालेखा परीक्षकको प्रतिवेदन
+oag,Office of the Auditor General,devanagari,पालिकाको लेखापरीक्षण
+oag,Office of the Auditor General,devanagari,यो वर्ष कति बेरुजु निस्कियो
+nhrc,National Human Rights Commission,english,nhrc
+nhrc,National Human Rights Commission,english,human rights commission
+nhrc,National Human Rights Commission,english,human rights complaint
+nhrc,National Human Rights Commission,english,human rights violation
+nhrc,National Human Rights Commission,english,nhrc report
+nhrc,National Human Rights Commission,english,rights of detainees
+nhrc,National Human Rights Commission,english,who investigates human rights abuses in nepal
+nhrc,National Human Rights Commission,romanized,manav adhikar aayog
+nhrc,National Human Rights Commission,romanized,manab adhikar anugaman
+nhrc,National Human Rights Commission,romanized,manav adhikar ullanghan
+nhrc,National Human Rights Commission,romanized,manav adhikar ujuri
+nhrc,National Human Rights Commission,romanized,manavadhikar pratibedan
+nhrc,National Human Rights Commission,romanized,thunuwa ko adhikar
+nhrc,National Human Rights Commission,romanized,rajya bata adhikar hanan bhayo kaha jane
+nhrc,National Human Rights Commission,devanagari,राष्ट्रिय मानव अधिकार आयोग
+nhrc,National Human Rights Commission,devanagari,मानव अधिकार उल्लङ्घन
+nhrc,National Human Rights Commission,devanagari,मानव अधिकार उजुरी
+nhrc,National Human Rights Commission,devanagari,मानव अधिकार प्रतिवेदन
+nhrc,National Human Rights Commission,devanagari,थुनुवाको अधिकार
+nhrc,National Human Rights Commission,devanagari,राज्यबाट अधिकार हनन भए कहाँ जाने
+president,Office of the President,english,president of nepal
+president,Office of the President,english,sheetal niwas
+president,Office of the President,english,presidential ordinance
+president,Office of the President,english,presidential pardon
+president,Office of the President,english,republic day program nepal
+president,Office of the President,english,head of state nepal
+president,Office of the President,english,who is the current president of nepal
+president,Office of the President,romanized,rastrapati
+president,Office of the President,romanized,rastrapati karyalaya
+president,Office of the President,romanized,rastrapati ko sambodhan
+president,Office of the President,romanized,rastrapati ko adhyadesh
+president,Office of the President,romanized,rastrapati bata maafi
+president,Office of the President,romanized,ganatantra diwas samaroha
+president,Office of the President,romanized,ahile ko rastrapati ko ho
+president,Office of the President,devanagari,राष्ट्रपति
+president,Office of the President,devanagari,राष्ट्रपतिबाट विधेयक प्रमाणीकरण
+president,Office of the President,devanagari,शीतल निवास
+president,Office of the President,devanagari,राष्ट्रपतिबाट जारी अध्यादेश
+president,Office of the President,devanagari,राष्ट्रपतिबाट कैद माफी
+president,Office of the President,devanagari,अहिलेका राष्ट्रपति को हुन्
+npc,National Planning Commission,english,national planning commission
+npc,National Planning Commission,english,npc nepal
+npc,National Planning Commission,english,16th periodic plan
+npc,National Planning Commission,english,sdg nepal
+npc,National Planning Commission,english,national pride projects
+npc,National Planning Commission,english,development plan nepal
+npc,National Planning Commission,english,what does the planning commission do
+npc,National Planning Commission,romanized,rastriya yojana aayog
+npc,National Planning Commission,romanized,avadhik yojana
+npc,National Planning Commission,romanized,sohrau yojana
+npc,National Planning Commission,romanized,digo bikas lakshya
+npc,National Planning Commission,romanized,rastriya gaurav ka aayojana
+npc,National Planning Commission,romanized,yojana aayog upadhyakshya
+npc,National Planning Commission,romanized,yojana aayog le ke kaam garcha
+npc,National Planning Commission,devanagari,राष्ट्रिय योजना आयोग
+npc,National Planning Commission,devanagari,आवधिक योजना
+npc,National Planning Commission,devanagari,सोह्रौँ योजना
+npc,National Planning Commission,devanagari,दिगो विकास लक्ष्य
+npc,National Planning Commission,devanagari,राष्ट्रिय गौरवका आयोजना
+npc,National Planning Commission,devanagari,योजना आयोगले के काम गर्छ
+nepal-portal,Nepal Government Updates Portal,english,nepal.gov.np
+nepal-portal,Nepal Government Updates Portal,english,government of nepal portal
+nepal-portal,Nepal Government Updates Portal,english,nepal government updates
+nepal-portal,Nepal Government Updates Portal,english,policy forum nepal
+nepal-portal,Nepal Government Updates Portal,english,public suggestions to government
+nepal-portal,Nepal Government Updates Portal,english,national portal nepal
+nepal-portal,Nepal Government Updates Portal,english,where can I send suggestions on government policy
+nepal-portal,Nepal Government Updates Portal,romanized,nepal sarkar portal
+nepal-portal,Nepal Government Updates Portal,romanized,nepal sarkar ko website
+nepal-portal,Nepal Government Updates Portal,romanized,sarkar ka naya update
+nepal-portal,Nepal Government Updates Portal,romanized,niti manch
+nepal-portal,Nepal Government Updates Portal,romanized,sarkar lai sujhav
+nepal-portal,Nepal Government Updates Portal,romanized,niti ma sarvajanik raya
+nepal-portal,Nepal Government Updates Portal,romanized,sarkar lai mero sujhav kasari pathaune
+nepal-portal,Nepal Government Updates Portal,devanagari,नेपाल सरकारको पोर्टल
+nepal-portal,Nepal Government Updates Portal,devanagari,नेपाल सरकारको वेबसाइट
+nepal-portal,Nepal Government Updates Portal,devanagari,नेपाल सरकारका अपडेट
+nepal-portal,Nepal Government Updates Portal,devanagari,नीति फोरम
+nepal-portal,Nepal Government Updates Portal,devanagari,सार्वजनिक सुझाव
+nepal-portal,Nepal Government Updates Portal,devanagari,सरकारलाई मेरो सुझाव कसरी पठाउने
+itdgo,Information Technology and Digital Governance Office,english,itdgo
+itdgo,Information Technology and Digital Governance Office,english,department of information technology
+itdgo,Information Technology and Digital Governance Office,english,doit nepal
+itdgo,Information Technology and Digital Governance Office,english,digital governance office
+itdgo,Information Technology and Digital Governance Office,english,gioms
+itdgo,Information Technology and Digital Governance Office,english,e-governance nepal
+itdgo,Information Technology and Digital Governance Office,english,which office runs government office software
+itdgo,Information Technology and Digital Governance Office,english,nitc
+itdgo,Information Technology and Digital Governance Office,english,gov.np domain
+itdgo,Information Technology and Digital Governance Office,romanized,suchana prabidhi bibhag
+itdgo,Information Technology and Digital Governance Office,romanized,vidyutiya shasan karyalaya
+itdgo,Information Technology and Digital Governance Office,romanized,digital shasan
+itdgo,Information Technology and Digital Governance Office,romanized,sarkari software
+itdgo,Information Technology and Digital Governance Office,romanized,sarkari it pranali
+itdgo,Information Technology and Digital Governance Office,romanized,sarkari website mapdanda
+itdgo,Information Technology and Digital Governance Office,romanized,sarkari karyalaya ko software kasle chalaucha
+itdgo,Information Technology and Digital Governance Office,devanagari,सूचना प्रविधि विभाग
+itdgo,Information Technology and Digital Governance Office,devanagari,विद्युतीय शासन कार्यालय
+itdgo,Information Technology and Digital Governance Office,devanagari,डिजिटल शासन
+itdgo,Information Technology and Digital Governance Office,devanagari,सरकारी सफ्टवेयर
+itdgo,Information Technology and Digital Governance Office,devanagari,सरकारी वेबसाइट मापदण्ड
+itdgo,Information Technology and Digital Governance Office,devanagari,सरकारी कार्यालयको सफ्टवेयर कसले चलाउँछ
+nic,National Information Commission,english,national information commission
+nic,National Information Commission,english,right to information
+nic,National Information Commission,english,rti appeal
+nic,National Information Commission,english,rti application nepal
+nic,National Information Commission,english,information officer
+nic,National Information Commission,english,freedom of information nepal
+nic,National Information Commission,english,a government office refused to give me information
+nic,National Information Commission,english,nic nepal
+nic,National Information Commission,romanized,rastriya suchana aayog
+nic,National Information Commission,romanized,suchana ko hak
+nic,National Information Commission,romanized,suchana magne nibedan
+nic,National Information Commission,romanized,suchana adhikari
+nic,National Information Commission,romanized,suchana aayog punarabedan
+nic,National Information Commission,romanized,rti nibedan
+nic,National Information Commission,romanized,karyalaya le suchana diyena kaha jane
+nic,National Information Commission,devanagari,राष्ट्रिय सूचना आयोग
+nic,National Information Commission,devanagari,सूचनाको हक
+nic,National Information Commission,devanagari,सूचना माग्ने निवेदन
+nic,National Information Commission,devanagari,सूचना अधिकारी
+nic,National Information Commission,devanagari,सूचना आयोगमा पुनरावेदन
+nic,National Information Commission,devanagari,कार्यालयले सूचना दिएन भने कहाँ जाने
+ndc,National Dalit Commission,english,national dalit commission
+ndc,National Dalit Commission,english,dalit inclusion nepal
+ndc,National Dalit Commission,english,caste discrimination complaint
+ndc,National Dalit Commission,english,untouchability complaint
+ndc,National Dalit Commission,english,dalit rights nepal
+ndc,National Dalit Commission,english,dalit commission complaint
+ndc,National Dalit Commission,english,who handles complaints about caste based exclusion
+ndc,National Dalit Commission,romanized,rastriya dalit aayog
+ndc,National Dalit Commission,romanized,jatiya bhedbhav
+ndc,National Dalit Commission,romanized,chhuwachhut
+ndc,National Dalit Commission,romanized,dalit adhikar
+ndc,National Dalit Commission,romanized,dalit aayog ujuri
+ndc,National Dalit Commission,romanized,dalit mathi atyachar
+ndc,National Dalit Commission,romanized,jaat ko aadhar ma bhedbhav gare kaha jane
+ndc,National Dalit Commission,devanagari,राष्ट्रिय दलित आयोग
+ndc,National Dalit Commission,devanagari,जातीय विभेद
+ndc,National Dalit Commission,devanagari,छुवाछुत
+ndc,National Dalit Commission,devanagari,दलित अधिकार
+ndc,National Dalit Commission,devanagari,दलित आयोग उजुरी
+ndc,National Dalit Commission,devanagari,जातका आधारमा विभेद गरे कहाँ जाने
+nnrfc,National Natural Resources and Fiscal Commission,english,nnrfc
+nnrfc,National Natural Resources and Fiscal Commission,english,fiscal commission nepal
+nnrfc,National Natural Resources and Fiscal Commission,english,natural resources commission
+nnrfc,National Natural Resources and Fiscal Commission,english,revenue sharing nepal
+nnrfc,National Natural Resources and Fiscal Commission,english,fiscal equalization grant
+nnrfc,National Natural Resources and Fiscal Commission,english,conditional grants to provinces
+nnrfc,National Natural Resources and Fiscal Commission,english,how is revenue shared between federal and local governments
+nnrfc,National Natural Resources and Fiscal Commission,romanized,prakritik srot tatha vitta aayog
+nnrfc,National Natural Resources and Fiscal Commission,romanized,prakritik srot badfad
+nnrfc,National Natural Resources and Fiscal Commission,romanized,rajaswa badfad
+nnrfc,National Natural Resources and Fiscal Commission,romanized,vittiya samanukaran anudan
+nnrfc,National Natural Resources and Fiscal Commission,romanized,sasarta anudan
+nnrfc,National Natural Resources and Fiscal Commission,romanized,vittiya hastantaran
+nnrfc,National Natural Resources and Fiscal Commission,romanized,sangh ra pradesh bich rajaswa kasari badincha
+nnrfc,National Natural Resources and Fiscal Commission,devanagari,प्राकृतिक स्रोत तथा वित्त आयोग
+nnrfc,National Natural Resources and Fiscal Commission,devanagari,प्राकृतिक स्रोत बाँडफाँट
+nnrfc,National Natural Resources and Fiscal Commission,devanagari,राजस्व बाँडफाँट
+nnrfc,National Natural Resources and Fiscal Commission,devanagari,वित्तीय समानीकरण अनुदान
+nnrfc,National Natural Resources and Fiscal Commission,devanagari,सशर्त अनुदान
+nnrfc,National Natural Resources and Fiscal Commission,devanagari,संघ र प्रदेशबीच राजस्व कसरी बाँडिन्छ
+koshi,Koshi Province Government,english,koshi province
+koshi,Koshi Province Government,english,province 1 nepal
+koshi,Koshi Province Government,english,koshi chief minister
+koshi,Koshi Province Government,english,koshi provincial budget
+koshi,Koshi Province Government,english,koshi government website
+koshi,Koshi Province Government,english,koshi provincial cabinet
+koshi,Koshi Province Government,english,where is the koshi government office in biratnagar
+koshi,Koshi Province Government,romanized,koshi pradesh
+koshi,Koshi Province Government,romanized,pradesh 1
+koshi,Koshi Province Government,romanized,kosi mukhyamantri
+koshi,Koshi Province Government,romanized,koshi ko bajet
+koshi,Koshi Province Government,romanized,koshi sarkar
+koshi,Koshi Province Government,romanized,koshi mantriparishad
+koshi,Koshi Province Government,romanized,biratnagar ma koshi pradesh ko karyalaya kaha cha
+koshi,Koshi Province Government,devanagari,कोशी प्रदेश
+koshi,Koshi Province Government,devanagari,प्रदेश १
+koshi,Koshi Province Government,devanagari,कोशीका मुख्यमन्त्री
+koshi,Koshi Province Government,devanagari,कोशीको बजेट
+koshi,Koshi Province Government,devanagari,कोशी सरकार
+koshi,Koshi Province Government,devanagari,विराटनगरमा कोशी प्रदेशको कार्यालय कहाँ छ
+madhesh,Madhesh Province Government,english,madhesh province
+madhesh,Madhesh Province Government,english,province 2
+madhesh,Madhesh Province Government,english,chief minister of madhesh
+madhesh,Madhesh Province Government,english,madhesh budget
+madhesh,Madhesh Province Government,english,madhesh government
+madhesh,Madhesh Province Government,english,madhesh ministries
+madhesh,Madhesh Province Government,english,how many districts does madhesh province have
+madhesh,Madhesh Province Government,romanized,madhesh pradesh
+madhesh,Madhesh Province Government,romanized,pradesh 2
+madhesh,Madhesh Province Government,romanized,madesh ko mukhyamantri
+madhesh,Madhesh Province Government,romanized,madhesh ko bajet
+madhesh,Madhesh Province Government,romanized,madhesh sarkar
+madhesh,Madhesh Province Government,romanized,madhesh mantralaya
+madhesh,Madhesh Province Government,romanized,janakpur ma madhesh sarkar ko karyalaya kaha cha
+madhesh,Madhesh Province Government,devanagari,मधेश प्रदेश
+madhesh,Madhesh Province Government,devanagari,प्रदेश २
+madhesh,Madhesh Province Government,devanagari,मधेशका मुख्यमन्त्री
+madhesh,Madhesh Province Government,devanagari,मधेशको बजेट
+madhesh,Madhesh Province Government,devanagari,मधेश सरकार
+madhesh,Madhesh Province Government,devanagari,जनकपुरमा मधेश सरकारको कार्यालय कहाँ छ
+bagmati,"Office of the Chief Minister and Council of Ministers, Bagmati Province",english,bagmati province
+bagmati,"Office of the Chief Minister and Council of Ministers, Bagmati Province",english,province 3 nepal
+bagmati,"Office of the Chief Minister and Council of Ministers, Bagmati Province",english,bagmati ocmcm
+bagmati,"Office of the Chief Minister and Council of Ministers, Bagmati Province",english,bagmati chief minister
+bagmati,"Office of the Chief Minister and Council of Ministers, Bagmati Province",english,bagmati provincial budget
+bagmati,"Office of the Chief Minister and Council of Ministers, Bagmati Province",english,bagmati government notices
+bagmati,"Office of the Chief Minister and Council of Ministers, Bagmati Province",english,how do I contact the bagmati chief minister office
+bagmati,"Office of the Chief Minister and Council of Ministers, Bagmati Province",romanized,bagmati pradesh
+bagmati,"Office of the Chief Minister and Council of Ministers, Bagmati Province",romanized,pradesh 3
+bagmati,"Office of the Chief Minister and Council of Ministers, Bagmati Province",romanized,bagamati mukhyamantri
+bagmati,"Office of the Chief Minister and Council of Ministers, Bagmati Province",romanized,bagmati ko bajet
+bagmati,"Office of the Chief Minister and Council of Ministers, Bagmati Province",romanized,bagmati sarkar
+bagmati,"Office of the Chief Minister and Council of Ministers, Bagmati Province",romanized,bagmati sarkar ko suchana
+bagmati,"Office of the Chief Minister and Council of Ministers, Bagmati Province",romanized,hetauda sthit bagmati mukhyamantri karyalaya
+bagmati,"Office of the Chief Minister and Council of Ministers, Bagmati Province",devanagari,बागमती प्रदेश
+bagmati,"Office of the Chief Minister and Council of Ministers, Bagmati Province",devanagari,प्रदेश ३
+bagmati,"Office of the Chief Minister and Council of Ministers, Bagmati Province",devanagari,बागमतीका मुख्यमन्त्री
+bagmati,"Office of the Chief Minister and Council of Ministers, Bagmati Province",devanagari,बागमतीको बजेट
+bagmati,"Office of the Chief Minister and Council of Ministers, Bagmati Province",devanagari,बागमती सरकारका सूचना
+bagmati,"Office of the Chief Minister and Council of Ministers, Bagmati Province",devanagari,हेटौंडास्थित बागमती मुख्यमन्त्री कार्यालय
+gandaki,Gandaki Province Government,english,gandaki province
+gandaki,Gandaki Province Government,english,province 4
+gandaki,Gandaki Province Government,english,gandaki chief minister
+gandaki,Gandaki Province Government,english,gandaki government
+gandaki,Gandaki Province Government,english,gandaki budget
+gandaki,Gandaki Province Government,english,gandaki provincial policies
+gandaki,Gandaki Province Government,english,what is gandaki province spending its budget on
+gandaki,Gandaki Province Government,english,gandaki government pokhara
+gandaki,Gandaki Province Government,romanized,gandaki pradesh
+gandaki,Gandaki Province Government,romanized,pradesh 4
+gandaki,Gandaki Province Government,romanized,gandaki mukhyamantri
+gandaki,Gandaki Province Government,romanized,gandaki sarkar
+gandaki,Gandaki Province Government,romanized,gandaki pradesh ko bajet
+gandaki,Gandaki Province Government,romanized,gandaki niti tatha karyakram
+gandaki,Gandaki Province Government,romanized,gandaki pradesh le bajet kaha kharcha garcha
+gandaki,Gandaki Province Government,devanagari,गण्डकी प्रदेश
+gandaki,Gandaki Province Government,devanagari,प्रदेश ४
+gandaki,Gandaki Province Government,devanagari,गण्डकीका मुख्यमन्त्री
+gandaki,Gandaki Province Government,devanagari,गण्डकी सरकार
+gandaki,Gandaki Province Government,devanagari,गण्डकी प्रदेशको बजेट
+gandaki,Gandaki Province Government,devanagari,गण्डकी प्रदेशले बजेट कहाँ खर्च गर्छ
+lumbini,"Office of the Chief Minister and Council of Ministers, Lumbini Province",english,lumbini province
+lumbini,"Office of the Chief Minister and Council of Ministers, Lumbini Province",english,province 5 nepal
+lumbini,"Office of the Chief Minister and Council of Ministers, Lumbini Province",english,lumbini ocmcm
+lumbini,"Office of the Chief Minister and Council of Ministers, Lumbini Province",english,lumbini chief minister
+lumbini,"Office of the Chief Minister and Council of Ministers, Lumbini Province",english,lumbini provincial budget
+lumbini,"Office of the Chief Minister and Council of Ministers, Lumbini Province",english,lumbini government website
+lumbini,"Office of the Chief Minister and Council of Ministers, Lumbini Province",english,is the lumbini province capital in deukhuri
+lumbini,"Office of the Chief Minister and Council of Ministers, Lumbini Province",romanized,lumbini pradesh
+lumbini,"Office of the Chief Minister and Council of Ministers, Lumbini Province",romanized,pradesh 5
+lumbini,"Office of the Chief Minister and Council of Ministers, Lumbini Province",romanized,lumbini mukhyamantri
+lumbini,"Office of the Chief Minister and Council of Ministers, Lumbini Province",romanized,lumbini sarkar
+lumbini,"Office of the Chief Minister and Council of Ministers, Lumbini Province",romanized,lumbini ko bajet
+lumbini,"Office of the Chief Minister and Council of Ministers, Lumbini Province",romanized,lumbini mantralaya
+lumbini,"Office of the Chief Minister and Council of Ministers, Lumbini Province",romanized,lumbini pradesh ko rajdhani kaha cha
+lumbini,"Office of the Chief Minister and Council of Ministers, Lumbini Province",devanagari,लुम्बिनी प्रदेश
+lumbini,"Office of the Chief Minister and Council of Ministers, Lumbini Province",devanagari,प्रदेश ५
+lumbini,"Office of the Chief Minister and Council of Ministers, Lumbini Province",devanagari,लुम्बिनीका मुख्यमन्त्री
+lumbini,"Office of the Chief Minister and Council of Ministers, Lumbini Province",devanagari,लुम्बिनी सरकार
+lumbini,"Office of the Chief Minister and Council of Ministers, Lumbini Province",devanagari,लुम्बिनीको बजेट
+lumbini,"Office of the Chief Minister and Council of Ministers, Lumbini Province",devanagari,लुम्बिनी प्रदेशको राजधानी कहाँ छ
+karnali,Karnali Province Government,english,karnali province
+karnali,Karnali Province Government,english,province 6
+karnali,Karnali Province Government,english,karnali chief minister
+karnali,Karnali Province Government,english,karnali government
+karnali,Karnali Province Government,english,karnali budget
+karnali,Karnali Province Government,english,karnali development programs
+karnali,Karnali Province Government,english,which districts are in karnali province
+karnali,Karnali Province Government,english,karnali government birendranagar surkhet
+karnali,Karnali Province Government,romanized,karnali pradesh
+karnali,Karnali Province Government,romanized,pradesh 6
+karnali,Karnali Province Government,romanized,karnali mukhyamantri
+karnali,Karnali Province Government,romanized,karnali sarkar
+karnali,Karnali Province Government,romanized,karnali ko bajet
+karnali,Karnali Province Government,romanized,karnali bikas karyakram
+karnali,Karnali Province Government,romanized,karnali pradesh ma kun kun jilla parchan
+karnali,Karnali Province Government,devanagari,कर्णाली प्रदेश
+karnali,Karnali Province Government,devanagari,प्रदेश ६
+karnali,Karnali Province Government,devanagari,कर्णालीका मुख्यमन्त्री
+karnali,Karnali Province Government,devanagari,कर्णाली सरकार
+karnali,Karnali Province Government,devanagari,कर्णालीको बजेट
+karnali,Karnali Province Government,devanagari,कर्णाली प्रदेशमा कुन कुन जिल्ला पर्छन्
+sudurpashchim,"Office of the Chief Minister and Council of Ministers, Sudurpashchim Province",english,sudurpashchim province
+sudurpashchim,"Office of the Chief Minister and Council of Ministers, Sudurpashchim Province",english,province 7 nepal
+sudurpashchim,"Office of the Chief Minister and Council of Ministers, Sudurpashchim Province",english,far western province
+sudurpashchim,"Office of the Chief Minister and Council of Ministers, Sudurpashchim Province",english,sudurpashchim chief minister
+sudurpashchim,"Office of the Chief Minister and Council of Ministers, Sudurpashchim Province",english,sudurpashchim ocmcm
+sudurpashchim,"Office of the Chief Minister and Council of Ministers, Sudurpashchim Province",english,sudurpashchim budget
+sudurpashchim,"Office of the Chief Minister and Council of Ministers, Sudurpashchim Province",english,where is the sudurpashchim chief minister office
+sudurpashchim,"Office of the Chief Minister and Council of Ministers, Sudurpashchim Province",romanized,sudurpaschim pradesh
+sudurpashchim,"Office of the Chief Minister and Council of Ministers, Sudurpashchim Province",romanized,pradesh 7
+sudurpashchim,"Office of the Chief Minister and Council of Ministers, Sudurpashchim Province",romanized,sudurpashchim mukhyamantri
+sudurpashchim,"Office of the Chief Minister and Council of Ministers, Sudurpashchim Province",romanized,sudur pashchim sarkar
+sudurpashchim,"Office of the Chief Minister and Council of Ministers, Sudurpashchim Province",romanized,sudurpaschim ko bajet
+sudurpashchim,"Office of the Chief Minister and Council of Ministers, Sudurpashchim Province",romanized,sudurpashchim mantralaya
+sudurpashchim,"Office of the Chief Minister and Council of Ministers, Sudurpashchim Province",romanized,dhangadhi ma sudurpaschim mukhyamantri karyalaya kaha cha
+sudurpashchim,"Office of the Chief Minister and Council of Ministers, Sudurpashchim Province",devanagari,सुदूरपश्चिम प्रदेश
+sudurpashchim,"Office of the Chief Minister and Council of Ministers, Sudurpashchim Province",devanagari,प्रदेश ७
+sudurpashchim,"Office of the Chief Minister and Council of Ministers, Sudurpashchim Province",devanagari,सुदूरपश्चिमका मुख्यमन्त्री
+sudurpashchim,"Office of the Chief Minister and Council of Ministers, Sudurpashchim Province",devanagari,सुदूरपश्चिम सरकार
+sudurpashchim,"Office of the Chief Minister and Council of Ministers, Sudurpashchim Province",devanagari,सुदूरपश्चिमको बजेट
+sudurpashchim,"Office of the Chief Minister and Council of Ministers, Sudurpashchim Province",devanagari,धनगढीमा सुदूरपश्चिम मुख्यमन्त्री कार्यालय कहाँ छ
