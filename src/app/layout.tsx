@@ -5,7 +5,7 @@ import './globals.css'
 const display = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-instrument', display: 'swap' })
 const sans = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta', display: 'swap' })
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains', display: 'swap', preload: false })
-// Devanagari faces are large; they load on demand when Devanagari text is on screen.
+// Devanagari faces are large; globals.css swaps them in through .ne-fonts after first paint on English pages.
 const devaSerif = Noto_Serif_Devanagari({ subsets: ['devanagari'], variable: '--font-deva-serif', display: 'swap', preload: false })
 const devaSans = Noto_Sans_Devanagari({ subsets: ['devanagari'], variable: '--font-deva-sans', display: 'swap', preload: false })
 
@@ -30,7 +30,7 @@ export const viewport: Viewport = {
   colorScheme: 'light dark',
 }
 
-const boot = `try{var t=JSON.parse(localStorage.getItem('nr:theme')||'null');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var d=document.documentElement;d.dataset.theme=t;d.style.colorScheme=t;if(JSON.parse(localStorage.getItem('nr:lang')||'"en"')==='ne')d.dataset.lang='ne'}catch(e){}`
+const boot = `try{var t=JSON.parse(localStorage.getItem('nr:theme')||'null');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var d=document.documentElement;d.dataset.theme=t;d.style.colorScheme=t;if(JSON.parse(localStorage.getItem('nr:lang')||'"en"')==='ne'){d.dataset.lang='ne';d.classList.add('ne-fonts')}}catch(e){}`
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -45,7 +45,8 @@ export function Footer() {
       </div>
 
       <div className="mx-auto max-w-7xl px-5 pb-10 pt-20 sm:px-8 md:pt-28">
-        <p className="overflow-hidden whitespace-nowrap font-display text-[clamp(56px,14.4vw,210px)] leading-[0.85] tracking-[-0.045em]" aria-label={WORD}>
+        <p className="overflow-hidden whitespace-nowrap font-display text-[clamp(56px,14.4vw,210px)] leading-[0.85] tracking-[-0.045em]">
+          <span className="sr-only">{WORD}</span>
           {WORD.split('').map((ch, i) => (
             <motion.span
               key={i}

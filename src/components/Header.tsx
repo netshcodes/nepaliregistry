@@ -58,7 +58,7 @@ export function Header() {
       <div
         className={`mx-auto flex max-w-7xl items-center gap-2 px-5 transition-[height] duration-500 ease-out-expo sm:gap-3 sm:px-8 ${solid ? 'h-16' : 'h-20'}`}
       >
-        <a href="#top" className="group mr-auto flex items-center gap-3" aria-label="NepalRegistry, home">
+        <a href="#top" className="group mr-auto flex items-center gap-3">
           <Mark className="h-8 w-auto transition-transform duration-500 ease-out-expo group-hover:-rotate-6" />
           <span className="flex flex-col leading-none">
             <span className={`font-display text-[25px] tracking-[-0.02em] ${solid ? 'text-ink' : 'text-snow'}`}>

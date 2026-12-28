@@ -67,12 +67,24 @@
   --color-night-2: #121c3d;
   --color-snow: #f4f1ea;
 
-  --font-display: var(--font-instrument), var(--font-deva-serif), 'Times New Roman', serif;
-  --font-deva-display: var(--font-deva-serif), var(--font-instrument), serif;
-  --font-sans: var(--font-jakarta), var(--font-deva-sans), system-ui, sans-serif;
+  --font-display: var(--font-instrument), var(--deva-serif), 'Times New Roman', serif;
+  --font-deva-display: var(--deva-serif), var(--font-instrument), serif;
+  --font-sans: var(--font-jakarta), var(--deva-sans), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* English pages show Devanagari only in secondary labels, so the large Devanagari web fonts stay
+   out of the critical path: system Devanagari until .ne-fonts lands (at once for Nepali). */
+:root {
+  --deva-serif: 'Kohinoor Devanagari', 'Nirmala UI', Mangal;
+  --deva-sans: 'Kohinoor Devanagari', 'Nirmala UI', Mangal;
+}
+
+.ne-fonts {
+  --deva-serif: var(--font-deva-serif);
+  --deva-sans: var(--font-deva-sans);
 }
 
 @layer base {
@@ -92,7 +104,7 @@
   }
 
   html[data-lang='ne'] body {
-    font-family: var(--font-deva-sans), var(--font-jakarta), sans-serif;
+    font-family: var(--deva-sans), var(--font-jakarta), sans-serif;
   }
 
   /* A visitor who chose Nepali sees the page once the client has switched language. */
@@ -150,6 +162,16 @@ html:lang(ne) .eyebrow {
   font-family: var(--font-sans);
   letter-spacing: 0;
   font-size: 13px;
+}
+
+@keyframes contour-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.contour-fade {
+  animation: contour-fade-in 1.6s var(--ease-out-expo) both;
 }
 
 /* Hero intro runs in CSS so it plays on the prerendered HTML before JavaScript arrives. */

@@ -1,6 +1,5 @@
 'use client'
 
-import type { ReactNode } from 'react'
 import { AppProvider } from '@/lib/store'
 import { useGlobalShortcuts } from '@/lib/useGlobalShortcuts'
 import { CommandPalette } from './CommandPalette'
@@ -17,13 +16,13 @@ function Shortcuts() {
   return null
 }
 
-export function Home({ contours }: { contours: ReactNode }) {
+export function Home() {
   return (
     <AppProvider>
       <Shortcuts />
       <Header />
       <main>
-        <Hero background={contours} />
+        <Hero />
         <TaskBento />
         <Directory />
         <Method />

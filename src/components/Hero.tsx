@@ -1,6 +1,7 @@
 'use client'
 
-import { useRef, type CSSProperties, type ReactNode } from 'react'
+import { useRef, type CSSProperties } from 'react'
+import dynamic from 'next/dynamic'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { Search } from 'lucide-react'
 import { useApp } from '@/lib/store'
@@ -8,10 +9,13 @@ import { useModKey } from '@/lib/platform'
 import { num } from '@/lib/i18n'
 import { portals } from '@/data/portals'
 
+// Decorative and deterministic, so it renders in the browser instead of inflating the prerendered HTML.
+const Contours = dynamic(() => import('./Contours').then((m) => m.Contours), { ssr: false })
+
 const POPULAR = ['malpot', 'loksewa', 'nagarikta', 'passport', 'PAN']
 const LIVE = portals.filter((p) => p.verified === 'http').length
 
-export function Hero({ background }: { background: ReactNode }) {
+export function Hero() {
   const { t, lang, openPalette } = useApp()
   const mod = useModKey()
   const ref = useRef<HTMLElement>(null)
@@ -32,7 +36,7 @@ export function Hero({ background }: { background: ReactNode }) {
   return (
     <section id="top" ref={ref} aria-labelledby="hero-title" className="on-night relative isolate overflow-hidden bg-night text-snow">
       <motion.div aria-hidden="true" className="absolute inset-0 -z-10 will-change-transform" style={{ y: bgY, scale: bgScale }}>
-        {background}
+        <Contours />
         <div className="absolute inset-0 bg-[radial-gradient(60%_55%_at_82%_18%,rgb(28_63_148/0.55),transparent_70%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(45%_45%_at_10%_95%,rgb(200_16_46/0.22),transparent_70%)]" />
       </motion.div>

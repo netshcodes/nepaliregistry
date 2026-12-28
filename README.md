@@ -1,39 +1,40 @@
-# NepaliRegistry
+# NepalRegistry
 
-A fast, bilingual (English / नेपाली) directory of official Government of Nepal websites. Search in English, Devanagari, or romanized Nepali (`malpot`, `nagarikta`, `loksewa`) and jump straight to the right `.gov.np` portal.
+A fast, bilingual (English / नेपाली) directory of official Government of Nepal websites. Search in English, Devanagari, or romanised Nepali (`malpot`, `nagarikta`, `loksewa`) and jump straight to the right `.gov.np` portal.
 
-NepaliRegistry is an independent project. It is not affiliated with the Government of Nepal.
+NepalRegistry is an independent project. It is not operated by, affiliated with, or endorsed by the Government of Nepal.
 
 ## Features
 
-- **Command bar search.** Press `/` or `Ctrl/⌘ K`. Fuzzy matching folds romanization variants (`chh`/`ch`, `sh`/`s`, aspirates, `v`/`w`) and Devanagari vowel forms, and tolerates typos.
-- **"I need to…" strip.** One-tap shortcuts for passports, PAN/tax, driving licences, Lok Sewa, land records, and visas.
-- **Directory.** Filter tabs with live counts (Ministries, Citizen Services, Constitutional & Judicial Bodies, Provincial Governments, Bookmarked), plus an inline filter and arrow-key grid navigation.
+- **Command palette.** Press `/` or `Ctrl/⌘ K`. Fuzzy matching folds romanisation variants (`chh`/`ch`, `sh`/`s`, aspirates, `v`/`w`) and Devanagari vowel forms, and tolerates typos. `Enter` opens, `Shift Enter` copies, `Alt Enter` bookmarks.
+- **"I need to…" bento.** One-tap shortcuts for passports, PAN/tax, driving licences, Lok Sewa, land records, and visas.
+- **Registry.** Tabs with live counts (Ministries, Citizen Services, Constitutional & Judicial, Provincial Governments, Bookmarked), an inline filter, and arrow-key grid navigation. `B` bookmarks and `C` copies the focused portal.
 - **Bookmarks and copy.** Bookmarks persist in `localStorage`, and toasts confirm copy and bookmark actions.
-- **Light and dark themes.** Follows the system setting by default, with a manual toggle.
-- **Accessible.** Full keyboard support, focus trapping in dialogs, visible focus rings, and `prefers-reduced-motion` support.
+- **Light and dark themes.** Follows the system setting by default, with an animated toggle.
+- **Accessible.** Semantic landmarks, full keyboard support, focus trapping in the palette, visible focus rings, and `prefers-reduced-motion` support.
 
 ## Data
 
 `src/data/portals.ts` lists 74 portals. Each entry records how its domain was verified:
 
-- `http`: answered over HTTPS from outside Nepal.
-- `dns`: resolves in public DNS and has a recent Internet Archive snapshot. Many government sites hosted at the national data centre block traffic from outside Nepal.
+- `http`: answered over HTTPS from outside Nepal. These carry the **Verified .gov.np** seal.
+- `dns`: resolves in public DNS and has a recent Internet Archive snapshot. Many government sites hosted at the national data centre block traffic from outside Nepal, so these are labelled **DNS-listed**.
 
 No placeholder or guessed domains are included.
 
 ## Stack
 
-React 19, TypeScript, and Vite. GSAP with ScrollTrigger handles scroll-linked motion, and Motion handles springs, layout, and dialog transitions; Motion's features are lazy-loaded. Fonts are self-hosted through Fontsource.
+Next.js (App Router, static export), React 19, TypeScript, Tailwind CSS 4, Framer Motion, and Lucide icons. Fonts load through `next/font`: Instrument Serif and Noto Serif Devanagari for display, Plus Jakarta Sans and Noto Sans Devanagari for UI, and JetBrains Mono for URLs and shortcuts.
 
-The production build prerenders the page to static HTML (`src/entry-server.tsx` and `scripts/prerender.mjs`), so content and the hero intro appear before JavaScript loads.
+The page is prerendered to static HTML in `out/`, and the hero intro runs in CSS so it plays before JavaScript loads.
 
 ## Development
 
 ```bash
 npm install
-npm run dev       # http://localhost:5173
-npm run build     # type-check, build, prerender into dist/
-npm run preview   # serve dist/
+npm run dev        # http://localhost:5173
+npm run build      # static export into out/
+npm start          # serve out/ on http://localhost:4173
+npm run typecheck
 npm run lint
 ```

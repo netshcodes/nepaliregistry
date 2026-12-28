@@ -164,7 +164,7 @@ export function Directory() {
                   <span className="relative flex items-center gap-2">
                     {which === 'bookmarked' && <Heart className="size-3.5" fill={active ? 'currentColor' : 'none'} aria-hidden="true" />}
                     {label(which)}
-                    <span className={`font-mono text-[11.5px] tabular-nums ${active ? 'text-white/80' : 'text-ink-3'}`}>{num(counts[which], lang)}</span>
+                    <span className={`font-mono text-[11.5px] tabular-nums ${active ? 'text-white' : 'text-ink-3'}`}>{num(counts[which], lang)}</span>
                   </span>
                 </button>
               )

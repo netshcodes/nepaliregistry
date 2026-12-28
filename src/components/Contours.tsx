@@ -1,9 +1,6 @@
 import type { CSSProperties } from 'react'
 
-/**
- * Topographic survey lines for the hero, generated deterministically at build time
- * so they ship as static SVG. Each summit is a stack of irregular closed contours.
- */
+/** Topographic survey lines for the hero. Each summit is a stack of irregular closed contours. */
 interface Summit {
   x: number
   y: number
@@ -60,7 +57,7 @@ const RIDGES = Array.from({ length: 7 }, (_, j) => {
 export function Contours() {
   return (
     <svg
-      className="absolute inset-0 h-full w-full"
+      className="contour-fade absolute inset-0 h-full w-full"
       viewBox="0 0 1680 900"
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
