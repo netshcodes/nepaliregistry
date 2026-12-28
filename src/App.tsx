@@ -10,6 +10,7 @@ import { Hero } from './components/Hero'
 import { PageHero } from './components/PageHero'
 import { PassportFeature } from './components/Featured'
 import { MatchDemo } from './components/MatchDemo'
+import { GumbaBackdrop } from './components/Gumba'
 import { KathmanduBackdrop, KathmanduPins } from './components/KathmanduMap'
 import { Directory } from './components/Directory'
 import { About } from './components/About'
@@ -67,7 +68,7 @@ function RouteView({ route }: { route: Route }) {
       {route === '/registry' && <RegistryPage />}
       {route === '/method' && (
         <>
-          <PageHero title="howTitle" sub="howPageSub" />
+          <PageHero title="howTitle" sub="howPageSub" backdrop={<GumbaBackdrop />} />
           <About standalone />
         </>
       )}
