@@ -23,7 +23,10 @@ const dict = {
   },
   searchCta: { en: 'Search ministries, services, offices…', ne: 'मन्त्रालय, सेवा, कार्यालय खोज्नुहोस्…' },
   searchCtaShort: { en: 'Search the registry…', ne: 'दर्तामा खोज्नुहोस्…' },
-  popular: { en: 'Popular', ne: 'लोकप्रिय' },
+  try: { en: 'Try', ne: 'खोजेर हेर्नुहोस्' },
+  rail: { en: 'An independent register of .gov.np', ne: '.gov.np को स्वतन्त्र दर्ता' },
+  kathmandu: { en: 'Kathmandu', ne: 'काठमाडौं' },
+  sealCaption: { en: 'LIVE', ne: 'प्रत्यक्ष' },
   statPortals: { en: 'portals', ne: 'पोर्टल' },
   statLive: { en: 'verified live', ne: 'प्रत्यक्ष प्रमाणित' },
   statProvinces: { en: 'provinces', ne: 'प्रदेश' },
@@ -93,8 +96,8 @@ const dict = {
   },
   method2Title: { en: 'Live checks, labelled honestly', ne: 'प्रत्यक्ष जाँच, इमानदार चिन्ह' },
   method2Body: {
-    en: 'Portals that answered a live HTTPS request carry the green Verified seal. The rest sit behind the national data centre, which often blocks visitors abroad, so they are marked DNS-listed.',
-    ne: 'प्रत्यक्ष HTTPS जाँचमा जवाफ दिने पोर्टलमा हरियो प्रमाणित छाप छ। बाँकी राष्ट्रिय डाटा सेन्टरमा छन्, जसले विदेशबाट पहुँच रोक्न सक्छ, त्यसैले DNS मा सूचीकृत लेखिएको छ।',
+    en: 'Portals that answered a live HTTPS request carry the brass Verified seal. The rest sit behind the national data centre, which often blocks visitors abroad, so they are marked DNS-listed.',
+    ne: 'प्रत्यक्ष HTTPS जाँचमा जवाफ दिने पोर्टलमा पित्तलको प्रमाणित छाप छ। बाँकी राष्ट्रिय डाटा सेन्टरमा छन्, जसले विदेशबाट पहुँच रोक्न सक्छ, त्यसैले DNS मा सूचीकृत लेखिएको छ।',
   },
   method3Title: { en: 'Search the way you speak', ne: 'बोलेजस्तै खोज्नुहोस्' },
   method3Body: {

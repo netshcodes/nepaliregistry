@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import localFont from 'next/font/local'
 import { Instrument_Serif, JetBrains_Mono, Noto_Sans_Devanagari, Noto_Serif_Devanagari, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
 
@@ -7,6 +8,8 @@ const sans = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta',
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains', display: 'swap', preload: false })
 // Devanagari faces are large; globals.css swaps them in through .ne-fonts after first paint on English pages.
 const devaSerif = Noto_Serif_Devanagari({ subsets: ['devanagari'], variable: '--font-deva-serif', display: 'swap', preload: false })
+// The hero's Devanagari headline is its largest paint, so its few glyphs ship as a tiny preloaded subset.
+const devaHeadline = localFont({ src: './fonts/deva-headline.woff2', weight: '500', variable: '--font-deva-hl', display: 'swap', adjustFontFallback: false })
 const devaSans = Noto_Sans_Devanagari({ subsets: ['devanagari'], variable: '--font-deva-sans', display: 'swap', preload: false })
 
 export const metadata: Metadata = {
@@ -38,7 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${display.variable} ${sans.variable} ${mono.variable} ${devaSerif.variable} ${devaSans.variable}`}
+      className={`${display.variable} ${sans.variable} ${mono.variable} ${devaSerif.variable} ${devaSans.variable} ${devaHeadline.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
