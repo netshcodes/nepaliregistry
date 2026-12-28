@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "test:lang": "node scripts/lang-switch.mjs",
     "preview": "vite preview",
-    "test:submissions": "node scripts/dns-test.mjs && node scripts/submissions-test.mjs",
+    "test:submissions": "node scripts/dns-test.mjs && node scripts/no-db-test.mjs && node scripts/submissions-test.mjs",
     "dev:worker": "wrangler d1 migrations apply nepaliregistry-submissions --local && wrangler dev",
     "deploy": "wrangler deploy"
   },

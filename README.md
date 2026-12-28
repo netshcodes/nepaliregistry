@@ -67,3 +67,5 @@ npx wrangler d1 create nepaliregistry-submissions --location apac
 npx wrangler d1 migrations apply nepaliregistry-submissions --remote
 npx wrangler secret put REVIEW_SECRET
 ```
+
+Branch previews use the empty `previews` block in `wrangler.jsonc`, so they have no database. The submissions API answers `503 unavailable` there.

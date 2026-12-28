@@ -19,5 +19,7 @@
       "database_id": "ab64e9ff-3a85-46a1-a276-2bb24f408b7c",
       "migrations_dir": "migrations"
     }
-  ]
+  ],
+  // Branch previews get no database, so they never touch live submissions.
+  "previews": {}
 }

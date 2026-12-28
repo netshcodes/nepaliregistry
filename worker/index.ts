@@ -29,7 +29,8 @@ interface D1Database {
 }
 
 interface Env {
-  DB: D1Database
+  /** Absent on branch previews, which run without a database. */
+  DB?: D1Database
   ASSETS: { fetch(request: Request): Promise<Response> }
   REVIEW_SECRET?: string
   /** Local testing only: a stand-in DNS-over-HTTPS endpoint. */
@@ -256,8 +257,7 @@ function resolversFor(request: Request, env: Env) {
   return local && env.DOH_URL ? [env.DOH_URL] : undefined
 }
 
-async function submit(request: Request, env: Env) {
-  const db = env.DB
+async function submit(request: Request, env: Env, db: D1Database) {
   if (!sameOrigin(request)) return fail('bad_request', 403)
   const client = await clientKey(db, request)
   const attempts = await hit(db, `attempt:${client}`, 20, HOUR)
@@ -316,17 +316,17 @@ async function submit(request: Request, env: Env) {
   return json({ ok: true }, 201)
 }
 
-async function authorize(request: Request, env: Env): Promise<Response | null> {
+async function authorize(request: Request, env: Env, db: D1Database): Promise<Response | null> {
   const secret = env.REVIEW_SECRET
   if (!secret || secret.length < MIN_SECRET) return fail('unavailable', 503)
-  const client = await clientKey(env.DB, request)
+  const client = await clientKey(db, request)
   const key = `review-fail:${client}`
-  const wait = await blocked(env.DB, key, 10)
+  const wait = await blocked(db, key, 10)
   if (wait) return limited(wait)
   const header = request.headers.get('authorization') ?? ''
   const given = header.startsWith('Bearer ') ? header.slice(7) : ''
   if (given && given.length <= 512 && (await sameSecret(given, secret))) return null
-  await hit(env.DB, key, 10, 15 * MINUTE)
+  await hit(db, key, 10, 15 * MINUTE)
   return fail('unauthorized', 401)
 }
 
@@ -374,23 +374,23 @@ async function review(request: Request, db: D1Database, id: number, action: 'app
   return row ? json({ submission: reviewOut(row) }) : fail('conflict', 409)
 }
 
-async function api(request: Request, env: Env, path: string): Promise<Response> {
+async function api(request: Request, env: Env, db: D1Database, path: string): Promise<Response> {
   const { method } = request
   if (path === '/api/submissions') {
-    if (method === 'GET') return listPublic(env.DB)
-    if (method === 'POST') return submit(request, env)
+    if (method === 'GET') return listPublic(db)
+    if (method === 'POST') return submit(request, env, db)
     return fail('bad_request', 405, { allow: 'GET, POST' })
   }
   if (path === '/api/submissions/token') {
-    if (method === 'GET') return issueToken(request, env.DB)
+    if (method === 'GET') return issueToken(request, db)
     return fail('bad_request', 405, { allow: 'GET' })
   }
   if (path === '/api/review' || path.startsWith('/api/review/')) {
-    const denied = await authorize(request, env)
+    const denied = await authorize(request, env, db)
     if (denied) return denied
-    if (path === '/api/review' && method === 'GET') return listReview(env.DB)
+    if (path === '/api/review' && method === 'GET') return listReview(db)
     const m = /^\/api\/review\/(\d{1,9})\/(approve|reject)$/.exec(path)
-    if (m && method === 'POST') return review(request, env.DB, Number(m[1]), m[2] as 'approve' | 'reject')
+    if (m && method === 'POST') return review(request, db, Number(m[1]), m[2] as 'approve' | 'reject')
   }
   return fail('not_found', 404)
 }
@@ -399,8 +399,13 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const path = new URL(request.url).pathname
     if (path !== '/api' && !path.startsWith('/api/')) return env.ASSETS.fetch(request)
+    const db = env.DB
+    if (!db) {
+      const known = path === '/api/submissions' || path === '/api/submissions/token' || path === '/api/review' || path.startsWith('/api/review/')
+      return known ? fail('unavailable', 503) : fail('not_found', 404)
+    }
     try {
-      return await api(request, env, path)
+      return await api(request, env, db, path)
     } catch (e) {
       console.error('api error', path, e instanceof Error ? e.message : String(e))
       return fail('unavailable', 503)
