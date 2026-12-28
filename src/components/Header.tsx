@@ -7,6 +7,7 @@ import { Icon, NepalFlag, type IconName } from './Icons'
 import { spring } from '../lib/motion'
 import type { Lang } from '../i18n'
 import { useModKey } from '../lib/platform'
+import { DhakaBand } from './Dhaka'
 
 export function Logo() {
   return (
@@ -120,6 +121,7 @@ function MenuPanel({ onClose }: { onClose: () => void }) {
         transition={spring.panel}
         style={{ transformOrigin: 'top right' }}
       >
+        <DhakaBand className="menu-trim" />
         <div className="menu-top">
           <div className="menu-controls">
             <Segmented<ThemePref>

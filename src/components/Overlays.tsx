@@ -40,7 +40,7 @@ export function Toasts() {
   )
 }
 
-/** america.gov keeps an "Ask anything" bar docked at the bottom once the hero scrolls away. */
+/** A search bar docks at the bottom once the hero scrolls away. */
 export function FloatingSearch() {
   const { t, setPaletteOpen, paletteOpen } = useApp()
   const modKey = useModKey()

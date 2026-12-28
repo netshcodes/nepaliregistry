@@ -44,7 +44,7 @@
   --sky-2: #f6e3d6;
   --cloud: rgb(255 255 255 / 0.72);
   --ridge-far: rgb(0 56 147 / 0.09);
-  --ridge-mid: rgb(255 255 255 / 0.38);
+  --ridge-mid: rgb(96 70 110 / 0.12);
   --ridge-near: rgb(255 255 255 / 0.62);
   --ridge-snow: rgb(255 255 255 / 0.95);
   --contour: rgb(0 56 147 / 0.13);
@@ -92,7 +92,7 @@
   --ridge-far: rgb(140 170 255 / 0.07);
   --ridge-mid: rgb(255 255 255 / 0.05);
   --ridge-near: rgb(255 255 255 / 0.08);
-  --ridge-snow: rgb(255 255 255 / 0.22);
+  --ridge-snow: rgb(255 255 255 / 0.6);
   --contour: rgb(170 195 255 / 0.12);
   --input-bg: #0b0f1d;
   --input-border: rgb(255 255 255 / 0.4);
@@ -424,6 +424,10 @@ html:lang(ne) body {
     animation: intro-ridge 1.4s var(--ease-out) 0.1s backwards;
   }
 
+  .ridge-mid {
+    animation: intro-ridge 1.4s var(--ease-out) 0.15s backwards;
+  }
+
   .ridge-near {
     animation: intro-ridge 1.4s var(--ease-out) 0.2s backwards;
   }
@@ -465,7 +469,7 @@ html:lang(ne) body {
   right: 0;
   bottom: -2px;
   width: 100%;
-  height: 34%;
+  height: 38%;
   z-index: -1;
   pointer-events: none;
   will-change: transform;
@@ -475,8 +479,96 @@ html:lang(ne) body {
   fill: var(--ridge-far);
 }
 
+.ridge-mid {
+  fill: var(--ridge-mid);
+}
+
 .ridge-near {
   fill: var(--ridge-near);
+}
+
+.sky-contours {
+  position: absolute;
+  top: -6%;
+  right: -4%;
+  width: min(560px, 60vw);
+  height: auto;
+  fill: none;
+  stroke: var(--contour);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  will-change: transform;
+}
+
+.sky-contours path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sky-contours path {
+    stroke-dasharray: 1;
+    animation:
+      contour-draw 2.4s var(--ease-out) calc(0.3s + var(--k) * 0.12s) backwards,
+      contour-breathe calc(16s + var(--k) * 3s) var(--ease-in-out) calc(var(--k) * -2s) infinite alternate;
+  }
+}
+
+@keyframes contour-draw {
+  from { stroke-dashoffset: 1; }
+}
+
+@keyframes contour-breathe {
+  to { transform: rotate(calc(3deg + var(--k) * 0.6deg)) scale(1.03); }
+}
+
+/* Dhaka weave: used sparingly, as a trim on the hero, the menu sheet and the footer. */
+.dhaka {
+  display: block;
+  width: 100%;
+  height: 12px;
+}
+
+.dhaka .d-bg { fill: var(--dhaka-bg); }
+.dhaka .d-1 { fill: var(--dhaka-1); }
+.dhaka .d-2 { fill: var(--dhaka-2); }
+.dhaka .d-3 { fill: var(--dhaka-3); }
+.dhaka .d-4 { fill: var(--dhaka-4); }
+
+.menu-trim {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 72px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+.foot-trim {
+  max-width: 520px;
+  margin: 0 auto clamp(28px, 4vw, 44px);
+  border-radius: 2px;
+}
+
+.laliguras {
+  flex: none;
+  color: var(--ink-3);
+}
+
+.laliguras .petals {
+  fill: var(--crimson);
+}
+
+.laliguras .pistil {
+  fill: var(--dhaka-4);
+}
+
+.hero-trim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
 }
 
 .ridge-snow {
@@ -658,7 +750,7 @@ html:lang(ne) body {
   width: min(380px, calc(100vw - 24px));
   max-height: calc(100vh - 24px);
   overflow: auto;
-  padding: 24px;
+  padding: 30px 24px 24px;
   border-radius: 32px;
   background: var(--card);
   box-shadow: var(--shadow-pop);
