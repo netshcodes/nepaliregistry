@@ -3,31 +3,21 @@ import type { Category } from './data/portals'
 export type Lang = 'en' | 'ne'
 
 const dict = {
+  banner: { en: 'An independent directory of official Government of Nepal websites', ne: 'नेपाल सरकारका आधिकारिक वेबसाइटहरूको स्वतन्त्र निर्देशिका' },
   bannerMore: {
     en: 'NepaliRegistry is not run by the Government of Nepal. Official sites end in .gov.np; always check the address bar before you sign in or pay.',
     ne: 'NepaliRegistry नेपाल सरकारद्वारा सञ्चालित होइन। आधिकारिक साइटहरू .gov.np मा अन्त्य हुन्छन्; लगइन वा भुक्तानी गर्नुअघि ठेगाना जाँच गर्नुहोस्।',
   },
-  primaryNav: { en: 'Sections', ne: 'खण्डहरू' },
+  menu: { en: 'Menu', ne: 'मेनु' },
   close: { en: 'Close', ne: 'बन्द' },
-  heroEyebrow: { en: 'An independent register of Government of Nepal websites', ne: 'नेपाल सरकारका वेबसाइटहरूको स्वतन्त्र दर्ता' },
-  heroTitleA: { en: 'Every office of the state,', ne: 'राज्यका सबै कार्यालय,' },
-  heroTitleB: { en: 'in one register.', ne: 'एउटै दर्तामा।' },
-  heroSub: {
-    en: 'Find the right .gov.np portal in English, नेपाली or romanised Nepali, and land on the office that handles it the first time.',
-    ne: 'अंग्रेजी, नेपाली वा रोमन नेपालीमा खोज्नुहोस् र पहिलो पटकमै सम्बन्धित कार्यालयको .gov.np पोर्टलमा पुग्नुहोस्।',
-  },
-  heroNote: { en: 'Not run by the Government of Nepal. Official sites always end in .gov.np.', ne: 'नेपाल सरकारद्वारा सञ्चालित होइन। आधिकारिक साइट सधैं .gov.np मा अन्त्य हुन्छन्।' },
-  statPortals: { en: 'Official portals', ne: 'आधिकारिक पोर्टल' },
-  statMinistries: { en: 'Ministries', ne: 'मन्त्रालय' },
-  statProvinces: { en: 'Provinces', ne: 'प्रदेश' },
-  statLanguages: { en: 'Languages, plus romanised', ne: 'भाषा, रोमनसहित' },
-  contourLabel: { en: 'Sagarmatha', ne: 'सगरमाथा' },
-  contourHeight: { en: '8,849 m', ne: '८,८४९ मि.' },
+  heroTitle: { en: 'Namaste, Nepal', ne: 'नमस्ते, नेपाल' },
+  heroSub: { en: 'Every official government website, one search away.', ne: 'सबै सरकारी वेबसाइट, एउटै खोजमा।' },
   searchLabel: { en: 'Search government portals', ne: 'सरकारी पोर्टल खोज्नुहोस्' },
   tryPrefix: { en: 'Try', ne: 'खोज्नुहोस्' },
+  askAnything: { en: 'Search any office, service or keyword…', ne: 'कुनै कार्यालय, सेवा वा शब्द खोज्नुहोस्…' },
   needTo: { en: 'I need to…', ne: 'मलाई चाहिएको…' },
   needToSub: { en: 'Jump straight to the portal that handles it.', ne: 'सम्बन्धित पोर्टलमा सिधै जानुहोस्।' },
-  registry: { en: 'The register', ne: 'दर्ता' },
+  registry: { en: 'The registry', ne: 'दर्ता' },
   registrySub: { en: 'official websites across every tier of government.', ne: 'सरकारका सबै तहका आधिकारिक वेबसाइटहरू।' },
   filterLabel: { en: 'Filter this list', ne: 'यो सूची छान्नुहोस्' },
   filterPlaceholder: { en: 'Filter by name or keyword', ne: 'नाम वा शब्दले छान्नुहोस्' },
@@ -61,10 +51,10 @@ const dict = {
   dark: { en: 'Dark', ne: 'अँध्यारो' },
   language: { en: 'Language', ne: 'भाषा' },
   navHome: { en: 'Home', ne: 'गृहपृष्ठ' },
-  navTasks: { en: 'Tasks', ne: 'काम' },
-  navDirectory: { en: 'Register', ne: 'दर्ता' },
+  navTasks: { en: 'I need to…', ne: 'मलाई चाहिएको…' },
+  navDirectory: { en: 'Directory', ne: 'निर्देशिका' },
   navBookmarks: { en: 'Bookmarks', ne: 'बुकमार्क' },
-  navHow: { en: 'Method', ne: 'विधि' },
+  navHow: { en: 'How it works', ne: 'कसरी काम गर्छ' },
   navSearch: { en: 'Search', ne: 'खोज' },
   shortcuts: { en: 'Shortcuts', ne: 'सर्टकट' },
   scSearch: { en: 'Search', ne: 'खोज' },
@@ -78,7 +68,7 @@ const dict = {
   featSearchBadge: { en: 'Bilingual', ne: 'द्विभाषी' },
   featSearchTitle: { en: 'Type it how you say it.\nमालपोत or malpot.', ne: 'जसरी बोल्नुहुन्छ, त्यसरी लेख्नुहोस्।\nमालपोत वा malpot।' },
   featSearchCta: { en: 'Open search', ne: 'खोज खोल्नुहोस्' },
-  howTitle: { en: 'How the register is kept', ne: 'दर्ता कसरी राखिन्छ' },
+  howTitle: { en: 'How it works', ne: 'कसरी काम गर्छ' },
   how1Title: { en: 'Only official addresses.', ne: 'आधिकारिक ठेगाना मात्र।' },
   how1Body: {
     en: 'Every entry points at a government domain, checked against public DNS and the Internet Archive. Sites that answered our live check carry a green mark.',
@@ -95,12 +85,8 @@ const dict = {
     ne: 'बुकमार्क, रङ र भाषा तपाईंको ब्राउजरमै रहन्छन्। कुनै जानकारी सङ्कलन हुँदैन, खाता बनाउनु पर्दैन।',
   },
   footLeft: { en: 'Independent civic project.\nNot affiliated with the Government of Nepal.', ne: 'स्वतन्त्र नागरिक परियोजना।\nनेपाल सरकारसँग आबद्ध छैन।' },
-  footAbout: {
-    en: 'A bilingual register of official Government of Nepal websites, kept by hand and checked against public DNS.',
-    ne: 'नेपाल सरकारका आधिकारिक वेबसाइटहरूको द्विभाषी दर्ता, हातैले राखिएको र सार्वजनिक DNS मा जाँचिएको।',
-  },
-  footRegister: { en: 'Register status', ne: 'दर्ताको अवस्था' },
-  footChecked: { en: 'Links checked 27 December 2026', ne: 'लिंक जाँच मिति २७ डिसेम्बर २०२६' },
+  footCenter: { en: 'Every office,\none registry', ne: 'सबै निकाय,\nएउटै दर्ता' },
+  footRight: { en: 'Links checked\n27 December 2026', ne: 'लिंक जाँच मिति\n२७ डिसेम्बर २०२६' },
   footStatus: { en: 'live', ne: 'प्रत्यक्ष' },
   footDns: { en: 'DNS-verified', ne: 'DNS-प्रमाणित' },
   source: { en: 'Source code', ne: 'स्रोत कोड' },
@@ -121,5 +107,3 @@ export const categoryLabel: Record<Category, { en: string; ne: string; short: { 
 const NE_DIGITS = '०१२३४५६७८९'
 export const num = (n: number, lang: Lang) =>
   lang === 'ne' ? String(n).replace(/\d/g, (d) => NE_DIGITS[Number(d)]) : String(n)
-
-export const numPad = (n: number, lang: Lang, width = 2) => num(n, lang).padStart(width, lang === 'ne' ? '०' : '0')

@@ -1,39 +1,53 @@
 import { useApp } from '../state'
-import { num, numPad, type Key } from '../i18n'
+import { Icon } from './Icons'
 
-const STEPS: Array<[Key, Key]> = [
-  ['how1Title', 'how1Body'],
-  ['how2Title', 'how2Body'],
-  ['how3Title', 'how3Body'],
-]
-
-const SAMPLES = ['nagrikta', 'नागरिकता', 'citizenship']
+const SEALS = ['IRD', 'PSC', 'DoTM', 'NRB', 'ECN', 'SC', 'DoI', 'OAG', 'CIAA']
 
 export function About() {
-  const { t, lang } = useApp()
+  const { t } = useApp()
   return (
     <section className="section about" id="how" aria-labelledby="how-title">
-      <div className="section-head" data-reveal>
-        <span className="section-num" aria-hidden="true">{numPad(3, lang)}</span>
-        <h2 id="how-title" className="display-md">{t('howTitle')}</h2>
+      <h2 id="how-title" className="display-md center" data-reveal>{t('howTitle')}</h2>
+
+      <div className="about-row" data-reveal>
+        <div className="about-art art-seals" aria-hidden="true">
+          {SEALS.map((s) => (
+            <span className="seal" key={s}>
+              <span>{s}</span>
+              <small>.gov.np</small>
+            </span>
+          ))}
+        </div>
+        <div className="about-copy">
+          <h3 className="about-title">{t('how1Title')}</h3>
+          <p>{t('how1Body')}</p>
+        </div>
       </div>
-      <ol className="method">
-        {STEPS.map(([title, body], i) => (
-          <li className="method-step" key={title} data-reveal>
-            <span className="method-num" aria-hidden="true">{num(i + 1, lang)}</span>
-            <h3 className="method-title">{t(title)}</h3>
-            <p>{t(body)}</p>
-            {i === 1 && (
-              <p className="method-sample" aria-hidden="true">
-                {SAMPLES.map((s) => (
-                  <span key={s} className={/[\u0900-\u097F]/.test(s) ? 'ne' : undefined}>{s}</span>
-                ))}
-                <span className="method-arrow">→ moha.gov.np</span>
-              </p>
-            )}
-          </li>
-        ))}
-      </ol>
+
+      <div className="about-row reverse" data-reveal>
+        <div className="about-art art-type" aria-hidden="true">
+          <span className="type-line">nagrikta</span>
+          <span className="type-line ne">नागरिकता</span>
+          <span className="type-line">citizenship</span>
+          <span className="type-arrow"><Icon name="arrowRight" size={22} /></span>
+          <span className="type-result">moha.gov.np</span>
+        </div>
+        <div className="about-copy">
+          <h3 className="about-title">{t('how2Title')}</h3>
+          <p>{t('how2Body')}</p>
+        </div>
+      </div>
+
+      <div className="about-row" data-reveal>
+        <div className="about-art art-night" aria-hidden="true">
+          <span className="stars" />
+          <span className="lock-orb"><Icon name="lock" size={36} /></span>
+        </div>
+        <div className="about-copy">
+          <h3 className="about-title">{t('how3Title')}</h3>
+          <p>{t('how3Body')}</p>
+        </div>
+      </div>
     </section>
   )
 }
