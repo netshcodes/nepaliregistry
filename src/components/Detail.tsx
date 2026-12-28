@@ -9,6 +9,8 @@ import { pageHref, servicesOn, sitesOn } from '../lib/pages'
 import { checkOf, formatCheckDate } from './Directory'
 import { Header, MobileRegistryLink } from './Header'
 import { Icon } from './Icons'
+import { ServiceArt } from './ServiceArt'
+import { hasServiceArt } from '../data/serviceArt'
 
 const LANGS: Lang[] = ['en', 'ne']
 
@@ -290,6 +292,7 @@ function ServiceCard({
   id,
   href,
   factSlug,
+  artId,
   nameEn,
   nameNe,
   descEn,
@@ -298,6 +301,7 @@ function ServiceCard({
   id: string
   href: string
   factSlug: string
+  artId?: string
   nameEn: string
   nameNe: string
   descEn: string
@@ -305,8 +309,8 @@ function ServiceCard({
 }) {
   const { t } = useApp()
   const descId = `${id}-desc`
-  return (
-    <li className="card" id={id}>
+  const title = (
+    <>
       <h3 className="card-name">
         <a className="card-link" href={href} target="_blank" rel="noopener noreferrer" aria-describedby={descId}>
           <Pair en={nameEn} ne={nameNe} />
@@ -316,6 +320,18 @@ function ServiceCard({
       <p className="card-alt">
         <AltName en={nameEn} ne={nameNe} />
       </p>
+    </>
+  )
+  return (
+    <li className="card" id={id}>
+      {artId && hasServiceArt(artId) ? (
+        <div className="service-head">
+          <ServiceArt id={artId} />
+          <div className="service-titles">{title}</div>
+        </div>
+      ) : (
+        title
+      )}
       <p className="card-desc" id={descId}>
         <Pair en={descEn} ne={descNe} />
       </p>
@@ -341,6 +357,7 @@ function ServiceRows({ list, sites }: { list: Service[]; sites: Portal[] }) {
           id={`service-${s.slug}`}
           href={s.url}
           factSlug={s.slug}
+          artId={s.id}
           nameEn={s.nameEn}
           nameNe={s.nameNe}
           descEn={s.descEn}

@@ -6,6 +6,7 @@ import { hostOf, portalById, portals, type Category, type Portal } from '../data
 import { checks, type CheckStatus } from '../data/checks'
 import { categoryLabel, num, translate, type Key } from '../i18n'
 import { Icon } from './Icons'
+import { ServiceArtThumb } from './ServiceArt'
 import { searchAll } from '../lib/fuzzy'
 import { EASE_OUT, spring } from '../lib/motion'
 import { Both } from './Both'
@@ -304,19 +305,22 @@ export function Directory() {
                 const office = portalById.get(s.office)
                 return (
                   <li key={s.id} className="svc">
-                    <span className="badge svc-badge">{t('onlineService')}</span>
-                    <a className="svc-link" href={s.url} target="_blank" rel="noopener noreferrer">
-                      <span className={lang === 'ne' ? 'ne' : undefined}>{lang === 'ne' ? s.nameNe : s.nameEn}</span>
-                      <span className="sr-only"> ({t('opensNewTab')})</span>
-                      <Icon name="external" size={16} />
-                    </a>
-                    <p className="svc-office">
-                      {t('handledBy')}{' '}
-                      {office ? (
-                        <Link href={pageHref(office.id)}>{lang === 'ne' ? office.nameNe : office.nameEn}</Link>
-                      ) : null}
-                      <span className="svc-host" lang="en">{hostOf(s.url)}</span>
-                    </p>
+                    <ServiceArtThumb id={s.id} size={48} />
+                    <div className="svc-body">
+                      <span className="badge svc-badge">{t('onlineService')}</span>
+                      <a className="svc-link" href={s.url} target="_blank" rel="noopener noreferrer">
+                        <span className={lang === 'ne' ? 'ne' : undefined}>{lang === 'ne' ? s.nameNe : s.nameEn}</span>
+                        <span className="sr-only"> ({t('opensNewTab')})</span>
+                        <Icon name="external" size={16} />
+                      </a>
+                      <p className="svc-office">
+                        {t('handledBy')}{' '}
+                        {office ? (
+                          <Link href={pageHref(office.id)}>{lang === 'ne' ? office.nameNe : office.nameEn}</Link>
+                        ) : null}
+                        <span className="svc-host" lang="en">{hostOf(s.url)}</span>
+                      </p>
+                    </div>
                   </li>
                 )
               })}

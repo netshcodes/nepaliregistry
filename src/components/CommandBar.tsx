@@ -10,6 +10,8 @@ import { quickPortalIds } from '../data/tasks'
 import { categoryLabel, num } from '../i18n'
 import { useModKey } from '../lib/platform'
 import { Icon } from './Icons'
+import { ServiceArtThumb } from './ServiceArt'
+import { hasServiceArt } from '../data/serviceArt'
 import { spring } from '../lib/motion'
 import { useRouter } from '../lib/router'
 import { pageHref } from '../lib/pages'
@@ -141,7 +143,11 @@ function Palette({ onClose }: { onClose: () => void }) {
         onClick={() => openItem(item)}
       >
         {i === active && <m.span layoutId="palette-active" className="palette-active" transition={spring.snappy} />}
-        <span className={`cat-dot ${svc ? 'cat-online' : `cat-${p!.category}`}`} aria-hidden="true" />
+        {svc && hasServiceArt(svc.id) ? (
+          <ServiceArtThumb id={svc.id} size={32} />
+        ) : (
+          <span className={`cat-dot ${svc ? 'cat-online' : `cat-${p!.category}`}`} aria-hidden="true" />
+        )}
         <span className="palette-text">
           {query.trim() && (
             <span className={svc ? 'palette-kind is-service' : 'palette-kind'}>
