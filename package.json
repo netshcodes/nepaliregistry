@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "lint": "oxlint",
     "test:lang": "node scripts/lang-switch.mjs",
+    "eval:search": "node scripts/search-eval/run.mjs",
     "preview": "vite preview",
     "test:submissions": "node scripts/dns-test.mjs && node scripts/no-db-test.mjs && node scripts/submissions-test.mjs",
     "dev:worker": "wrangler d1 migrations apply nepaliregistry-submissions --local && wrangler dev",

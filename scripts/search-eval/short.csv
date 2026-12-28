@@ -1,0 +1,61 @@
+office_id,script,query
+passport,english,passports
+ird,english,taxpayer
+dotm,english,licence
+donidcr,english,national id
+dolma,english,landowner
+dos,english,cadastral
+police,english,clearance
+election,english,voter
+psc,english,loksewa
+dofe,english,manpower
+ocr,english,company
+neb,english,marksheet
+nea,english,electricity
+dhm,english,forecast
+nrb,english,forex
+customs,english,tariff
+immigration,english,visas
+consular,english,attestation
+sebon,english,shares
+nia,english,insurer
+passport,romanized,rahdani
+ird,romanized,kar
+dotm,romanized,laisens
+donidcr,romanized,parichayapatra
+dolma,romanized,jagga dhani
+dos,romanized,naapi
+police,romanized,prahari
+election,romanized,chunab
+psc,romanized,lokseva
+dofe,romanized,baideshik rojgar
+neb,romanized,pariksha
+nea,romanized,bijuli
+dhm,romanized,mausam
+customs,romanized,bhansar
+supremecourt,romanized,adalat
+ciaa,romanized,bhrastachar
+mof,romanized,bajet
+moha,romanized,nagrikta
+farmer-registration,romanized,kisan
+dor,romanized,sadak
+passport,devanagari,पासपोर्ट
+ird,devanagari,प्यान
+dotm,devanagari,लाइसेन्स
+donidcr,devanagari,परिचयपत्र
+dolma,devanagari,मालपोत
+dos,devanagari,नापी
+police,devanagari,प्रहरी
+election,devanagari,मतदाता
+psc,devanagari,लोकसेवा
+dofe,devanagari,वैदेशिक रोजगार
+ocr,devanagari,कम्पनी
+neb,devanagari,परीक्षा
+nea,devanagari,बिजुली
+dhm,devanagari,मौसम
+nrb,devanagari,राष्ट्र बैंक
+customs,devanagari,भन्सार
+supremecourt,devanagari,अदालत
+ciaa,devanagari,भ्रष्टाचार
+mof,devanagari,बजेट
+moha,devanagari,गृह

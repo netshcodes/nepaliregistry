@@ -3,7 +3,9 @@ import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import { useApp } from '../state'
 import { useFocusTrap } from '../lib/useFocusTrap'
-import { highlightRanges, searchAll } from '../lib/fuzzy'
+import { highlightRanges } from '../lib/fuzzy'
+import { searchFused } from '../lib/fusion'
+import { useClassifier } from '../lib/useClassifier'
 import { hostOf, portalById, type Portal } from '../data/portals'
 import type { Service } from '../data/services'
 import { quickPortalIds } from '../data/tasks'
@@ -42,6 +44,7 @@ function Palette({ onClose }: { onClose: () => void }) {
   const modKey = useModKey()
   const [query, setQuery] = useState(paletteSeed)
   const [active, setActive] = useState(0)
+  const classifier = useClassifier(true)
   const panelRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
@@ -68,13 +71,11 @@ function Palette({ onClose }: { onClose: () => void }) {
       return [...marked, ...fromTasks].map((portal) => ({ kind: 'portal' as const, portal }))
     }
     // Services first, then the offices: the application page is what most searches are for.
-    const found = searchAll(index, serviceIndex, query, { offices: 12, services: 4 })
-    const svc = found.services.map((h) => ({ kind: 'service' as const, service: h.service }))
-    const lead = svc.map((x) => portalById.get(x.service.office)).filter((p): p is Portal => !!p)
-    const matched = found.offices.map((hit) => hit.portal)
-    const offices = [...new Set([...lead, ...matched])].slice(0, 12 - svc.length).map((portal) => ({ kind: 'portal' as const, portal }))
+    const found = searchFused(index, serviceIndex, query, { offices: 12, services: 4 }, classifier)
+    const svc = found.services.map((service) => ({ kind: 'service' as const, service }))
+    const offices = found.offices.slice(0, 12 - svc.length).map((portal) => ({ kind: 'portal' as const, portal }))
     return [...svc, ...offices]
-  }, [query, index, serviceIndex, bookmarks, find])
+  }, [query, index, serviceIndex, bookmarks, find, classifier])
 
   useEffect(() => {
     listRef.current?.querySelector<HTMLElement>(`[data-index="${active}"]`)?.scrollIntoView({ block: 'nearest' })

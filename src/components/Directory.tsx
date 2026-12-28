@@ -9,7 +9,8 @@ import { checks, type CheckStatus } from '../data/checks'
 import { categoryLabel, num, translate, type Key } from '../i18n'
 import { Icon } from './Icons'
 import { ServiceArtThumb } from './ServiceArt'
-import { searchAll } from '../lib/fuzzy'
+import { searchFused } from '../lib/fusion'
+import { useClassifier } from '../lib/useClassifier'
 import { EASE_OUT, spring } from '../lib/motion'
 import { Both } from './Both'
 import { useFocusTrap } from '../lib/useFocusTrap'
@@ -110,17 +111,15 @@ export function Directory() {
   )
   // A search looks across every category, best match first; the tabs only apply while it is empty.
   // Services come before offices: someone searching "driving license renewal" wants the application, not the department.
+  const [searchUsed, setSearchUsed] = useState(false)
+  const classifier = useClassifier(searchUsed || searching)
   const found = useMemo(
-    () => (searching ? searchAll(index, serviceIndex, query, { offices: directory.length, services: 6 }) : null),
-    [searching, index, serviceIndex, query, directory.length],
+    () => (searching ? searchFused(index, serviceIndex, query, { offices: directory.length, services: 6 }, classifier) : null),
+    [searching, index, serviceIndex, query, directory.length, classifier],
   )
-  const serviceHits = useMemo(() => found?.services.map((h) => h.service) ?? [], [found])
+  const serviceHits = useMemo(() => found?.services ?? [], [found])
   // Offices follow the services: those that run a matched service first, then the other matches.
-  const officeHits = useMemo(() => {
-    if (!found) return inTab
-    const lead = serviceHits.map((s) => portalById.get(s.office)).filter((p): p is Portal => !!p)
-    return [...new Set([...lead, ...found.offices.map((hit) => hit.portal)])]
-  }, [found, serviceHits, inTab])
+  const officeHits = found?.offices ?? inTab
 
   const tabLabel = (x: Tab) => (x === 'bookmarked' ? t('bookmarked') : categoryLabel[x][lang])
   const tabLabelEn = (x: Tab) => (x === 'bookmarked' ? translate('en')('bookmarked') : categoryLabel[x].en)
@@ -174,6 +173,7 @@ export function Directory() {
             autoCorrect="off"
             spellCheck={false}
             enterKeyHint="search"
+            onFocus={() => setSearchUsed(true)}
             onChange={(e) => {
               setQuery(e.target.value)
               if (e.target.value.trim()) setPickerOpen(false)

@@ -1,0 +1,101 @@
+office_id,script,query
+passport,english,my passport was stolen what now
+passport,romanized,rahadani harayo k garne
+passport,devanagari,राहदानी कहिले आउँछ
+ird,english,file income tax return online
+ird,romanized,pan number kasari herne
+ird,devanagari,भ्याट दर्ता कसरी गर्ने
+dotm,english,motorcycle licence trial booking
+dotm,romanized,bike ko licence banaune
+dotm,devanagari,नयाँ गाडीको नम्बर प्लेट
+donidcr,english,birth certificate online registration
+donidcr,romanized,rastriya parichayapatra kahile aaucha
+donidcr,devanagari,विवाह दर्ता प्रमाणपत्र
+dolma,english,transfer land ownership
+dolma,romanized,jagga pass garne office
+dolma,devanagari,जग्गा पास गर्ने कार्यालय
+dos,english,plot number map online
+dos,romanized,napi naksa
+dos,devanagari,जग्गा नापी
+police,english,police report for abroad
+police,devanagari,प्रहरी रिपोर्ट
+election,english,check my name in voter list
+election,romanized,matdata nam darta
+election,devanagari,चुनावको नतिजा
+psc,english,kharidar vacancy
+psc,romanized,loksewa ko result
+psc,devanagari,नायब सुब्बाको विज्ञापन
+dofe,english,labour approval for qatar
+dofe,romanized,manpower le thagyo
+dofe,devanagari,विदेश काम गर्न जाने अनुमति
+eps-korea,english,korean language test form
+eps-korea,romanized,korea jane form
+ocr,english,open a private limited company
+ocr,devanagari,कम्पनीको नाम जाँच
+neb,english,see result 2083
+neb,romanized,class 12 ko marksheet
+neb,devanagari,दश कक्षाको नतिजा
+mec-entrance,english,mbbs entrance exam form
+mec-entrance,romanized,nursing ko entrance form kahile
+nea,english,pay electricity bill
+nea,romanized,batti ko bill tirne
+nea,devanagari,बिजुलीको मिटर
+dhm,english,weather tomorrow kathmandu
+dhm,romanized,bholi pani parcha ki
+dhm,devanagari,आज पानी पर्छ कि पर्दैन
+nrb,english,dollar exchange rate today
+nrb,romanized,dollar ko rate
+nrb,devanagari,विदेशी मुद्राको विनिमय दर
+customs,english,import duty on laptop
+customs,romanized,bidesh bata saman lyauda tirne kar
+customs,devanagari,विदेशबाट सामान ल्याउँदा लाग्ने कर
+immigration,english,extend tourist visa
+consular,english,attest my degree certificate
+ssf,romanized,samajik suraksha kosh
+nta,english,register phone bought abroad
+nta,romanized,mobile imei darta
+ntb,english,trekking permit for annapurna
+parks-tickets,english,chitwan national park entry fee
+parks-tickets,devanagari,चितवन निकुञ्जको टिकट
+caan,english,drone flying permission
+caan,romanized,drone udauna permission chahincha
+dda,english,pharmacy licence renewal
+dda,devanagari,फार्मेसी खोल्ने अनुमति
+dohs,english,child vaccination schedule
+dohs,romanized,bachcha ko khop
+sebon,english,ipo approval status
+nia,english,insurance company complaint
+nia,devanagari,बीमा दाबी
+supremecourt,english,supreme court case status
+supremecourt,romanized,sarbochcha adalat pesi
+supremecourt,devanagari,मुद्दाको पेशी
+ciaa,english,report corruption
+ciaa,romanized,ghus khane karmachari ujuri
+ciaa,devanagari,घुस माग्ने कर्मचारीविरुद्ध उजुरी
+nwc,english,help for abused women
+nwc,devanagari,श्रीमानले कुटपिट गर्दा कहाँ उजुरी गर्ने
+lawcommission,english,read the constitution of nepal
+lawcommission,devanagari,संविधानको पूर्ण पाठ
+nso,english,nepal population census
+nso,devanagari,नेपालको जनसंख्या कति छ
+farmer-registration,romanized,kisan card banaune
+farmer-registration,devanagari,किसानको नाम सूचीमा दर्ता
+doind,english,register my brand trademark
+dor,devanagari,राजमार्ग बन्द
+mof,romanized,yo barsa ko sarkari bajet
+opmcm,devanagari,आजको क्याबिनेट बैठकका निर्णय
+moha,romanized,nagarikta banaune niyam
+moha,devanagari,नागरिकता बनाउने नियम
+moest,english,government scholarship for students
+moafe,romanized,mal khad anudan
+tourism,english,everest climbing permit
+gandaki,romanized,gandaki pradesh sarkar
+bagmati,devanagari,बागमती प्रदेशका मुख्यमन्त्री
+madhesh,devanagari,मधेश प्रदेश सरकारको वेबसाइट
+sudurpashchim,devanagari,सुदूरपश्चिम प्रदेशका मुख्यमन्त्री
+karnali,devanagari,कर्णाली प्रदेश सरकारका सूचना
+koshi,romanized,koshi pradesh ko suchana
+nhrc,devanagari,मानव अधिकार उल्लङ्घनको उजुरी
+ssf,devanagari,सामाजिक सुरक्षा कोषमा नाम दर्ता
+nec,romanized,engineer ko licence pariksha
+mofa,devanagari,जापानस्थित नेपाली दूतावास
