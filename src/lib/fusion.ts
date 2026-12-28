@@ -28,7 +28,7 @@ export interface FusionOptions {
   minKnown: number
 }
 
-export const FUSION: FusionOptions = { k: 60, wKw: 1, wMl: 1, gate: 0.15, depth: 3, floor: 0.05, minShare: 0.2, minMargin: 0.45, minKnown: 2 }
+export const FUSION: FusionOptions = { k: 60, wKw: 1, wMl: 1, gate: 0.15, depth: 3, floor: 0.05, minShare: 0.2, minMargin: 0.46, minKnown: 2 }
 
 const MIN_QUERY = 3
 
