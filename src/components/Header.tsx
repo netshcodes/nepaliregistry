@@ -7,7 +7,7 @@ export function Logo() {
   return (
     <Link className="logo" href="/" aria-label="Nepali Registry home">
       <img className="logo-mark" src="/logo.webp" width={32} height={32} alt="" />
-      <span className="logo-word">
+      <span className="logo-word" lang="en">
         Nepali <span>Registry</span>
       </span>
     </Link>
@@ -69,7 +69,10 @@ function LangToggle() {
       </button>
       <span className="lang-sep" aria-hidden="true">/</span>
       <button type="button" className="lang-opt" aria-pressed={lang === 'ne'} lang="ne" onClick={() => setLang('ne')}>
-        नेपाली
+        <span className="lang-full">नेपाली</span>
+        <span className="lang-short" aria-hidden="true">
+          ने
+        </span>
       </button>
     </div>
   )

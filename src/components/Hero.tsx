@@ -13,15 +13,15 @@ gsap.registerPlugin(useGSAP, ScrollTrigger)
 /**
  * West to east, as on a map of Nepal; x and y are in the ridge's 1440×260 viewBox.
  * The centre stays low and unlabelled so the search above it stays clear.
- * `show` is the narrowest layout that labels the peak: sm (≥400px), md (≥768px) or lg (≥1200px);
- * narrower screens keep only the dots.
+ * `show` is the narrowest layout that labels the peak: xs (always), md (≥768px) or lg (≥1200px).
+ * Phones show only the xs peaks, dots included, over a calmer ridge.
  * Alternating `lift`s and edge-anchored labels keep neighbours from overlapping at any width.
  */
 const PEAKS = [
   { x: 92, y: 66, en: 'Dhaulagiri', ne: 'धौलागिरि', m: '8,167', show: 'md', lift: 30, align: 'start' },
-  { x: 196, y: 82, en: 'Annapurna', ne: 'अन्नपूर्ण', m: '8,091', show: 'sm', lift: 56, align: 'center' },
+  { x: 196, y: 82, en: 'Annapurna', ne: 'अन्नपूर्ण', m: '8,091', show: 'xs', lift: 56, align: 'center' },
   { x: 304, y: 90, en: 'Manaslu', ne: 'मनास्लु', m: '8,163', show: 'lg', lift: 30, align: 'center' },
-  { x: 1112, y: 36, en: 'Everest', ne: 'सगरमाथा', m: '8,849', show: 'sm', lift: 50, align: 'center' },
+  { x: 1112, y: 36, en: 'Everest', ne: 'सगरमाथा', m: '8,849', show: 'xs', lift: 50, align: 'center' },
   { x: 1232, y: 62, en: 'Makalu', ne: 'मकालु', m: '8,485', show: 'lg', lift: 24, align: 'center' },
   { x: 1358, y: 50, en: 'Kangchenjunga', ne: 'कञ्चनजङ्घा', m: '8,586', show: 'md', lift: 40, align: 'end' },
 ] as const
@@ -31,9 +31,26 @@ const FAR =
 
 const SNOW = PEAKS.map(({ x, y }) => `M${x} ${y} L${x + 14} ${y + 18} L${x + 6} ${y + 15} L${x} ${y + 22} L${x - 6} ${y + 14} L${x - 14} ${y + 18}Z`).join(' ')
 
+/** The phone ridge: two soft summits under the two labelled peaks and little else. */
+const CALM_FAR =
+  'M0 178 C70 150 150 92 196 82 C246 94 320 150 450 162 C600 174 760 156 900 128 C1000 104 1070 58 1112 36 C1162 62 1270 118 1440 142 L1440 260 L0 260Z'
+const CALM_NEAR = 'M0 224 C240 198 480 230 720 210 C960 190 1200 226 1440 206 L1440 260 L0 260Z'
+
 function Ridge() {
   return (
-    <svg className="ridge" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <>
+      <svg className="ridge ridge-calm" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path className="ridge-far" d={CALM_FAR} />
+        <path className="ridge-near" d={CALM_NEAR} />
+      </svg>
+      <FullRidge />
+    </>
+  )
+}
+
+function FullRidge() {
+  return (
+    <svg className="ridge ridge-full" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <defs>
         <clipPath id="ridge-clip">
           <path d={FAR} />
@@ -57,7 +74,7 @@ function Peaks() {
       {PEAKS.map((p, i) => (
         <span
           key={p.en}
-          className={`peak show-${p.show} align-${p.align}`}
+          className={`peak peak-${p.en.toLowerCase()} show-${p.show} align-${p.align}`}
           style={{ left: `${(p.x / 1440) * 100}%`, top: `${(p.y / 260) * 100}%`, '--lift': `${p.lift}px`, '--i': i } as CSSProperties}
         >
           <span className="peak-label">
