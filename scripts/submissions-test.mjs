@@ -22,6 +22,16 @@ async function call(path, { method = 'GET', body, ip = '10.0.0.1', key, origin =
 }
 
 const tokenFor = async (ip) => (await call('/api/submissions/token', { ip })).body.token
+const reviewed = async () => (await call('/api/review', { key: SECRET })).body.submissions
+
+// Real .gov.np hosts that are not in the directory, since the Worker checks DNS.
+const used = new Set((await reviewed()).map((x) => new URL(x.url).hostname))
+const free = ['kathmandu', 'lalitpurmun', 'pokharamun', 'biratnagarmun', 'butwalmun', 'dharan', 'bharatpurmun', 'hetaudamun',
+  'janakpurmun', 'birgunjmun', 'itaharimun', 'nepalgunjmun', 'dhangadhimun', 'bhaktapurmun', 'kirtipurmun', 'ghorahimun',
+  'tulsipurmun', 'damakmun', 'birtamodmun', 'mechinagarmun', 'bhadrapurmun', 'inaruwamun', 'rajbirajmun', 'lahanmun']
+  .map((h) => `${h}.gov.np`).filter((h) => !used.has(h))
+if (free.length < 8) throw new Error('No unused test hosts left. Clear the local D1 database and run again.')
+const nextHost = () => free.shift()
 
 async function submit(fields, ip = freshIp()) {
   const token = await tokenFor(ip)
@@ -79,17 +89,40 @@ async function submit(fields, ip = freshIp()) {
   console.log('ok duplicates, markup, cross-origin, bad tokens and the honeypot')
 }
 
-const [a, b] = await Promise.all([submit({ url: `a-${run}.gov.np`, name: 'Office A & Co' }), submit({ url: `http://b-${run}.gov.np/home?x=1` })])
+{
+  const ip = freshIp()
+  const token = await tokenFor(ip)
+  await sleep(2100)
+  const post = (url) => call('/api/submissions', { method: 'POST', ip, body: { url, name: 'Office', token } })
+  const missing = await post(`no-such-host-${run}.gov.np`)
+  assert.equal(missing.status, 422, missing.text)
+  assert.equal(missing.body.error, 'host_not_found')
+  let last
+  for (let i = 0; i < 10; i++) last = await post(`no-such-host-${i}-${run}.gov.np`)
+  assert.equal(last.status, 429, last.text)
+  console.log('ok unknown hosts are refused and DNS lookups are rate limited')
+}
+
+const hostA = nextHost()
+const hostB = nextHost()
+const [a, b] = await Promise.all([submit({ url: hostA, name: 'Office A & Co' }), submit({ url: `http://${hostB}/home?x=1` })])
 assert.equal(a.status, 201, a.text)
 assert.equal(b.status, 201, b.text)
-assert.equal(b.body.submission.url, `https://b-${run}.gov.np/home`)
-assert.ok(!a.text.includes('&'))
-assert.equal((await submit({ url: `www.a-${run}.gov.np` })).body.error, 'already_submitted')
-console.log('ok submissions are stored and deduplicated')
+assert.deepEqual(a.body, { ok: true })
+assert.equal((await submit({ url: hostA })).status, 201)
+const rows = await reviewed()
+const rowA = rows.find((x) => x.url === `https://${hostA}`)
+const rowB = rows.find((x) => x.url === `https://${hostB}/home`)
+assert.ok(rowA && rowB)
+assert.equal(rows.filter((x) => x.url.includes(hostA)).length, 1)
+const listing = await call('/api/submissions')
+assert.deepEqual(Object.keys(listing.body), ['approved'])
+assert.ok(!listing.text.includes(hostA) && !listing.text.includes(hostB))
+console.log('ok submissions are stored privately and deduplicated')
 
 assert.equal((await call('/api/review')).status, 401)
 assert.equal((await call('/api/review', { key: 'wrong-key-wrong-key-wrong-key' })).status, 401)
-assert.equal((await call(`/api/review/${a.body.submission.id}/reject`, { method: 'POST', body: {} })).status, 401)
+assert.equal((await call(`/api/review/${rowA.id}/reject`, { method: 'POST', body: {} })).status, 401)
 {
   const ip = freshIp()
   let last
@@ -99,16 +132,16 @@ assert.equal((await call(`/api/review/${a.body.submission.id}/reject`, { method:
 console.log('ok review endpoints need the secret and limit guesses')
 
 const fields = { category: 'service', verified: 'http', nameEn: 'Office A', nameNe: 'कार्यालय क', descEn: 'A test office.', descNe: 'परीक्षण कार्यालय।' }
-const aid = a.body.submission.id
-const bid = b.body.submission.id
+const aid = rowA.id
+const bid = rowB.id
 assert.equal((await call(`/api/review/${aid}/approve`, { method: 'POST', key: SECRET, body: { ...fields, category: 'x' } })).status, 422)
 assert.equal((await call(`/api/review/${aid}/approve`, { method: 'POST', key: SECRET, body: fields })).status, 200)
 assert.equal((await call(`/api/review/${aid}/approve`, { method: 'POST', key: SECRET, body: fields })).status, 409)
 assert.equal((await call(`/api/review/${bid}/reject`, { method: 'POST', key: SECRET, body: {} })).status, 200)
 const pub = (await call('/api/submissions')).body
 assert.ok(pub.approved.some((x) => x.id === aid))
-assert.ok(!pub.pending.some((x) => x.id === aid || x.id === bid))
 assert.ok(!pub.approved.some((x) => x.id === bid))
+assert.equal((await submit({ url: hostA })).body.error, 'duplicate')
 assert.equal((await call(`/api/review/${aid}/reject`, { method: 'POST', key: SECRET, body: {} })).status, 200)
 console.log('ok approve and reject')
 
@@ -117,12 +150,15 @@ console.log('ok approve and reject')
   const tokens = await Promise.all(Array.from({ length: 6 }, () => tokenFor(ip)))
   await sleep(2100)
   const results = []
+  const hosts = tokens.map(() => nextHost())
   for (const [i, token] of tokens.entries()) {
-    results.push(await call('/api/submissions', { method: 'POST', ip, body: { url: `r${i}-${run}.gov.np`, name: 'Rate test', token } }))
+    results.push(await call('/api/submissions', { method: 'POST', ip, body: { url: hosts[i], name: 'Rate test', token } }))
   }
-  assert.deepEqual(results.map((r) => r.status), [201, 201, 201, 201, 201, 429])
+  assert.deepEqual(results.map((r) => r.status), [201, 201, 201, 201, 201, 429], results.map((r) => r.text).join())
   assert.ok(results[5].headers.get('retry-after'))
-  for (const r of results.slice(0, 5)) await call(`/api/review/${r.body.submission.id}/reject`, { method: 'POST', key: SECRET, body: {} })
+  for (const row of (await reviewed()).filter((x) => x.status === 'pending' && hosts.includes(new URL(x.url).hostname))) {
+    await call(`/api/review/${row.id}/reject`, { method: 'POST', key: SECRET, body: {} })
+  }
   console.log('ok submissions are rate limited')
 }
 

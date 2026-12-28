@@ -1,4 +1,5 @@
 import { portals } from '../src/data/portals'
+import { hostExists } from './dns'
 import { services } from '../src/data/services'
 import {
   LIMITS,
@@ -31,6 +32,8 @@ interface Env {
   DB: D1Database
   ASSETS: { fetch(request: Request): Promise<Response> }
   REVIEW_SECRET?: string
+  /** Local testing only: a stand-in DNS-over-HTTPS endpoint. */
+  DOH_URL?: string
 }
 
 interface Row {
@@ -241,19 +244,20 @@ async function checkToken(db: D1Database, client: string, token: unknown): Promi
   return { nonce }
 }
 
+/** Only approved links are public. Pending and rejected ones are visible to /review alone. */
 async function listPublic(db: D1Database) {
-  const { results } = await db
-    .prepare("SELECT * FROM submissions WHERE status IN ('pending', 'approved') ORDER BY created_at DESC")
-    .all<Row>()
+  const { results } = await db.prepare("SELECT * FROM submissions WHERE status = 'approved' ORDER BY created_at DESC").all<Row>()
   // An entry later added to portals.ts is listed from there instead.
-  const rows = results.filter((r) => !KNOWN_HOSTS.has(r.host))
-  return json({
-    pending: rows.filter((r) => r.status === 'pending').map(pendingOut),
-    approved: rows.filter((r) => r.status === 'approved').map(approvedOut),
-  })
+  return json({ approved: results.filter((r) => !KNOWN_HOSTS.has(r.host)).map(approvedOut) })
 }
 
-async function submit(request: Request, db: D1Database) {
+function resolversFor(request: Request, env: Env) {
+  const local = ['127.0.0.1', 'localhost'].includes(new URL(request.url).hostname)
+  return local && env.DOH_URL ? [env.DOH_URL] : undefined
+}
+
+async function submit(request: Request, env: Env) {
+  const db = env.DB
   if (!sameOrigin(request)) return fail('bad_request', 403)
   const client = await clientKey(db, request)
   const attempts = await hit(db, `attempt:${client}`, 20, HOUR)
@@ -277,25 +281,39 @@ async function submit(request: Request, db: D1Database) {
 
   if (KNOWN_HOSTS.has(link.host)) return fail('duplicate', 409)
   const existing = await db.prepare('SELECT status FROM submissions WHERE host = ?').bind(link.host).first<{ status: string }>()
-  if (existing) return fail(existing.status === 'approved' ? 'duplicate' : 'already_submitted', 409)
+  if (existing?.status === 'approved') return fail('duplicate', 409)
 
   const pending = await db.prepare("SELECT COUNT(*) AS n FROM submissions WHERE status = 'pending'").first<{ n: number }>()
-  if ((pending?.n ?? 0) >= MAX_PENDING) return fail('queue_full', 503)
+  if ((pending?.n ?? 0) >= MAX_PENDING) return fail('unavailable', 503)
 
-  const wait =
-    (await hit(db, `submit-h:${client}`, 5, HOUR)) ||
-    (await hit(db, `submit-d:${client}`, 10, DAY)) ||
-    (await hit(db, 'submit-all', 60, HOUR))
-  if (wait) return limited(wait)
+  const quota = [
+    [`submit-h:${client}`, 5, HOUR],
+    [`submit-d:${client}`, 10, DAY],
+    ['submit-all', 60, HOUR],
+  ] as const
+  for (const [key, limit] of quota) {
+    const wait = await blocked(db, key, limit)
+    if (wait) return limited(wait)
+  }
+  const lookups = (await hit(db, `dns:${client}`, 10, HOUR)) || (await hit(db, 'dns-all', 300, HOUR))
+  if (lookups) return limited(lookups)
 
+  const dns = await hostExists(new URL(link.url).hostname, resolversFor(request, env))
+  if (dns === 'missing') return fail('host_not_found', 422)
+  if (dns === 'failed') return fail('dns_failed', 503)
+
+  for (const [key, limit, windowMs] of quota) {
+    const wait = await hit(db, key, limit, windowMs)
+    if (wait) return limited(wait)
+  }
   if (await hit(db, `nonce:${token.nonce}`, 1, TOKEN_TTL_MS)) return fail('expired', 400)
 
-  const row = await db
-    .prepare('INSERT INTO submissions (host, url, name, description, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT (host) DO NOTHING RETURNING *')
+  // A link already waiting or rejected gets the same reply, so the form does not reveal it.
+  await db
+    .prepare('INSERT INTO submissions (host, url, name, description, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT (host) DO NOTHING')
     .bind(link.host, link.url, name, desc, Date.now())
-    .first<Row>()
-  if (!row) return fail('already_submitted', 409)
-  return json({ ok: true, submission: pendingOut(row) }, 201)
+    .run()
+  return json({ ok: true }, 201)
 }
 
 async function authorize(request: Request, env: Env): Promise<Response | null> {
@@ -360,7 +378,7 @@ async function api(request: Request, env: Env, path: string): Promise<Response> 
   const { method } = request
   if (path === '/api/submissions') {
     if (method === 'GET') return listPublic(env.DB)
-    if (method === 'POST') return submit(request, env.DB)
+    if (method === 'POST') return submit(request, env)
     return fail('bad_request', 405, { allow: 'GET, POST' })
   }
   if (path === '/api/submissions/token') {

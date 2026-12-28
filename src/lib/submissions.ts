@@ -8,7 +8,6 @@ import {
   isVerification,
   parseGovLink,
   type ApprovedSubmission,
-  type PendingSubmission,
   type SubmissionError,
 } from './submission'
 
@@ -44,12 +43,6 @@ const isDay = (v: unknown): v is string => isText(v) && /^\d{4}-\d{2}-\d{2}$/.te
 function safeUrl(url: unknown): string | null {
   const link = parseGovLink(url)
   return link.ok ? link.url : null
-}
-
-function toPending(x: PendingSubmission): PendingSubmission | null {
-  const url = safeUrl(x?.url)
-  if (!url || !Number.isInteger(x.id) || !isText(x.name) || !isText(x.desc) || !isDay(x.submittedOn)) return null
-  return { id: x.id, url, name: x.name, desc: x.desc, submittedOn: x.submittedOn }
 }
 
 function toPortal(x: ApprovedSubmission): ListedPortal | null {
@@ -89,23 +82,20 @@ export type SubmissionsStatus = 'loading' | 'ready' | 'unavailable'
 
 export interface SubmissionsState {
   status: SubmissionsStatus
-  pending: PendingSubmission[]
   approved: ListedPortal[]
   directory: ListedPortal[]
   find: (id: string) => ListedPortal | undefined
   refresh: () => Promise<void>
 }
 
-/** Loads visitor submissions after mount, so the prerendered directory stays as it was. */
+/** Loads approved visitor submissions after mount, so the prerendered directory stays as it was. */
 export function useSubmissions(): SubmissionsState {
   const [status, setStatus] = useState<SubmissionsStatus>('loading')
-  const [pending, setPending] = useState<PendingSubmission[]>([])
   const [approved, setApproved] = useState<ListedPortal[]>([])
 
   const refresh = useCallback(async () => {
     try {
-      const body = await api<{ pending: PendingSubmission[]; approved: ApprovedSubmission[] }>('/api/submissions')
-      setPending((body.pending ?? []).map(toPending).filter((x): x is PendingSubmission => !!x))
+      const body = await api<{ approved: ApprovedSubmission[] }>('/api/submissions')
       setApproved((body.approved ?? []).map(toPortal).filter((x): x is ListedPortal => !!x))
       setStatus('ready')
     } catch {
@@ -121,11 +111,10 @@ export function useSubmissions(): SubmissionsState {
     const extra = new Map(approved.map((p) => [p.id, p]))
     return {
       status,
-      pending,
       approved,
       directory: approved.length ? [...portals, ...approved] : portals,
       find: (id: string) => portalById.get(id) ?? extra.get(id),
       refresh,
     }
-  }, [status, pending, approved, refresh])
+  }, [status, approved, refresh])
 }

@@ -1,14 +1,13 @@
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { useApp } from '../state'
-import { hostOf, portals } from '../data/portals'
+import { portals } from '../data/portals'
 import { services } from '../data/services'
 import { useFocusTrap } from '../lib/useFocusTrap'
-import { LIMITS, cleanText, hostKey, parseGovLink, type PendingSubmission, type SubmissionError } from '../lib/submission'
+import { LIMITS, cleanText, hostKey, parseGovLink, type SubmissionError } from '../lib/submission'
 import { api, errorCode } from '../lib/submissions'
 import { Icon } from './Icons'
 import { Both } from './Both'
-import { formatCheckDate } from './Directory'
 
 const KNOWN = new Set([...portals, ...services].map((x) => hostKey(new URL(x.url).hostname)))
 
@@ -16,12 +15,13 @@ const FIELD_OF: Partial<Record<SubmissionError, 'url' | 'name' | 'desc'>> = {
   invalid_url: 'url',
   not_gov_np: 'url',
   duplicate: 'url',
-  already_submitted: 'url',
+  host_not_found: 'url',
+  dns_failed: 'url',
   invalid_name: 'name',
   invalid_desc: 'desc',
 }
 
-function SubmitDialog({ onClose, onView }: { onClose: () => void; onView: () => void }) {
+function SubmitDialog({ onClose }: { onClose: () => void }) {
   const { t, submissions } = useApp()
   const panel = useRef<HTMLDivElement>(null)
   const urlRef = useRef<HTMLInputElement>(null)
@@ -106,7 +106,6 @@ function SubmitDialog({ onClose, onView }: { onClose: () => void; onView: () => 
         body: JSON.stringify({ url: link.url, name, desc, website, token: current.value }),
       })
       token.current = null
-      await submissions.refresh()
       setDone(true)
     } catch (err) {
       const code = errorCode(err)
@@ -142,12 +141,15 @@ function SubmitDialog({ onClose, onView }: { onClose: () => void; onView: () => 
         </div>
         {done ? (
           <div className="submit-done">
-            <p role="status">
-              <Icon name="check" size={18} />
-              {t('submitDone')}
-            </p>
-            <button ref={doneRef} type="button" className="btn btn-primary submit-btn" onClick={onView}>
-              {t('submitView')}
+            <div role="status">
+              <p className="submit-thanks">
+                <Icon name="check" size={18} />
+                {t('submitDone')}
+              </p>
+              <p className="form-intro">{t('submitDoneNote')}</p>
+            </div>
+            <button ref={doneRef} type="button" className="btn btn-primary submit-btn" onClick={onClose}>
+              {t('submitClose')}
             </button>
           </div>
         ) : (
@@ -249,15 +251,11 @@ function LinkArt() {
   )
 }
 
-const scrollBehavior = (): ScrollBehavior => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth')
-
-/** Below the registry: a card that opens the submit form, then the links awaiting verification. */
+/** Below the registry: a card that opens the submit form. */
 export function SubmissionsSection() {
-  const { lang, submissions } = useApp()
   const [open, setOpen] = useState(false)
   const close = useCallback(() => setOpen(false), [])
   const button = useRef<HTMLButtonElement>(null)
-  const pending = submissions.pending
 
   useEffect(() => {
     const fromHash = () => {
@@ -271,15 +269,6 @@ export function SubmissionsSection() {
     window.addEventListener('hashchange', fromHash)
     return () => window.removeEventListener('hashchange', fromHash)
   }, [])
-
-  const view = () => {
-    setOpen(false)
-    requestAnimationFrame(() => {
-      const section = document.getElementById('pending')
-      section?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' })
-      document.getElementById('pending-heading')?.focus({ preventScroll: true })
-    })
-  }
 
   return (
     <>
@@ -303,46 +292,7 @@ export function SubmissionsSection() {
           <LinkArt />
         </article>
       </section>
-      {pending.length > 0 && (
-        <section className="section pending-section" id="pending" aria-labelledby="pending-heading">
-          <div className="section-head">
-            <h2 className="pending-title stack" id="pending-heading" tabIndex={-1}>
-              <Both k="pendingTitle" />
-            </h2>
-            <p className="section-sub stack">
-              <Both k="submittedIntro" />
-            </p>
-          </div>
-          <ul className="grid" role="list">
-            {pending.map((item) => (
-              <PendingCard key={item.id} item={item} formatDate={(iso) => formatCheckDate(iso, lang)} />
-            ))}
-          </ul>
-        </section>
-      )}
-      {open && <SubmitDialog onClose={close} onView={view} />}
+      {open && <SubmitDialog onClose={close} />}
     </>
-  )
-}
-
-function PendingCard({ item, formatDate }: { item: PendingSubmission; formatDate: (iso: string) => string }) {
-  const { t } = useApp()
-  return (
-    <li className="card pending-card">
-      <div className="card-top">
-        <span className="badge pending-badge">
-          <Icon name="clock" size={14} />
-          {t('awaiting')}
-        </span>
-      </div>
-      <h3 className="card-name" dir="auto">{item.name}</h3>
-      {item.desc && <p className="card-desc" dir="auto">{item.desc}</p>}
-      <p className="card-checked">
-        {t('submittedOn')} <time dateTime={item.submittedOn}>{formatDate(item.submittedOn)}</time>
-      </p>
-      <div className="card-foot">
-        <span className="card-host" lang="en">{hostOf(item.url)}</span>
-      </div>
-    </li>
   )
 }
