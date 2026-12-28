@@ -121,9 +121,9 @@ export function Hero() {
           </div>
         </div>
 
-        <dl className="fade-up mt-14 flex flex-wrap gap-x-10 gap-y-4 border-t border-snow/10 pt-6" style={{ '--i': 4 } as CSSProperties}>
+        <dl className="fade-up mt-14 grid grid-cols-3 gap-4 border-t sm:flex sm:flex-wrap sm:gap-x-10 sm:gap-y-4 border-snow/10 pt-6" style={{ '--i': 4 } as CSSProperties}>
           {stats.map((s) => (
-            <div key={s.label} className="flex items-baseline gap-2.5">
+            <div key={s.label} className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-2.5">
               <dt className="order-2 text-[13px] text-snow/60">{s.label}</dt>
               <dd className="order-1 flex items-center gap-2.5 font-mono text-[22px] font-medium tabular-nums text-snow">
                 {s.live && <span className="pulse-dot" aria-hidden="true" />}

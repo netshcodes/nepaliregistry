@@ -120,7 +120,7 @@ function Palette({ onClose }: { onClose: () => void }) {
         exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: -8, transition: { duration: 0.14, ease: [0.4, 0, 1, 1] } }}
         transition={{ type: 'spring', stiffness: 420, damping: 32, mass: 0.9 }}
         style={{ transformOrigin: '50% 0%' }}
-        className="relative w-full max-w-[680px] overflow-hidden rounded-[26px] border border-white/40 bg-card/80 shadow-[0_40px_120px_-30px_rgb(6_10_24/0.6),0_0_0_1px_rgb(18_24_38/0.06)] backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10 dark:bg-[#131824]/80"
+        className="relative w-full max-w-[680px] overflow-hidden rounded-[26px] border border-white/60 bg-card/[0.94] shadow-[0_40px_120px_-30px_rgb(6_10_24/0.6),0_0_0_1px_rgb(18_24_38/0.06)] backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10 dark:bg-[#131824]/85"
       >
         <div aria-hidden="true" className="h-[3px] bg-[linear-gradient(90deg,#c8102e_0_50%,#1c3f94_50%_100%)]" />
         <div className="flex items-center gap-3 border-b border-line px-5">
