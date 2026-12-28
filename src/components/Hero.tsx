@@ -1,30 +1,46 @@
-import { Fragment, useEffect, useRef, useState } from 'react'
-import { AnimatePresence } from 'motion/react'
-import * as m from 'motion/react-m'
+import { useRef, type CSSProperties } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { useApp } from '../state'
 import { Header } from './Header'
-import { useModKey } from '../lib/platform'
-import { Icon } from './Icons'
-import { EASE_OUT } from '../lib/motion'
+import { SearchPill } from './SearchPill'
+import { FlagBadge, RegistryBadge } from './TitleBadges'
+import { MobileRegistryLink } from './Header'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
-const EXAMPLES = ['passport', 'malpot', 'लोक सेवा', 'PAN', 'nagarikta', 'license', 'राहदानी', 'visa']
+/**
+ * West to east, as on a map of Nepal; x and y are in the ridge's 1440×260 viewBox.
+ * The centre stays low and unlabelled so the search above it stays clear.
+ * `show` is the narrowest layout that labels the peak: sm (≥400px), md (≥768px) or lg (≥1200px);
+ * narrower screens keep only the dots.
+ * Alternating `lift`s and edge-anchored labels keep neighbours from overlapping at any width.
+ */
+const PEAKS = [
+  { x: 92, y: 66, en: 'Dhaulagiri', ne: 'धौलागिरि', m: '8,167', show: 'md', lift: 30, align: 'start' },
+  { x: 196, y: 82, en: 'Annapurna', ne: 'अन्नपूर्ण', m: '8,091', show: 'sm', lift: 56, align: 'center' },
+  { x: 304, y: 90, en: 'Manaslu', ne: 'मनास्लु', m: '8,163', show: 'lg', lift: 30, align: 'center' },
+  { x: 1112, y: 36, en: 'Everest', ne: 'सगरमाथा', m: '8,849', show: 'sm', lift: 50, align: 'center' },
+  { x: 1232, y: 62, en: 'Makalu', ne: 'मकालु', m: '8,485', show: 'lg', lift: 24, align: 'center' },
+  { x: 1358, y: 50, en: 'Kangchenjunga', ne: 'कञ्चनजङ्घा', m: '8,586', show: 'md', lift: 40, align: 'end' },
+] as const
+
+const FAR =
+  'M0 196 L48 150 L92 66 L136 118 L164 104 L196 82 L240 128 L270 116 L304 90 L352 138 L430 120 L520 152 L600 128 L700 160 L800 134 L900 152 L980 122 L1040 130 L1112 36 L1150 84 L1172 76 L1200 104 L1232 62 L1290 118 L1322 98 L1358 50 L1400 108 L1440 126 L1440 260 L0 260Z'
+
+const SNOW = PEAKS.map(({ x, y }) => `M${x} ${y} L${x + 14} ${y + 18} L${x + 6} ${y + 15} L${x} ${y + 22} L${x - 6} ${y + 14} L${x - 14} ${y + 18}Z`).join(' ')
 
 function Ridge() {
   return (
     <svg className="ridge" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path
-        className="ridge-far"
-        d="M0 190 L90 150 L150 168 L230 96 L280 128 L340 70 L395 112 L450 88 L520 140 L600 60 L650 92 L700 44 L760 104 L830 80 L900 126 L960 74 L1030 118 L1090 66 L1150 108 L1220 90 L1290 132 L1360 104 L1440 140 L1440 260 L0 260Z"
-      />
-      <path
-        className="ridge-snow"
-        d="M600 60 L618 78 L608 76 L600 86 L590 74 L582 80Z M700 44 L722 66 L710 63 L700 74 L690 62 L680 68Z M1090 66 L1108 84 L1098 81 L1090 90 L1081 80 L1074 84Z M340 70 L356 88 L346 85 L340 94 L332 84 L325 89Z"
-      />
+      <defs>
+        <clipPath id="ridge-clip">
+          <path d={FAR} />
+        </clipPath>
+      </defs>
+      <path className="ridge-far" d={FAR} />
+      <path className="ridge-snow" d={SNOW} clipPath="url(#ridge-clip)" />
       <path
         className="ridge-near"
         d="M0 230 L120 196 L210 214 L320 170 L420 206 L520 176 L640 214 L760 182 L880 218 L990 184 L1110 212 L1230 178 L1340 206 L1440 190 L1440 260 L0 260Z"
@@ -33,38 +49,76 @@ function Ridge() {
   )
 }
 
-function SplitWords({ text }: { text: string }) {
+/** Decorative peak markers in HTML over the stretched ridge, so the type stays crisp at any width. */
+function Peaks() {
+  const { lang } = useApp()
+  return (
+    <div className="peaks" aria-hidden="true">
+      {PEAKS.map((p, i) => (
+        <span
+          key={p.en}
+          className={`peak show-${p.show} align-${p.align}`}
+          style={{ left: `${(p.x / 1440) * 100}%`, top: `${(p.y / 260) * 100}%`, '--lift': `${p.lift}px`, '--i': i } as CSSProperties}
+        >
+          <span className="peak-label">
+            <span className={lang === 'ne' ? 'ne' : undefined}>{lang === 'ne' ? p.ne : p.en}</span>
+            <span className="peak-m">{p.m}</span>
+          </span>
+        </span>
+      ))}
+    </div>
+  )
+}
+
+/** The headline with a waving flag after its first word and the registry badge after its last. */
+function HeroTitle({ text }: { text: string }) {
+  const lines = text.split(/(?<=,)\s+/)
+  const total = lines.reduce((n, l) => n + l.split(' ').length, 0)
+  let n = 0
   return (
     <>
-      {text.split(' ').map((w, i, arr) => (
-        <Fragment key={`${w}-${i}`}>
-          <span className="word-mask">
-            <span className="word">{w}</span>
-          </span>
-          {i < arr.length - 1 ? ' ' : ''}
-        </Fragment>
+      {lines.map((line) => (
+        <span className="title-line" key={line}>
+          {line.split(' ').map((w, i, arr) => {
+            const at = n++
+            return (
+              <span key={`${w}-${i}`}>
+                <span className="word-mask">
+                  <span className="word" style={{ animationDelay: `${0.12 + 0.08 * at}s` }}>
+                    {w}
+                  </span>
+                </span>
+                {at === 0 && (
+                  <>
+                    {' '}
+                    <FlagBadge />
+                  </>
+                )}
+                {at === total - 1 && (
+                  <>
+                    {' '}
+                    <RegistryBadge />
+                  </>
+                )}
+                {i < arr.length - 1 ? ' ' : ''}
+              </span>
+            )
+          })}
+        </span>
       ))}
     </>
   )
 }
 
 export function Hero() {
-  const { t, lang, setPaletteOpen } = useApp()
-  const modKey = useModKey()
+  const { t, lang } = useApp()
   const root = useRef<HTMLDivElement>(null)
-  const [example, setExample] = useState(0)
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const id = window.setInterval(() => setExample((i) => (i + 1) % EXAMPLES.length), 2600)
-    return () => window.clearInterval(id)
-  }, [])
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia()
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.to('.ridge', {
+        gsap.to(['.ridge', '.peaks'], {
           yPercent: 22,
           ease: 'none',
           scrollTrigger: { trigger: '.hero-panel', start: 'top top', end: 'bottom top', scrub: 0.6 },
@@ -81,8 +135,6 @@ export function Hero() {
     { scope: root },
   )
 
-  const openWith = (seed = '') => setPaletteOpen(true, seed)
-
   return (
     <div className="hero-wrap" ref={root} id="top">
       <section className="hero-panel" aria-labelledby="hero-title">
@@ -92,51 +144,15 @@ export function Hero() {
           <span className="cloud c3" />
         </div>
         <Ridge />
+        <Peaks />
         <Header />
         <div className="hero-inner">
           <h1 id="hero-title" className={`hero-title ${lang === 'ne' ? 'is-ne' : ''}`} key={lang}>
-            <SplitWords text={t('heroTitle')} />
+            <HeroTitle text={t('heroTitle')} />
           </h1>
           <p className="hero-sub">{t('heroSub')}</p>
-          <button
-            type="button"
-            className="hero-search"
-            aria-haspopup="dialog"
-            onClick={() => openWith()}
-            onKeyDown={(e) => {
-              if (e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey && e.key !== ' ' && e.key !== '/') {
-                e.preventDefault()
-                openWith(e.key)
-              }
-            }}
-          >
-            <Icon name="search" size={20} className="hero-search-icon" />
-            <span className="sr-only">{`${t('searchLabel')} (${modKey} K)`}</span>
-            <span className="hero-search-text" aria-hidden="true">
-              {t('tryPrefix')}{' '}
-              <span className="example-slot">
-                <AnimatePresence mode="popLayout" initial={false}>
-                  <m.span
-                    key={EXAMPLES[example]}
-                    className="example"
-                    initial={{ y: '100%', opacity: 0 }}
-                    animate={{ y: '0%', opacity: 1 }}
-                    exit={{ y: '-100%', opacity: 0 }}
-                    transition={{ duration: 0.45, ease: EASE_OUT }}
-                  >
-                    “{EXAMPLES[example]}”
-                  </m.span>
-                </AnimatePresence>
-              </span>
-            </span>
-            <span className="hero-search-keys" aria-hidden="true">
-              <kbd>/</kbd>
-              <kbd>{modKey} K</kbd>
-            </span>
-            <span className="hero-search-go" aria-hidden="true">
-              <Icon name="arrowRight" size={18} />
-            </span>
-          </button>
+          <SearchPill />
+          <MobileRegistryLink />
         </div>
       </section>
     </div>
