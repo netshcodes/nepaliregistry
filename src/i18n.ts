@@ -37,13 +37,13 @@ const dict = {
   copyFailed: { en: 'Couldn’t copy. Select the address instead.', ne: 'कपी भएन। ठेगाना छानेर कपी गर्नुहोस्।' },
   httpVerified: { en: 'HTTP verified', ne: 'HTTP प्रमाणित' },
   httpVerifiedTip: {
-    en: 'Answered an HTTP request when we checked on 27 December 2026.',
-    ne: '२७ डिसेम्बर २०२६ को जाँचमा HTTP अनुरोधको जवाफ दियो।',
+    en: 'Answered an HTTP request when we checked on 27–28 December 2026.',
+    ne: '२७–२८ डिसेम्बर २०२६ को जाँचमा HTTP अनुरोधको जवाफ दियो।',
   },
   dnsVerified: { en: 'DNS verified', ne: 'DNS प्रमाणित' },
   dnsVerifiedTip: {
-    en: 'Resolves in public DNS. On 27 December 2026 it did not answer from outside Nepal; many government sites block foreign connections.',
-    ne: 'सार्वजनिक DNS मा भेटिन्छ। २७ डिसेम्बर २०२६ मा नेपालबाहिरबाट जवाफ आएन; धेरै सरकारी साइटले विदेशी जडान रोक्छन्।',
+    en: 'Resolves in public DNS. On 27–28 December 2026 it did not answer from outside Nepal; many government sites block foreign connections.',
+    ne: 'सार्वजनिक DNS मा भेटिन्छ। २७–२८ डिसेम्बर २०२६ मा नेपालबाहिरबाट जवाफ आएन; धेरै सरकारी साइटले विदेशी जडान रोक्छन्।',
   },
   archived: { en: 'Archived', ne: 'संग्रहित' },
   archivedTip: {
@@ -92,7 +92,7 @@ const dict = {
   },
   footLeft: { en: 'Independent civic project.\nNot affiliated with the Government of Nepal.', ne: 'स्वतन्त्र नागरिक परियोजना।\nनेपाल सरकारसँग आबद्ध छैन।' },
   footCenter: { en: 'Every office,\none registry', ne: 'सबै निकाय,\nएउटै दर्ता' },
-  footRight: { en: 'Links checked\n27 December 2026', ne: 'लिंक जाँच मिति\n२७ डिसेम्बर २०२६' },
+  footRight: { en: 'Links checked\n27–28 December 2026', ne: 'लिंक जाँच मिति\n२७–२८ डिसेम्बर २०२६' },
   footStatus: { en: 'live', ne: 'प्रत्यक्ष' },
   footDns: { en: 'DNS-verified', ne: 'DNS-प्रमाणित' },
   source: { en: 'Source code', ne: 'स्रोत कोड' },
