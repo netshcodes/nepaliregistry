@@ -1,14 +1,25 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "nepaliregistry",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-17",
   "observability": {
     "enabled": true
   },
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
   },
-  // Required by `wrangler preview`, which Workers Builds runs for non-production branches.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nepaliregistry-submissions",
+      "database_id": "ab64e9ff-3a85-46a1-a276-2bb24f408b7c",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Branch previews get no database, so they never touch live submissions.
   "previews": {}
 }

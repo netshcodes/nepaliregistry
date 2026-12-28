@@ -1,10 +1,11 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { useApp } from '../state'
 import { hostOf, portalById, type Portal } from '../data/portals'
 import type { Service } from '../data/services'
 import { facts, publishedFacts, type FactField, type SourcedFact } from '../data/facts'
 import { categoryLabel, type Lang } from '../i18n'
-import { Link } from '../lib/router'
+import { Link, useRouter } from '../lib/router'
+import { isApproved, ownerOf } from '../lib/submissions'
 import { pageHref, servicesOn, sitesOn } from '../lib/pages'
 import { checkOf, formatCheckDate } from './Directory'
 import { Header, MobileRegistryLink } from './Header'
@@ -43,7 +44,7 @@ function Pair({ en, ne, className }: { en: string; ne: string; className?: strin
   )
 }
 
-function Shell({ children }: { children: ReactNode }) {
+export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="detail-page">
       <Header />
@@ -428,8 +429,9 @@ function OfficeHeader({ portal }: { portal: Portal }) {
 }
 
 function OfficePage({ portal }: { portal: Portal }) {
+  const { submissions } = useApp()
   const offered = servicesOn(portal.id)
-  const sites = sitesOn(portal.id)
+  const sites = [...sitesOn(portal.id), ...submissions.approved.filter((x) => ownerOf(x)?.id === portal.id)]
   return (
     <Shell>
       <OfficeHeader portal={portal} />
@@ -468,7 +470,33 @@ function OfficePage({ portal }: { portal: Portal }) {
 
 /** `/registry/<slug>`: an office page, or a not-found page. Service and subdomain URLs redirect first. */
 export function Detail({ slug }: { slug: string }) {
+  const { submissions, t } = useApp()
+  const { navigate } = useRouter()
   const portal = portalById.get(slug)
+  const approved = isApproved(slug) ? submissions.find(slug) : undefined
+  const owner = approved ? ownerOf(approved) : undefined
+
+  useEffect(() => {
+    if (owner) {
+      navigate(`/registry/${owner.id}`)
+      return
+    }
+    if (!approved) return
+    // Runs after the router has set its own title.
+    const id = window.setTimeout(() => (document.title = `${approved.nameEn} · Nepali Registry`))
+    return () => window.clearTimeout(id)
+  }, [approved, owner, navigate])
+
   if (portal && pageHref(portal.id) === `/registry/${portal.id}`) return <OfficePage portal={portal} />
+  if (approved && !owner) return <OfficePage portal={approved} />
+  if (owner || (isApproved(slug) && submissions.status === 'loading')) {
+    return (
+      <Shell>
+        <div className="detail">
+          <p className="detail-desc" role="status">{t('loading')}</p>
+        </div>
+      </Shell>
+    )
+  }
   return <NotFound />
 }

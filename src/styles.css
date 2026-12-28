@@ -4127,6 +4127,371 @@ h1.stack,
   }
 }
 
+/* ---------- Submissions ---------- */
+
+.submit-btn {
+  height: auto;
+  min-height: 44px;
+  padding: 8px 20px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.submit-btn[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+[data-theme='dark'] :is(.submit-btn, .submit-open).btn-primary:hover {
+  background: #1258b3;
+}
+
+.btn-quiet {
+  background: var(--tint);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.btn-quiet:hover {
+  background: var(--tint-hover);
+}
+
+.btn-quiet:focus-visible {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink);
+}
+
+.home-directory {
+  padding-bottom: 0;
+}
+
+.submit-feature {
+  scroll-margin-top: 24px;
+  padding-bottom: clamp(40px, 6vw, 72px);
+}
+
+.submit-card {
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-out);
+}
+
+.submit-card:hover {
+  background: color-mix(in srgb, var(--panel) 94%, var(--ink));
+}
+
+.submit-card:has(.submit-open:focus-visible) {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink);
+}
+
+.submit-card .feat-copy {
+  min-width: 0;
+}
+
+.submit-open.btn-lg {
+  height: auto;
+  min-height: 52px;
+  padding-block: 10px;
+  line-height: 1.3;
+}
+
+.submit-open .stack {
+  justify-items: center;
+  text-align: center;
+}
+
+.submit-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.link-art {
+  width: 200px;
+  height: 200px;
+  margin: -16px -8px -16px 0;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 20px rgb(0 12 31 / 0.14));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .link-art {
+    transition: transform 0.6s var(--ease-out);
+  }
+
+  .submit-card:hover .link-art,
+  .submit-card:has(.submit-open:focus-visible) .link-art {
+    transform: rotate(-4deg) translateY(-6px);
+  }
+}
+
+@media (max-width: 760px) {
+  .link-art {
+    align-self: center;
+    width: 150px;
+    height: 150px;
+    margin: 0;
+  }
+}
+
+.submit-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+
+.submit-dialog {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  padding: 16px 20px 22px;
+  border-radius: var(--r-md);
+  background: var(--card);
+  box-shadow: var(--shadow-pop);
+}
+
+.submit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.submit-head h2 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.submit-head .icon-btn {
+  flex: none;
+  margin-right: -8px;
+}
+
+.submit-done {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  padding-top: 4px;
+}
+
+.submit-thanks {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.submit-done svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--ok-ink);
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.form > .submit-btn {
+  justify-self: start;
+}
+
+.form-intro {
+  color: var(--ink-2);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--input-border);
+  border-radius: var(--r-sm);
+  background: var(--input-bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field [lang='ne'] {
+  font-family: var(--font-ne);
+}
+
+.field input::placeholder {
+  color: var(--ink-2);
+  opacity: 1;
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--crimson);
+}
+
+.field-hint {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.form-error {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #b00d28;
+}
+
+[data-theme='dark'] .form-error {
+  color: #ff8a9a;
+}
+
+.form-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.review-title {
+  margin: 24px 0 8px;
+  font-size: clamp(28px, 5vw, 40px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.review-notice {
+  min-height: 1.5em;
+  margin-bottom: 12px;
+  color: var(--ok-ink);
+  font-weight: 600;
+}
+
+.review-login {
+  max-width: 420px;
+}
+
+.review-group {
+  margin-top: 28px;
+}
+
+.review-group h2 {
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.review-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.review-item {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 20px;
+  border-radius: var(--r-md);
+  background: var(--tint);
+}
+
+.review-item h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.review-item .form {
+  margin-top: 8px;
+}
+
+.review-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  color: var(--badge-ink);
+}
+
+.review-link svg {
+  flex: none;
+}
+
+.review-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+}
+
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+html[lang='ne'] .review,
+html[lang='ne'] .review :is(p, h2, h3, li, span, time, button, label) {
+  font-family: var(--font-ne);
+}
+
+html[lang='ne'] .review .review-link {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (max-width: 420px) {
+  .submit-dialog {
+    padding: 12px 14px 18px;
+  }
+
+  .review-item {
+    padding: 16px 14px;
+  }
+
+  .form > .submit-btn,
+  .review-actions .submit-btn {
+    justify-self: stretch;
+    flex: 1 1 100%;
+  }
+}
+
 @media (forced-colors: active) {
   .tab.active,
   .btn-primary {

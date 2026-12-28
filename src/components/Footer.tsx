@@ -2,7 +2,6 @@ import { useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { useApp } from '../state'
-import { portals } from '../data/portals'
 import { checks } from '../data/checks'
 import { num } from '../i18n'
 import { Icon } from './Icons'
@@ -22,7 +21,8 @@ function Laurel({ flip = false }: { flip?: boolean }) {
 }
 
 export function Footer() {
-  const { t, lang } = useApp()
+  const { t, lang, submissions } = useApp()
+  const portals = submissions.directory
   const ref = useRef<HTMLElement>(null)
   const live = portals.filter((p) => (checks[p.id]?.status ?? p.verified) === 'http').length
 
@@ -64,6 +64,7 @@ export function Footer() {
       <div className="foot-links">
         <Link href="/#registry">{t('navDirectory')}</Link>
         <Link href="/method">{t('navHow')}</Link>
+        <Link href="/#submit">{t('submitLink')}</Link>
         <a href="https://github.com/netshcodes/nepaliregistry" target="_blank" rel="noopener noreferrer">
           <Icon name="github" size={15} /> {t('source')}
         </a>

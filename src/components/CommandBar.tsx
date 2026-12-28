@@ -16,7 +16,7 @@ import { ServiceArtThumb } from './ServiceArt'
 import { hasServiceArt } from '../data/serviceArt'
 import { spring } from '../lib/motion'
 import { useRouter } from '../lib/router'
-import { pageHref } from '../lib/pages'
+import { entryHref } from '../lib/submissions'
 
 function Highlight({ text, query }: { text: string; query: string }) {
   const ranges = highlightRanges(text, query)
@@ -38,7 +38,8 @@ export function CommandBar() {
 }
 
 function Palette({ onClose }: { onClose: () => void }) {
-  const { t, lang, index, serviceIndex, paletteSeed, bookmarks, toggleBookmark, copyUrl } = useApp()
+  const { t, lang, index, serviceIndex, paletteSeed, bookmarks, toggleBookmark, copyUrl, submissions } = useApp()
+  const find = submissions.find
   const { navigate } = useRouter()
   const modKey = useModKey()
   const [query, setQuery] = useState(paletteSeed)
@@ -66,7 +67,7 @@ function Palette({ onClose }: { onClose: () => void }) {
   const items: Item[] = useMemo(() => {
     if (!query.trim()) {
       const fromTasks = quickPortalIds.map((id) => portalById.get(id)!)
-      const marked = [...bookmarks].map((id) => portalById.get(id)).filter((p): p is Portal => !!p && !fromTasks.includes(p))
+      const marked = [...bookmarks].map((id) => find(id)).filter((p): p is Portal => !!p && !fromTasks.includes(p))
       return [...marked, ...fromTasks].map((portal) => ({ kind: 'portal' as const, portal }))
     }
     // Services first, then the offices: the application page is what most searches are for.
@@ -74,7 +75,7 @@ function Palette({ onClose }: { onClose: () => void }) {
     const svc = found.services.map((service) => ({ kind: 'service' as const, service }))
     const offices = found.offices.slice(0, 12 - svc.length).map((portal) => ({ kind: 'portal' as const, portal }))
     return [...svc, ...offices]
-  }, [query, index, serviceIndex, bookmarks, classifier])
+  }, [query, index, serviceIndex, bookmarks, find, classifier])
 
   useEffect(() => {
     listRef.current?.querySelector<HTMLElement>(`[data-index="${active}"]`)?.scrollIntoView({ block: 'nearest' })
@@ -82,7 +83,7 @@ function Palette({ onClose }: { onClose: () => void }) {
 
   const openPortal = (p: Portal) => {
     onClose()
-    navigate(pageHref(p.id))
+    navigate(entryHref(p))
   }
 
   const openItem = (item: Item) => {

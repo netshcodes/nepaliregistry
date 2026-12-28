@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { portals, type Portal } from './data/portals'
+import type { Portal } from './data/portals'
+import { useSubmissions, type SubmissionsState } from './lib/submissions'
 import { buildIndex, buildServiceIndex } from './lib/fuzzy'
 import { services } from './data/services'
 import { translate, type Key, type Lang } from './i18n'
@@ -67,6 +68,7 @@ interface AppState {
   paletteSeed: string
   index: ReturnType<typeof buildIndex>
   serviceIndex: ReturnType<typeof buildServiceIndex>
+  submissions: SubmissionsState
 }
 
 const Ctx = createContext<AppState | null>(null)
@@ -96,7 +98,8 @@ export function AppProvider({ children, hydrating = false }: { children: ReactNo
 
   const t = useMemo(() => translate(lang), [lang])
   const bookmarks = useMemo(() => new Set(bookmarkList), [bookmarkList])
-  const index = useMemo(() => buildIndex(portals), [])
+  const submissions = useSubmissions()
+  const index = useMemo(() => buildIndex(submissions.directory), [submissions.directory])
   const serviceIndex = useMemo(() => buildServiceIndex(services), [])
 
   useEffect(() => {
@@ -205,6 +208,7 @@ export function AppProvider({ children, hydrating = false }: { children: ReactNo
     paletteSeed,
     index,
     serviceIndex,
+    submissions,
   }
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>

@@ -132,7 +132,15 @@ export function searchFused(
 
   if (!classifier) return { services, offices }
   const phrase = normalize(query)
-  const pinned = exactOffices.get(phrase)
+  let pinned = exactOffices.get(phrase)
+  // Approved visitor submissions are not in the built-in registry, so match them here.
+  for (const { portal } of found.offices) {
+    if (portalById.has(portal.id)) continue
+    const tier = [portal.nameEn, portal.nameNe].some((t) => normalize(t) === phrase)
+      ? NAME
+      : portal.keywords.some((k) => normalize(k) === phrase) ? KEYWORD : 0
+    if (tier) pinned = new Map(pinned).set(portal, tier)
+  }
   const kept = gatedPredictions(classifier, query, options) ?? []
   if (!kept.length && !pinned) return { services, offices }
 

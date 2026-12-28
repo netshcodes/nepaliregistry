@@ -10,6 +10,7 @@ export const ROUTES = ['/', '/method'] as const
 export const TITLES: Record<string, string> = {
   '/': 'Nepali Registry: every official Government of Nepal website, one search away',
   '/method': 'How it works: how the directory is verified · Nepali Registry',
+  '/review': 'Review submissions · Nepali Registry',
 }
 
 export const NOT_FOUND_TITLE = 'Page not found · Nepali Registry'

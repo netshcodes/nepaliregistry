@@ -37,3 +37,35 @@ npm run build     # type-check, build, prerender into dist/
 npm run preview   # serve dist/
 npm run lint
 ```
+
+## Link submissions
+
+Visitors can submit a missing `.gov.np` link from the card below the registry. Submissions stay private: only the owner sees them at `/review`, and a link becomes public once it is approved and joins the directory.
+
+The API is a Cloudflare Worker (`worker/index.ts`) that serves `/api/*` next to the static site and stores submissions in D1 (`migrations/`).
+
+- Only plain `http(s)` links to a host under `.gov.np` are accepted. Credentials, ports, escapes and non-ASCII or punycode hosts are refused.
+- The hostname must have an A, AAAA or CNAME record, checked over DNS-over-HTTPS with a timeout. If the lookup fails, the visitor is asked to try again.
+- Links already in `src/data/portals.ts`, `src/data/services.ts` or approved submissions are refused. A repeat of a pending or rejected link is not stored again.
+- Spam protection: a hidden honeypot field, a signed single-use form token with a minimum fill time, a same-origin check, and rate limits per visitor (5 an hour, 10 a day) and overall (60 an hour). Visitor addresses are stored only as keyed hashes.
+- Review endpoints need the `REVIEW_SECRET` Worker secret (at least 24 characters).
+
+### Local
+
+```bash
+cp .dev.vars.example .dev.vars   # set REVIEW_SECRET
+npm run build
+npm run dev:worker               # http://localhost:8787
+REVIEW_SECRET=... npm run test:submissions
+```
+
+### Cloudflare setup
+
+```bash
+npx wrangler d1 create nepaliregistry-submissions --location apac
+# Put the returned database_id in wrangler.jsonc.
+npx wrangler d1 migrations apply nepaliregistry-submissions --remote
+npx wrangler secret put REVIEW_SECRET
+```
+
+Branch previews use the empty `previews` block in `wrangler.jsonc`, so they have no database. The submissions API answers `503 unavailable` there.

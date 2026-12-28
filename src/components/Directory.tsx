@@ -2,7 +2,9 @@ import { memo, useCallback, useEffect, useId, useMemo, useRef, useState } from '
 import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import { useApp } from '../state'
-import { hostOf, portalById, portals, type Category, type Portal } from '../data/portals'
+import { hostOf, portalById, type Category, type Portal } from '../data/portals'
+import { entryHref, type ListedPortal } from '../lib/submissions'
+import { APPROVED_PREFIX } from '../lib/submission'
 import { checks, type CheckStatus } from '../data/checks'
 import { categoryLabel, num, translate, type Key } from '../i18n'
 import { Icon } from './Icons'
@@ -24,7 +26,7 @@ const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 /** Hashes that point into the registry section on the homepage. */
 export const isRegistryHash = (hash: string) => {
   const h = decodeURIComponent(hash.slice(1))
-  return h === 'registry' || h.startsWith(PORTAL_HASH) || (TABS as string[]).includes(h)
+  return h === 'registry' || h === 'submit' || h.startsWith(PORTAL_HASH) || (TABS as string[]).includes(h)
 }
 
 /**
@@ -40,7 +42,8 @@ export function scrollToRegistry({ focus = false, instant = false } = {}) {
 
 /** The registry section of the homepage: a heading, a search box and category tabs over the cards. */
 export function Directory() {
-  const { t, lang, bookmarks, index, serviceIndex } = useApp()
+  const { t, lang, bookmarks, index, serviceIndex, submissions } = useApp()
+  const { directory, find } = submissions
   const [tab, setTab] = useState<Tab>('ministry')
   const [query, setQuery] = useState('')
   const [flash, setFlash] = useState<string | null>(null)
@@ -51,6 +54,7 @@ export function Directory() {
   useFocusTrap(sheetRef, pickerOpen, closePicker)
   const gridRef = useRef<HTMLUListElement>(null)
   const searchId = useId()
+  const hashSeen = useRef(false)
 
   useEffect(() => {
     const onTab = (e: Event) => setTab((e as CustomEvent<Tab>).detail)
@@ -60,21 +64,24 @@ export function Directory() {
         setTab(hash as Tab)
         scrollToRegistry()
       } else if (hash.startsWith(PORTAL_HASH)) {
-        const p = portalById.get(hash.slice(PORTAL_HASH.length))
+        const p = find(hash.slice(PORTAL_HASH.length))
         if (!p) return
         setTab(p.category)
         setQuery('')
         setFlash(p.id)
       }
     }
-    fromHash()
+    if (!hashSeen.current) {
+      hashSeen.current = true
+      fromHash()
+    } else if (window.location.hash.startsWith(`#${PORTAL_HASH}${APPROVED_PREFIX}`)) fromHash()
     window.addEventListener('nr:tab', onTab)
     window.addEventListener('hashchange', fromHash)
     return () => {
       window.removeEventListener('nr:tab', onTab)
       window.removeEventListener('hashchange', fromHash)
     }
-  }, [])
+  }, [find])
 
   useEffect(() => {
     if (!flash) return
@@ -90,25 +97,25 @@ export function Directory() {
 
   const counts = useMemo(() => {
     const c: Record<Tab, number> = { ministry: 0, service: 0, constitutional: 0, province: 0, bookmarked: 0 }
-    for (const p of portals) {
+    for (const p of directory) {
       c[p.category]++
       if (bookmarks.has(p.id)) c.bookmarked++
     }
     return c
-  }, [bookmarks])
+  }, [bookmarks, directory])
 
   const searching = query.trim().length > 0
   const inTab = useMemo(
-    () => portals.filter((p) => (tab === 'bookmarked' ? bookmarks.has(p.id) : p.category === tab)),
-    [tab, bookmarks],
+    () => directory.filter((p) => (tab === 'bookmarked' ? bookmarks.has(p.id) : p.category === tab)),
+    [tab, bookmarks, directory],
   )
   // A search looks across every category, best match first; the tabs only apply while it is empty.
   // Services come before offices: someone searching "driving license renewal" wants the application, not the department.
   const [searchUsed, setSearchUsed] = useState(false)
   const classifier = useClassifier(searchUsed || searching)
   const found = useMemo(
-    () => (searching ? searchFused(index, serviceIndex, query, { offices: portals.length, services: 6 }, classifier) : null),
-    [searching, index, serviceIndex, query, classifier],
+    () => (searching ? searchFused(index, serviceIndex, query, { offices: directory.length, services: 6 }, classifier) : null),
+    [searching, index, serviceIndex, query, directory.length, classifier],
   )
   const serviceHits = useMemo(() => found?.services ?? [], [found])
   // Offices follow the services: those that run a matched service first, then the other matches.
@@ -389,9 +396,9 @@ export function formatCheckDate(iso: string, lang: 'en' | 'ne') {
 }
 
 /** The check recorded for a portal; falls back to portals.ts when checks.ts has no entry yet. */
-export function checkOf(p: Portal): { status: CheckStatus | 'dns'; checkedOn: string | null } {
+export function checkOf(p: ListedPortal): { status: CheckStatus | 'dns'; checkedOn: string | null } {
   const c = checks[p.id]
-  return c ? c : { status: p.verified, checkedOn: null }
+  return c ? c : { status: p.verified, checkedOn: p.checkedOn ?? null }
 }
 
 /** A labelled verification badge; the tooltip says exactly what was checked, and when. */
@@ -488,7 +495,7 @@ const Card = memo(function Card({ portal: p, order, flash, layout }: { portal: P
       <h3 className={`card-name ${lang === 'ne' ? 'ne' : ''}`}>
         <Link
           className="card-link"
-          href={pageHref(p.id)}
+          href={entryHref(p)}
           aria-describedby={`desc-${p.id}`}
           onKeyDown={(e) => {
             if (e.metaKey || e.ctrlKey || e.altKey) return
