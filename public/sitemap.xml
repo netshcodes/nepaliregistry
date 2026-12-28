@@ -1,80 +1,927 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nepaliregistry.com/</loc></url>
-  <url><loc>https://nepaliregistry.com/method</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/opmcm</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/mof</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/mofa</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/moha</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/moest</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/mosti</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/mohp</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/moafe</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/moic</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/moics</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/moewri</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/moid</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/moljpa</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/molcfaga</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/mod</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/moless</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/tourism</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/mowcsc</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/npc</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/nepal-portal</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/passport</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/ird</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/dotm</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/immigration</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/donidcr</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/dolma</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/dos</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/customs</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/dofe</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/eps-korea</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/ocr</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/doind</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/nec</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/police</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/neb</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/mec-entrance</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/cehrd</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/ssf</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/caan</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/nso</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/lawcommission</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/dda</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/dohs</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/farmer-registration</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/dor</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/dhm</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/itdgo</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/consular</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/nic</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/nta</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/ntb</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/parks-tickets</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/nea</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/fcgo</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/nrb</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/sebon</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/nia</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/president</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/parliament</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/supremecourt</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/election</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/psc</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/ciaa</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/oag</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/nhrc</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/nwc</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/ndc</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/nnrfc</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/koshi</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/madhesh</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/bagmati</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/gandaki</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/lumbini</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/karnali</loc></url>
-  <url><loc>https://nepaliregistry.com/registry/sudurpashchim</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://nepaliregistry.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/method</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/method" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/method" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/method" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/method</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/method" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/method" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/method" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/opmcm</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/opmcm" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/opmcm" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/opmcm" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/opmcm</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/opmcm" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/opmcm" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/opmcm" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/mof</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/mof" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/mof" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/mof" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/mof</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/mof" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/mof" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/mof" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/mofa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/mofa" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/mofa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/mofa" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/mofa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/mofa" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/mofa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/mofa" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/moha</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/moha" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/moha" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/moha" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/moha</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/moha" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/moha" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/moha" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/moest</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/moest" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/moest" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/moest" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/moest</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/moest" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/moest" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/moest" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/mosti</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/mosti" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/mosti" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/mosti" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/mosti</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/mosti" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/mosti" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/mosti" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/mohp</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/mohp" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/mohp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/mohp" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/mohp</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/mohp" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/mohp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/mohp" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/moafe</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/moafe" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/moafe" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/moafe" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/moafe</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/moafe" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/moafe" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/moafe" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/moic</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/moic" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/moic" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/moic" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/moic</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/moic" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/moic" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/moic" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/moics</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/moics" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/moics" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/moics" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/moics</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/moics" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/moics" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/moics" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/moewri</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/moewri" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/moewri" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/moewri" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/moewri</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/moewri" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/moewri" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/moewri" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/moid</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/moid" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/moid" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/moid" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/moid</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/moid" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/moid" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/moid" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/moljpa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/moljpa" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/moljpa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/moljpa" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/moljpa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/moljpa" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/moljpa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/moljpa" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/molcfaga</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/molcfaga" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/molcfaga" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/molcfaga" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/molcfaga</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/molcfaga" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/molcfaga" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/molcfaga" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/mod</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/mod" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/mod" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/mod" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/mod</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/mod" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/mod" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/mod" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/moless</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/moless" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/moless" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/moless" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/moless</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/moless" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/moless" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/moless" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/tourism</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/tourism" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/tourism" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/tourism" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/tourism</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/tourism" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/tourism" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/tourism" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/mowcsc</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/mowcsc" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/mowcsc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/mowcsc" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/mowcsc</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/mowcsc" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/mowcsc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/mowcsc" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/npc</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/npc" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/npc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/npc" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/npc</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/npc" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/npc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/npc" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/nepal-portal</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/nepal-portal" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/nepal-portal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/nepal-portal" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/nepal-portal</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/nepal-portal" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/nepal-portal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/nepal-portal" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/passport</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/passport" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/passport" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/passport" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/passport</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/passport" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/passport" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/passport" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/ird</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/ird" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/ird" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/ird" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/ird</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/ird" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/ird" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/ird" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/dotm</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/dotm" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/dotm" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/dotm" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/dotm</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/dotm" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/dotm" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/dotm" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/immigration</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/immigration" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/immigration" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/immigration" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/immigration</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/immigration" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/immigration" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/immigration" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/donidcr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/donidcr" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/donidcr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/donidcr" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/donidcr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/donidcr" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/donidcr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/donidcr" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/dolma</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/dolma" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/dolma" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/dolma" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/dolma</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/dolma" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/dolma" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/dolma" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/dos</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/dos" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/dos" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/dos" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/dos</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/dos" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/dos" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/dos" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/customs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/customs" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/customs" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/customs" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/customs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/customs" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/customs" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/customs" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/dofe</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/dofe" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/dofe" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/dofe" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/dofe</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/dofe" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/dofe" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/dofe" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/eps-korea</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/eps-korea" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/eps-korea" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/eps-korea" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/eps-korea</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/eps-korea" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/eps-korea" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/eps-korea" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/ocr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/ocr" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/ocr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/ocr" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/ocr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/ocr" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/ocr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/ocr" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/doind</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/doind" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/doind" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/doind" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/doind</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/doind" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/doind" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/doind" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/nec</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/nec" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/nec" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/nec" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/nec</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/nec" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/nec" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/nec" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/police</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/police" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/police" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/police" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/police</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/police" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/police" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/police" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/neb</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/neb" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/neb" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/neb" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/neb</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/neb" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/neb" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/neb" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/mec-entrance</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/mec-entrance" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/mec-entrance" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/mec-entrance" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/mec-entrance</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/mec-entrance" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/mec-entrance" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/mec-entrance" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/cehrd</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/cehrd" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/cehrd" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/cehrd" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/cehrd</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/cehrd" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/cehrd" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/cehrd" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/ssf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/ssf" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/ssf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/ssf" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/ssf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/ssf" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/ssf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/ssf" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/caan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/caan" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/caan" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/caan" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/caan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/caan" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/caan" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/caan" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/nso</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/nso" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/nso" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/nso" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/nso</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/nso" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/nso" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/nso" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/lawcommission</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/lawcommission" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/lawcommission" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/lawcommission" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/lawcommission</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/lawcommission" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/lawcommission" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/lawcommission" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/dda</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/dda" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/dda" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/dda" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/dda</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/dda" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/dda" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/dda" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/dohs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/dohs" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/dohs" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/dohs" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/dohs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/dohs" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/dohs" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/dohs" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/farmer-registration</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/farmer-registration" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/farmer-registration" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/farmer-registration" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/farmer-registration</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/farmer-registration" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/farmer-registration" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/farmer-registration" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/dor</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/dor" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/dor" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/dor" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/dor</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/dor" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/dor" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/dor" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/dhm</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/dhm" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/dhm" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/dhm" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/dhm</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/dhm" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/dhm" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/dhm" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/itdgo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/itdgo" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/itdgo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/itdgo" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/itdgo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/itdgo" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/itdgo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/itdgo" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/consular</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/consular" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/consular" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/consular" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/consular</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/consular" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/consular" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/consular" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/nic</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/nic" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/nic" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/nic" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/nic</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/nic" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/nic" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/nic" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/nta</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/nta" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/nta" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/nta" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/nta</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/nta" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/nta" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/nta" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/ntb</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/ntb" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/ntb" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/ntb" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/ntb</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/ntb" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/ntb" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/ntb" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/parks-tickets</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/parks-tickets" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/parks-tickets" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/parks-tickets" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/parks-tickets</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/parks-tickets" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/parks-tickets" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/parks-tickets" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/nea</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/nea" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/nea" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/nea" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/nea</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/nea" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/nea" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/nea" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/fcgo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/fcgo" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/fcgo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/fcgo" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/fcgo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/fcgo" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/fcgo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/fcgo" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/nrb</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/nrb" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/nrb" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/nrb" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/nrb</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/nrb" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/nrb" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/nrb" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/sebon</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/sebon" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/sebon" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/sebon" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/sebon</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/sebon" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/sebon" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/sebon" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/nia</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/nia" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/nia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/nia" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/nia</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/nia" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/nia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/nia" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/president</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/president" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/president" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/president" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/president</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/president" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/president" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/president" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/parliament</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/parliament" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/parliament" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/parliament" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/parliament</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/parliament" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/parliament" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/parliament" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/supremecourt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/supremecourt" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/supremecourt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/supremecourt" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/supremecourt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/supremecourt" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/supremecourt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/supremecourt" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/election</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/election" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/election" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/election" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/election</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/election" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/election" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/election" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/psc</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/psc" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/psc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/psc" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/psc</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/psc" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/psc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/psc" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/ciaa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/ciaa" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/ciaa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/ciaa" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/ciaa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/ciaa" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/ciaa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/ciaa" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/oag</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/oag" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/oag" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/oag" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/oag</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/oag" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/oag" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/oag" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/nhrc</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/nhrc" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/nhrc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/nhrc" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/nhrc</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/nhrc" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/nhrc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/nhrc" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/nwc</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/nwc" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/nwc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/nwc" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/nwc</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/nwc" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/nwc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/nwc" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/ndc</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/ndc" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/ndc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/ndc" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/ndc</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/ndc" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/ndc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/ndc" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/nnrfc</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/nnrfc" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/nnrfc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/nnrfc" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/nnrfc</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/nnrfc" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/nnrfc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/nnrfc" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/koshi</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/koshi" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/koshi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/koshi" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/koshi</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/koshi" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/koshi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/koshi" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/madhesh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/madhesh" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/madhesh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/madhesh" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/madhesh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/madhesh" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/madhesh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/madhesh" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/bagmati</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/bagmati" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/bagmati" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/bagmati" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/bagmati</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/bagmati" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/bagmati" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/bagmati" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/gandaki</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/gandaki" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/gandaki" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/gandaki" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/gandaki</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/gandaki" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/gandaki" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/gandaki" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/lumbini</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/lumbini" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/lumbini" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/lumbini" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/lumbini</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/lumbini" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/lumbini" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/lumbini" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/karnali</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/karnali" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/karnali" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/karnali" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/karnali</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/karnali" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/karnali" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/karnali" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/registry/sudurpashchim</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/sudurpashchim" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/sudurpashchim" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/sudurpashchim" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/registry/sudurpashchim</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/sudurpashchim" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/sudurpashchim" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/registry/sudurpashchim" />
+  </url>
 </urlset>

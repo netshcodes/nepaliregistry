@@ -79,6 +79,7 @@ const dict = {
   switchLang: { en: 'Switch to Nepali', ne: 'अंग्रेजीमा बदल्नुहोस्' },
   navDirectory: { en: 'Registry', ne: 'दर्ता' },
   navHow: { en: 'How It Works', ne: 'कसरी काम गर्छ' },
+  allOffices: { en: 'All office pages', ne: 'सबै कार्यालय पृष्ठ' },
   navSearch: { en: 'Search', ne: 'खोज' },
   featPassportBadge: { en: 'Online', ne: 'अनलाइन' },
   featPassportTitle: { en: 'Renew your passport.\nStart online.', ne: 'राहदानी नवीकरण।\nअनलाइनबाट सुरु।' },

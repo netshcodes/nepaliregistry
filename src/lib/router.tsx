@@ -1,6 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useState, type AnchorHTMLAttributes, type MouseEvent, type ReactNode } from 'react'
-import { portalById } from '../data/portals'
-import { canonicalSlug, redirectTarget } from './pages'
+import { useApp } from '../state'
+import { redirectTarget } from './pages'
+import { langFromPath, localizeHref, logicalPath } from './langPath'
+import { titleFor } from './seo'
+import type { Lang } from '../i18n'
 
 /** A page path: '/', '/method', '/registry/<office id>', or any other path (not found). */
 export type Route = string
@@ -17,29 +20,30 @@ export const NOT_FOUND_TITLE = 'Page not found · Nepali Registry'
 
 /** "/registry/nrb/" -> "nrb"; null for any other path. */
 export function detailSlug(path: string): string | null {
-  const m = /^\/registry\/([^/]+)\/?$/.exec(path)
+  const m = /^\/registry\/([^/]+)\/?$/.exec(logicalPath(path))
   return m ? decodeURIComponent(m[1]) : null
 }
 
-export function titleFor(path: string): string {
-  if (TITLES[path]) return TITLES[path]
-  const slug = detailSlug(path)
-  const canonical = slug ? canonicalSlug(slug) : null
-  const portal = canonical ? portalById.get(canonical) : undefined
-  if (portal && canonical === slug) return `${portal.nameEn} · Nepali Registry`
-  return NOT_FOUND_TITLE
-}
+export { titleFor }
 
 export const detailHref = (slug: string) => `/registry/${slug}`
 
 /** The registry used to be its own page; old links such as /registry#portal-nrb now land on the homepage section. */
 export function legacyRegistryTarget(pathname: string, hash: string): string | null {
-  if ((pathname.replace(/\/+$/, '') || '/') !== '/registry') return null
-  return '/' + (hash && hash !== '#' ? hash : '#registry')
+  if (logicalPath(pathname) !== '/registry') return null
+  const lang = langFromPath(pathname) ?? 'en'
+  const dest = '/' + (hash && hash !== '#' ? hash : '#registry')
+  return localizeHref(dest, lang)
 }
 
 export function toRoute(pathname: string): Route {
-  return pathname.replace(/\/+$/, '') || '/'
+  return logicalPath(pathname)
+}
+
+function activeLang(): Lang {
+  if (typeof document !== 'undefined' && document.documentElement.lang === 'ne') return 'ne'
+  if (typeof location !== 'undefined') return langFromPath(location.pathname) ?? 'en'
+  return 'en'
 }
 
 interface RouterState {
@@ -51,24 +55,21 @@ const Ctx = createContext<RouterState>({ route: '/', navigate: () => {} })
 
 export const useRouter = () => useContext(Ctx)
 
+function applyRedirects() {
+  const slug = detailSlug(location.pathname)
+  const moved = slug ? redirectTarget(slug) : null
+  if (moved) history.replaceState(null, '', localizeHref(moved, langFromPath(location.pathname) ?? activeLang()))
+  const legacy = legacyRegistryTarget(location.pathname, location.hash)
+  if (legacy) history.replaceState(null, '', legacy)
+}
+
 export function RouterProvider({ initial, children }: { initial?: Route; children: ReactNode }) {
   const [route, setRoute] = useState<Route>(() => initial ?? (typeof window === 'undefined' ? '/' : toRoute(window.location.pathname)))
 
   useEffect(() => {
-    const slug = detailSlug(location.pathname)
-    const moved = slug ? redirectTarget(slug) : null
-    if (moved) {
-      history.replaceState(null, '', moved)
-      setRoute(toRoute(location.pathname))
-    }
-    const legacy = legacyRegistryTarget(location.pathname, location.hash)
-    if (legacy) history.replaceState(null, '', legacy)
+    applyRedirects()
     const onPop = () => {
-      const slug = detailSlug(location.pathname)
-      const moved = slug ? redirectTarget(slug) : null
-      if (moved) history.replaceState(null, '', moved)
-      const back = legacyRegistryTarget(location.pathname, location.hash)
-      if (back) history.replaceState(null, '', back)
+      applyRedirects()
       setRoute(toRoute(location.pathname))
       window.dispatchEvent(new HashChangeEvent('hashchange'))
     }
@@ -76,22 +77,12 @@ export function RouterProvider({ initial, children }: { initial?: Route; childre
     return () => window.removeEventListener('popstate', onPop)
   }, [])
 
-  useEffect(() => {
-    document.title = titleFor(route)
-    // Keep the canonical URL in step when moving between pages in place.
-    const slug = detailSlug(route)
-    const known = TITLES[route] || (slug && canonicalSlug(slug) === slug)
-    const canonical = `https://nepaliregistry.com${known ? route : '/'}`
-    document.querySelector('link[rel="canonical"]')?.setAttribute('href', known ? canonical : 'https://nepaliregistry.com/')
-    document.querySelector('meta[property="og:url"]')?.setAttribute('content', known ? canonical : 'https://nepaliregistry.com/')
-    document.querySelector('meta[property="og:title"]')?.setAttribute('content', titleFor(route))
-  }, [route])
-
   const navigate = useCallback((href: string) => {
-    const url = new URL(href, window.location.href)
+    const lang = activeLang()
+    const url = new URL(localizeHref(href, lang), window.location.href)
     const slug = detailSlug(url.pathname)
     const moved = slug ? redirectTarget(slug) : null
-    if (moved) url.href = new URL(moved, url).href
+    if (moved) url.href = new URL(localizeHref(moved, lang), url).href
     const legacy = legacyRegistryTarget(url.pathname, url.hash)
     if (legacy) url.href = new URL(legacy, url).href
     const next = toRoute(url.pathname)
@@ -117,11 +108,13 @@ export function RouterProvider({ initial, children }: { initial?: Route; childre
 /** An anchor that changes route in place; modified clicks and new tabs fall back to the browser. */
 export function Link({ href, onClick, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
   const { navigate } = useRouter()
+  const { lang } = useApp()
+  const localized = localizeHref(href, lang)
   const onLinkClick = (e: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(e)
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || rest.target) return
     e.preventDefault()
     navigate(href)
   }
-  return <a href={href} onClick={onLinkClick} {...rest} />
+  return <a href={localized} onClick={onLinkClick} {...rest} />
 }

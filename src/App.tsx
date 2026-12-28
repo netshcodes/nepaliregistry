@@ -6,6 +6,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { AppProvider, useApp } from './state'
 import { detailSlug, RouterProvider, useRouter, type Route } from './lib/router'
+import { applyDocumentSeo } from './lib/seo'
+import type { Lang } from './i18n'
 import { Detail, NotFound } from './components/Detail'
 import { Review } from './components/Review'
 import { SubmissionsSection } from './components/Submissions'
@@ -74,9 +76,13 @@ function RouteView({ route }: { route: Route }) {
 }
 
 function Page() {
-  const { t } = useApp()
+  const { t, lang } = useApp()
   const { route } = useRouter()
   useGlobalShortcuts()
+
+  useEffect(() => {
+    applyDocumentSeo(route, lang)
+  }, [route, lang])
 
   // #registry, a category (#service) or a card (#portal-nrb) all mean "the registry section".
   useEffect(() => {
@@ -118,15 +124,15 @@ function Page() {
   )
 }
 
-export default function App({ hydrating = false, route }: { hydrating?: boolean; route?: Route }) {
+export default function App({ hydrating = false, route, lang }: { hydrating?: boolean; route?: Route; lang?: Lang }) {
   return (
     <LazyMotion features={loadFeatures} strict>
       <MotionConfig reducedMotion="user">
-        <RouterProvider initial={route}>
-          <AppProvider hydrating={hydrating}>
+        <AppProvider hydrating={hydrating} initialLang={lang}>
+          <RouterProvider initial={route}>
             <Page />
-          </AppProvider>
-        </RouterProvider>
+          </RouterProvider>
+        </AppProvider>
       </MotionConfig>
     </LazyMotion>
   )

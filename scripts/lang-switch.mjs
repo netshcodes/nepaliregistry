@@ -61,7 +61,13 @@ for (const route of routes) {
       const errors = []
       page.on('pageerror', (err) => errors.push(err.stack || err.message))
       page.on('console', (msg) => {
-        if (msg.type() === 'error') errors.push(msg.text())
+        if (msg.type() !== 'error') return
+        // `vite preview` has no Worker, so the submissions API 404s. That is unrelated to language switching.
+        if (/\/api\/submissions/.test(msg.text()) || /status of 404/.test(msg.text())) return
+        errors.push(msg.text())
+      })
+      page.on('response', (res) => {
+        if (res.status() >= 400 && !res.url().includes('/api/')) errors.push(`${res.status()} ${res.url()}`)
       })
 
       await page.goto(BASE + route, { waitUntil: 'networkidle' })
@@ -80,6 +86,8 @@ for (const route of routes) {
       for (const lang of order) {
         await switchTo(page, lang, phone)
         const state = await stateOf(page)
+        const path = new URL(page.url()).pathname.replace(/\/+$/, '') || '/'
+        const expectPath = lang === 'ne' ? (route === '/' ? '/ne' : `/ne${route}`) : route
         const marker = lang === 'ne' ? /दर्ता|नेपाली|खोज|विधि|कार्यालय|सेवा|पृष्ठ/ : /Registry|Search|Method|office|service|Nepal|Page/i
         const bad =
           errors.length > 0 ||
@@ -87,6 +95,7 @@ for (const route of routes) {
           state.text.length < 40 ||
           state.lang !== lang ||
           state.prerendered ||
+          path !== expectPath ||
           !marker.test(state.text)
         if (bad) {
           failed++

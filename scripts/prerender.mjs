@@ -4,7 +4,9 @@ import { dirname, resolve } from 'node:path'
 
 const SITE = 'https://nepaliregistry.com'
 const root = fileURLToPath(new URL('..', import.meta.url))
-const { render, PRERENDER, PRIVATE_ROUTES, titleFor, redirectSlugs, redirectTarget } = await import(pathToFileURL(resolve(root, 'dist-ssr/entry-server.js')).href)
+const { render, PRERENDER, PRIVATE_ROUTES, seoHeadHtml, redirectSlugs, redirectTarget } = await import(
+  pathToFileURL(resolve(root, 'dist-ssr/entry-server.js')).href
+)
 const template = readFileSync(resolve(root, 'dist/index.html'), 'utf8')
 const assets = readdirSync(resolve(root, 'dist/assets'))
 
@@ -16,90 +18,140 @@ const preload = [/^instrument-sans-latin-wght-normal-.*\.woff2$/, /^newsreader-l
   .map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`)
   .join('\n    ')
 
-const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+const publicPath = (route, lang) => (lang === 'ne' ? (route === '/' ? '/ne' : `/ne${route}`) : route)
 
-for (const route of [...PRERENDER, ...PRIVATE_ROUTES]) {
-  const url = `${SITE}${route === '/' ? '/' : route}`
-  const title = escape(titleFor(route))
-  const html = template
-    .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>${PRIVATE_ROUTES.includes(route) ? '\n    <meta name="robots" content="noindex, nofollow" />' : ''}\n    ${preload}`)
-    .replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${url}"`)
-    .replace(/<meta property="og:url" content="[^"]*"/, `<meta property="og:url" content="${url}"`)
-    .replace(/<meta property="og:title" content="[^"]*"/, `<meta property="og:title" content="${title}"`)
-    .replace('<div id="root"></div>', `<div id="root" data-prerendered data-route="${route}">${render(route)}</div>`)
+function pageHtml(route, lang, { indexable = true } = {}) {
+  const path = publicPath(route, lang)
+  const head = seoHeadHtml(route, lang)
+  let html = template
+    .replace(/<html lang="[^"]*"/, `<html lang="${lang}"`)
+    .replace(/<!-- seo:start -->[\s\S]*?<!-- seo:end -->/, `<!-- seo:start -->\n    ${head}\n    <!-- seo:end -->${preload ? `\n    ${preload}` : ''}`)
+    .replace('<div id="root"></div>', `<div id="root" data-prerendered data-route="${path}" data-lang="${lang}">${render(route, lang)}</div>`)
 
-  if (!html.includes('data-prerendered')) throw new Error(`prerender ${route}: #root placeholder not found`)
-  if (!html.includes(`<link rel="canonical" href="${url}"`)) throw new Error(`prerender ${route}: canonical not set`)
-  // `/registry/nrb/index.html` for directory-style hosts, `/registry/nrb.html` for clean-URL hosts and `vite preview`.
-  const outs = route === '/' ? ['index.html'] : [`${route.slice(1)}/index.html`, `${route.slice(1)}.html`]
+  if (!html.includes('data-prerendered')) throw new Error(`prerender ${path}: #root placeholder not found`)
+  if (!html.includes(`hreflang="en"`) && indexable) throw new Error(`prerender ${path}: hreflang missing`)
+  if (indexable && !html.includes(`<link rel="canonical"`)) throw new Error(`prerender ${path}: canonical not set`)
+  if (!html.includes('application/ld+json') && indexable) throw new Error(`prerender ${path}: JSON-LD missing`)
+  return html
+}
+
+function writeRoute(path, html) {
+  const outs = path === '/' ? ['index.html'] : path === '/ne' ? ['ne/index.html', 'ne.html'] : [`${path.slice(1)}/index.html`, `${path.slice(1)}.html`]
   for (const file of outs) {
     const out = resolve(root, 'dist', file)
     mkdirSync(dirname(out), { recursive: true })
     writeFileSync(out, html)
   }
-  console.log(`prerendered ${route} -> ${outs.join(', ')} (${(html.length / 1024).toFixed(1)} kB)`)
+  return outs
 }
 
-// The old /registry page is now the homepage's #registry section. A static redirect keeps old links,
-// bookmarks and search results working on hosts that serve files before the single-page fallback.
-const redirect = `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>The registry · Nepali Registry</title>
-    <link rel="canonical" href="${SITE}/" />
-    <meta name="robots" content="noindex" />
-    <meta http-equiv="refresh" content="0; url=/#registry" />
-    <script>
-      // Keep a deep link such as /registry#portal-nrb or /registry#service.
-      location.replace('/' + (location.hash || '#registry'))
-    </script>
-  </head>
-  <body>
-    <p>The registry now lives on the <a href="/#registry">Nepali Registry homepage</a>.</p>
-  </body>
-</html>
-`
-for (const file of ['registry/index.html', 'registry.html']) {
-  const out = resolve(root, 'dist', file)
-  mkdirSync(dirname(out), { recursive: true })
-  writeFileSync(out, redirect)
-}
-console.log('redirect /registry -> /#registry')
+const LANGS = ['en', 'ne']
 
-for (const slug of redirectSlugs) {
-  const target = redirectTarget(slug)
-  if (!target) continue
-  const page = `<!doctype html>
-<html lang="en">
+for (const route of PRERENDER) {
+  for (const lang of LANGS) {
+    const path = publicPath(route, lang)
+    const outs = writeRoute(path, pageHtml(route, lang))
+    console.log(`prerendered ${path} -> ${outs.join(', ')}`)
+  }
+}
+
+for (const route of PRIVATE_ROUTES) {
+  const outs = writeRoute(route, pageHtml(route, 'en', { indexable: false }))
+  console.log(`prerendered private ${route} -> ${outs.join(', ')}`)
+}
+
+const notFound = pageHtml('/404', 'en', { indexable: false })
+writeFileSync(resolve(root, 'dist/404.html'), notFound)
+console.log('prerendered 404.html')
+
+function redirectPage({ title, canonical, target, body, lang = 'en' }) {
+  return `<!doctype html>
+<html lang="${lang}">
   <head>
     <meta charset="UTF-8" />
-    <title>Nepali Registry</title>
-    <link rel="canonical" href="${SITE}${target === '/#registry' ? '/' : target}" />
+    <title>${title}</title>
+    <link rel="canonical" href="${canonical}" />
     <meta name="robots" content="noindex" />
     <meta http-equiv="refresh" content="0; url=${target}" />
     <script>location.replace(${JSON.stringify(target)})</script>
   </head>
   <body>
-    <p>This address now opens <a href="${target}">the office page</a>.</p>
+    <p>${body}</p>
   </body>
 </html>
 `
-  for (const file of [`registry/${slug}/index.html`, `registry/${slug}.html`]) {
-    const out = resolve(root, 'dist', file)
-    mkdirSync(dirname(out), { recursive: true })
-    writeFileSync(out, page)
-  }
-  console.log(`redirect /registry/${slug} -> ${target}`)
 }
 
+// The old /registry page is now the homepage's #registry section. A static redirect keeps old links,
+// bookmarks and search results working on hosts that serve files before the single-page fallback.
+for (const [fileBase, lang, target] of [
+  ['registry', 'en', '/#registry'],
+  ['ne/registry', 'ne', '/ne#registry'],
+]) {
+  const html = redirectPage({
+    title: lang === 'ne' ? 'दर्ता · नेपाली रजिस्ट्री' : 'The registry · Nepali Registry',
+    canonical: `${SITE}${lang === 'ne' ? '/ne' : '/'}`,
+    target,
+    body:
+      lang === 'ne'
+        ? 'दर्ता अब <a href="/ne#registry">नेपाली रजिस्ट्रीको गृहपृष्ठमा</a> छ।'
+        : 'The registry now lives on the <a href="/#registry">Nepali Registry homepage</a>.',
+    lang,
+  })
+  for (const file of [`${fileBase}/index.html`, `${fileBase}.html`]) {
+    const out = resolve(root, 'dist', file)
+    mkdirSync(dirname(out), { recursive: true })
+    writeFileSync(out, html)
+  }
+  console.log(`redirect /${fileBase} -> ${target}`)
+}
+
+for (const slug of redirectSlugs) {
+  const target = redirectTarget(slug)
+  if (!target) continue
+  for (const lang of LANGS) {
+    const localized = publicPath(target.startsWith('/#') ? '/' : target, lang) + (target.includes('#') ? target.slice(target.indexOf('#')) : '')
+    const dest = target === '/#registry' ? (lang === 'ne' ? '/ne#registry' : '/#registry') : localized
+    const canonical = `${SITE}${dest.startsWith('/#') || dest.startsWith('/ne#') ? (lang === 'ne' ? '/ne' : '/') : dest}`
+    const page = redirectPage({
+      title: lang === 'ne' ? 'नेपाली रजिस्ट्री' : 'Nepali Registry',
+      canonical,
+      target: dest,
+      body: lang === 'ne' ? `यो ठेगाना अब <a href="${dest}">कार्यालय पृष्ठ</a> खोल्छ।` : `This address now opens <a href="${dest}">the office page</a>.`,
+      lang,
+    })
+    const base = lang === 'ne' ? `ne/registry/${slug}` : `registry/${slug}`
+    for (const file of [`${base}/index.html`, `${base}.html`]) {
+      const out = resolve(root, 'dist', file)
+      mkdirSync(dirname(out), { recursive: true })
+      writeFileSync(out, page)
+    }
+    console.log(`redirect /${base} -> ${dest}`)
+  }
+}
+
+const sitemapUrls = PRERENDER.flatMap((route) =>
+  LANGS.map((lang) => {
+    const path = publicPath(route, lang)
+    const loc = `${SITE}${path === '/' ? '/' : path}`
+    const en = `${SITE}${route === '/' ? '/' : route}`
+    const ne = `${SITE}${route === '/' ? '/ne' : `/ne${route}`}`
+    return `  <url>
+    <loc>${loc}</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="${en}" />
+    <xhtml:link rel="alternate" hreflang="ne" href="${ne}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${en}" />
+  </url>`
+  }),
+)
+
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${PRERENDER.map((route) => `  <url><loc>${SITE}${route === '/' ? '/' : route}</loc></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${sitemapUrls.join('\n')}
 </urlset>
 `
 writeFileSync(resolve(root, 'dist/sitemap.xml'), sitemap)
 writeFileSync(resolve(root, 'public/sitemap.xml'), sitemap)
-console.log(`sitemap ${PRERENDER.length} urls`)
+console.log(`sitemap ${PRERENDER.length * LANGS.length} urls`)
 
 rmSync(resolve(root, 'dist-ssr'), { recursive: true, force: true })

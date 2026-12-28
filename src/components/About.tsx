@@ -7,7 +7,7 @@ export function About({ standalone = false }: { standalone?: boolean }) {
   const { t } = useApp()
   const Title = standalone ? 'h2' : 'h3'
   return (
-    <section className={`section about${standalone ? ' standalone' : ''}`} id="how" aria-labelledby={standalone ? undefined : 'how-title'}>
+    <section className={`section about${standalone ? ' standalone' : ''}`} id="how" aria-labelledby={standalone ? 'page-title' : 'how-title'}>
       {!standalone && <h2 id="how-title" className="display-md center" data-reveal>{t('howTitle')}</h2>}
 
       <div className="about-row" data-reveal>

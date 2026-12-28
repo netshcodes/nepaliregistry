@@ -3,6 +3,7 @@ import { useApp } from '../state'
 import { Icon } from './Icons'
 import { Both } from './Both'
 import { Link, useRouter } from '../lib/router'
+import { localizedPath } from '../lib/langPath'
 
 export function Logo() {
   return (
@@ -92,6 +93,21 @@ function LangToggle() {
   )
 }
 
+/** Crawlable language URLs. The visible switch stays a button so the existing layout does not change. */
+function LangAlternates() {
+  const { route } = useRouter()
+  return (
+    <nav className="sr-only" aria-label="Languages">
+      <a href={localizedPath(route, 'en')} hrefLang="en" lang="en">
+        English
+      </a>
+      <a href={localizedPath(route, 'ne')} hrefLang="ne" lang="ne">
+        नेपाली
+      </a>
+    </nav>
+  )
+}
+
 /** Phones get one chip that names the other language and switches only when tapped. */
 function LangSwitch() {
   const { t, lang, setLang } = useApp()
@@ -175,6 +191,7 @@ export function Header() {
         </Link>
         <LangToggle />
         <LangSwitch />
+        <LangAlternates />
         <ThemeToggle />
       </div>
     </header>
