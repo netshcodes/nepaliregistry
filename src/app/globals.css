@@ -295,6 +295,33 @@ html:lang(ne) .eyebrow {
   }
 }
 
+/* Oversized outlined section numbers bleed off the right edge and drift against the scroll. */
+.section-numeral {
+  font-size: clamp(150px, 24vw, 360px);
+  color: transparent;
+  -webkit-text-stroke: 1px var(--brass);
+  opacity: 0.32;
+  transform: translateX(10%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .section-numeral {
+      animation: numeral-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes numeral-drift {
+  from {
+    transform: translate(10%, 12%);
+  }
+  to {
+    transform: translate(10%, -12%);
+  }
+}
+
 /* Survey crosshair that follows a mouse across the hero. */
 .survey-cursor {
   --cx: 50%;

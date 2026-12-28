@@ -21,7 +21,7 @@ export function Home() {
     <AppProvider>
       <Shortcuts />
       <Header />
-      <main>
+      <main className="overflow-x-clip">
         <Hero />
         <TaskBento />
         <Directory />

@@ -120,7 +120,7 @@ function Palette({ onClose }: { onClose: () => void }) {
         exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: -8, transition: { duration: 0.14, ease: [0.4, 0, 1, 1] } }}
         transition={{ type: 'spring', stiffness: 420, damping: 32, mass: 0.9 }}
         style={{ transformOrigin: '50% 0%' }}
-        className="relative w-full max-w-[680px] overflow-hidden rounded-[26px] border border-white/60 bg-card/[0.94] shadow-[0_40px_120px_-30px_rgb(6_10_24/0.6),0_0_0_1px_rgb(18_24_38/0.06)] backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10 dark:bg-[#131824]/85"
+        className="relative w-full max-w-[680px] overflow-hidden rounded-[12px] border border-white/60 bg-card/[0.94] shadow-[0_40px_120px_-30px_rgb(6_10_24/0.6),0_0_0_1px_rgb(18_24_38/0.06)] backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10 dark:bg-[#131824]/85"
       >
         <div aria-hidden="true" className="h-[3px] bg-[linear-gradient(90deg,#c8102e_0_50%,#1c3f94_50%_100%)]" />
         <div className="flex items-center gap-3 border-b border-line px-5">
@@ -172,12 +172,12 @@ function Palette({ onClose }: { onClose: () => void }) {
                   transition={{ type: 'spring', stiffness: 500, damping: 36, delay: Math.min(i, 8) * 0.02 }}
                   onMouseMove={() => setActive(i)}
                   onClick={() => openPortal(p)}
-                  className="relative flex cursor-pointer items-center gap-4 rounded-2xl px-3.5 py-3"
+                  className="relative flex cursor-pointer items-center gap-4 rounded-[6px] px-3.5 py-3"
                 >
                   {selected && (
                     <motion.span
                       layoutId="palette-active"
-                      className="absolute inset-0 rounded-2xl bg-tint ring-1 ring-line"
+                      className="absolute inset-0 rounded-[6px] bg-tint ring-1 ring-line"
                       transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 600, damping: 42 }}
                     />
                   )}
@@ -199,7 +199,7 @@ function Palette({ onClose }: { onClose: () => void }) {
                     {hostOf(p.url)}
                   </span>
                   {bookmarks.has(p.id) && <Heart className="relative size-3.5 shrink-0 text-crimson-ink" fill="currentColor" aria-label={t('bookmarked')} />}
-                  <span className={`relative grid size-7 shrink-0 place-items-center rounded-full transition-colors ${selected ? 'bg-crimson text-white' : 'text-ink-3'}`}>
+                  <span className={`relative grid size-7 shrink-0 place-items-center rounded-[6px] transition-colors ${selected ? 'bg-crimson text-white' : 'text-ink-3'}`}>
                     {selected ? <CornerDownLeft className="size-3.5" aria-hidden="true" /> : <ArrowUpRight className="size-3.5" aria-hidden="true" />}
                   </span>
                 </motion.li>

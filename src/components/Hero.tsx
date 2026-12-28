@@ -74,7 +74,7 @@ export function Hero() {
           <p className="hidden items-center gap-3 tabular-nums sm:flex">
             <span className="text-snow/55">27.7172° N · 85.3240° E</span>
             <span aria-hidden="true" className="h-3 w-px bg-brass/50" />
-            <span>{t('kathmandu')}</span>
+            <span className="eyebrow">{t('kathmandu')}</span>
             <span className="min-w-[5ch] text-snow">{clock || '--:--'}</span>
             <span className="text-snow/55">NPT</span>
           </p>

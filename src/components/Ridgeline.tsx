@@ -29,7 +29,8 @@ function ridge(keys: Key[], seed: number, rough: number, passes = 4) {
     }
     pts = next
   }
-  return `M${pts.map(([x, y]) => `${Math.round(x)} ${Math.round(y)}`).join('L')}L1600 400L0 400Z`
+  const line = `M${pts.map(([x, y]) => `${Math.round(x)} ${Math.round(y)}`).join('L')}`
+  return { line, fill: `${line}L1600 404L0 404Z` }
 }
 
 /** West to east, as on a map of Nepal. Heights are scaled, not surveyed. */
@@ -83,8 +84,8 @@ export function Ridgeline({ far, mid }: { far: MotionValue<number>; mid: MotionV
 
       <motion.g style={{ y: far }}>
         <g className="ridge-rise" style={{ '--i': 0 } as CSSProperties}>
-          <path d={FAR} fill="url(#ridge-far)" />
-          <path d={FAR} fill="none" stroke="#f4f1ea" strokeOpacity="0.28" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+          <path d={FAR.fill} fill="url(#ridge-far)" />
+          <path d={FAR.line} fill="none" stroke="#f4f1ea" strokeOpacity="0.28" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
           <g className="hidden md:inline">
             {PEAKS.map((p, i) => (
               <g key={p.en} className="peak-label" style={{ '--i': i } as CSSProperties}>
@@ -104,14 +105,30 @@ export function Ridgeline({ far, mid }: { far: MotionValue<number>; mid: MotionV
 
       <motion.g style={{ y: mid }}>
         <g className="ridge-rise" style={{ '--i': 1 } as CSSProperties}>
-          <path d={MID} fill="url(#ridge-mid)" />
-          <path d={MID} fill="none" stroke="#b8924a" strokeOpacity="0.35" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          <path d={MID.fill} fill="url(#ridge-mid)" />
+          <path d={MID.line} fill="none" stroke="#b8924a" strokeOpacity="0.35" strokeWidth="1" vectorEffect="non-scaling-stroke" />
         </g>
       </motion.g>
 
       <g className="ridge-rise" style={{ '--i': 2 } as CSSProperties}>
-        <path d={NEAR} className="fill-canvas" />
+        <path d={NEAR.fill} className="fill-canvas" />
       </g>
+    </svg>
+  )
+}
+
+const EDGE = ridge(
+  [[0, 300], [160, 250], [330, 300], [520, 210], [700, 280], [880, 236], [1040, 296], [1230, 190], [1400, 270], [1600, 230]],
+  83,
+  30,
+)
+
+/** The night band's skyline where it rises out of the page. */
+export function RidgeEdge({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 180 1600 222" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d={EDGE.fill} className="fill-night" />
+      <path d={EDGE.line} fill="none" stroke="#b8924a" strokeOpacity="0.45" strokeWidth="1" vectorEffect="non-scaling-stroke" />
     </svg>
   )
 }

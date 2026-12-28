@@ -33,7 +33,7 @@ export function Footer() {
   ]
 
   return (
-    <footer className="on-night relative overflow-hidden bg-night text-snow">
+    <footer data-night className="on-night relative overflow-hidden bg-night text-snow">
       <div aria-hidden="true">
         <div className="flex h-[6px]">
           <span className="flex-1 bg-crimson" />

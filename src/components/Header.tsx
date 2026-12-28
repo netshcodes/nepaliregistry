@@ -21,6 +21,8 @@ export function Header() {
   const { t, lang, setLang, theme, toggleTheme, openPalette } = useApp()
   const mod = useModKey()
   const [solid, setSolid] = useState(false)
+  const [night, setNight] = useState(false)
+  const light = solid && !night
   const { scrollY, scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 260, damping: 40, mass: 0.4 })
 
@@ -28,6 +30,12 @@ export function Header() {
     const hero = document.getElementById('top')
     const limit = hero ? hero.offsetHeight - 72 : 480
     setSolid(y > limit)
+    let dark = false
+    for (const el of document.querySelectorAll('[data-night]')) {
+      const r = el.getBoundingClientRect()
+      if (r.top <= 40 && r.bottom >= 40) dark = true
+    }
+    setNight(dark)
   })
 
   const onTheme = (e: MouseEvent<HTMLButtonElement>) => {
@@ -35,23 +43,27 @@ export function Header() {
     toggleTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 })
   }
 
-  const link = `rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors ${
-    solid ? 'text-ink-2 hover:bg-tint hover:text-ink' : 'text-snow/75 hover:bg-snow/10 hover:text-snow'
+  const link = `rounded-[6px] px-3.5 py-2 text-[14px] font-medium transition-colors ${
+    light ? 'text-ink-2 hover:bg-tint hover:text-ink' : 'text-snow/75 hover:bg-snow/10 hover:text-snow'
   }`
-  const iconBtn = `grid size-10 place-items-center rounded-full border transition-colors ${
-    solid ? 'border-line text-ink hover:border-line-strong hover:bg-tint' : 'border-snow/20 text-snow hover:bg-snow/10'
+  const iconBtn = `grid size-10 place-items-center rounded-[8px] border transition-colors ${
+    light ? 'border-line text-ink hover:border-line-strong hover:bg-tint' : 'border-snow/20 text-snow hover:bg-snow/10'
   }`
 
   return (
     <header
       data-solid={solid || undefined}
       className={`fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,backdrop-filter,box-shadow] duration-500 ease-out-expo ${
-        solid ? 'border-b border-line bg-canvas/75 backdrop-blur-md backdrop-saturate-150' : 'on-night border-b border-transparent'
+        light
+          ? 'border-b border-line bg-canvas/75 backdrop-blur-md backdrop-saturate-150'
+          : solid
+            ? 'on-night border-b border-snow/10 bg-night/75 backdrop-blur-md backdrop-saturate-150'
+            : 'on-night border-b border-transparent'
       }`}
     >
       <a
         href="#registry"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-crimson focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-[6px] focus:bg-crimson focus:px-4 focus:py-2 focus:text-white"
       >
         {t('skip')}
       </a>
@@ -61,10 +73,10 @@ export function Header() {
         <a href="#top" className="group mr-auto flex items-center gap-3">
           <Mark className="h-8 w-auto transition-transform duration-500 ease-out-expo group-hover:-rotate-6" />
           <span className="flex flex-col leading-none">
-            <span className={`font-display text-[25px] tracking-[-0.02em] ${solid ? 'text-ink' : 'text-snow'}`}>
-              Nepal<span className={solid ? 'text-crimson-ink' : 'text-[#ff8a9c]'}>Registry</span>
+            <span className={`font-display text-[25px] tracking-[-0.02em] ${light ? 'text-ink' : 'text-snow'}`}>
+              Nepal<span className={light ? 'text-crimson-ink' : 'text-[#ff8a9c]'}>Registry</span>
             </span>
-            <span className={`mt-1 hidden font-deva-display text-[11px] sm:block ${solid ? 'text-ink-3' : 'text-snow/60'}`} lang="ne">
+            <span className={`mt-1 hidden font-deva-display text-[11px] sm:block ${light ? 'text-ink-3' : 'text-snow/60'}`} lang="ne">
               नेपाल रजिस्ट्री
             </span>
           </span>
@@ -85,13 +97,13 @@ export function Header() {
         <button
           type="button"
           onClick={() => openPalette()}
-          className={`hidden h-10 items-center gap-2.5 rounded-full border pl-3.5 pr-1.5 text-[14px] transition-colors sm:flex ${
-            solid ? 'border-line bg-card text-ink-2 hover:border-line-strong' : 'border-snow/20 bg-snow/5 text-snow/80 hover:bg-snow/10'
+          className={`hidden h-10 items-center gap-2.5 rounded-[8px] border pl-3.5 pr-1.5 text-[14px] transition-colors sm:flex ${
+            light ? 'border-line bg-card text-ink-2 hover:border-line-strong' : 'border-snow/20 bg-snow/5 text-snow/80 hover:bg-snow/10'
           }`}
         >
           <Search className="size-4" aria-hidden="true" />
           <span>{t('search')}</span>
-          <span className={`ml-2 rounded-full px-2 py-1 font-mono text-[11px] ${solid ? 'bg-tint text-ink-2' : 'bg-snow/10 text-snow/80'}`} aria-hidden="true">
+          <span className={`ml-2 rounded-[4px] px-2 py-1 font-mono text-[11px] ${light ? 'bg-tint text-ink-2' : 'bg-snow/10 text-snow/80'}`} aria-hidden="true">
             {mod} K
           </span>
         </button>

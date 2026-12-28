@@ -22,7 +22,7 @@ export function Toasts() {
             dragConstraints={{ left: 0, right: 0 }}
             dragElastic={0.6}
             onDragEnd={(_, info) => Math.abs(info.offset.x) > 90 && dismissToast(toast.id)}
-            className="pointer-events-auto flex max-w-[min(92vw,440px)] cursor-grab items-center gap-3 rounded-full border border-white/10 bg-night py-2.5 pl-2.5 pr-5 text-snow shadow-[0_20px_50px_-20px_rgb(6_10_24/0.7)] active:cursor-grabbing"
+            className="pointer-events-auto flex max-w-[min(92vw,440px)] cursor-grab items-center gap-3 rounded-[8px] border border-white/10 bg-night py-2.5 pl-2.5 pr-5 text-snow shadow-[0_20px_50px_-20px_rgb(6_10_24/0.7)] active:cursor-grabbing"
           >
             <span className={`grid size-7 shrink-0 place-items-center rounded-full ${toast.tone === 'ok' ? 'bg-emerald/20 text-[#4ade9f]' : 'bg-snow/10 text-snow/80'}`}>
               {toast.tone === 'ok' ? <Check className="size-4" strokeWidth={2.6} aria-hidden="true" /> : <Info className="size-4" aria-hidden="true" />}

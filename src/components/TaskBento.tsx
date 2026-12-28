@@ -5,6 +5,7 @@ import { ArrowUpRight, BookOpenCheck, BriefcaseBusiness, CarFront, Landmark, Pla
 import { tasks, type Task, type TaskIcon } from '@/data/tasks'
 import { hostOf, portalById } from '@/data/portals'
 import { useApp } from '@/lib/store'
+import { SectionNumeral } from './SectionNumeral'
 
 const ICONS: Record<TaskIcon, LucideIcon> = {
   passport: BookOpenCheck,
@@ -62,7 +63,7 @@ function TaskCard({ task, index }: { task: Task; index: number }) {
         whileHover={reduce ? undefined : 'hover'}
         whileFocus={reduce ? undefined : 'hover'}
         variants={card}
-        className={`group relative flex h-full flex-col overflow-hidden rounded-[28px] border p-6 transition-shadow duration-500 hover:shadow-[var(--shadow-lift)] sm:p-7 ${
+        className={`group relative flex h-full flex-col overflow-hidden rounded-[6px] border p-6 transition-shadow duration-500 hover:shadow-[var(--shadow-lift)] sm:p-7 ${
           feature ? 'on-night min-h-[260px] border-night bg-night text-snow md:min-h-[420px]' : 'min-h-[188px] border-line bg-card shadow-[var(--shadow-card)]'
         }`}
       >
@@ -74,14 +75,17 @@ function TaskCard({ task, index }: { task: Task; index: number }) {
           </svg>
         )}
         <div className="relative flex items-start justify-between gap-4">
+          <span className={`absolute left-16 top-1 font-mono text-[11px] tracking-[0.18em] ${feature ? 'text-[#d9bd85]' : 'text-ink-3'}`} aria-hidden="true">
+            {String(index + 1).padStart(2, '0')} / {String(tasks.length).padStart(2, '0')}
+          </span>
           <motion.span
             variants={icon}
-            className={`grid size-12 place-items-center rounded-2xl ${feature ? 'bg-snow/10 text-[#ffb3c0]' : 'bg-tint text-royal'}`}
+            className={`grid size-12 place-items-center rounded-[6px] ${feature ? 'bg-snow/10 text-[#ffb3c0]' : 'bg-tint text-royal'}`}
           >
             <Icon className="size-[22px]" strokeWidth={1.6} aria-hidden="true" />
           </motion.span>
           <span
-            className={`grid size-10 place-items-center rounded-full border transition-colors duration-300 ${
+            className={`grid size-10 place-items-center rounded-[6px] border transition-colors duration-300 ${
               feature ? 'border-snow/20 group-hover:border-snow/50' : 'border-line group-hover:border-crimson group-hover:bg-crimson group-hover:text-white'
             }`}
           >
@@ -123,8 +127,9 @@ export function TaskBento() {
   const { t, lang } = useApp()
   const ne = lang === 'ne'
   return (
-    <section id="tasks" aria-labelledby="tasks-title" className="mx-auto max-w-7xl px-5 pb-8 pt-24 sm:px-8 md:pt-32">
-      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <section id="tasks" aria-labelledby="tasks-title" className="relative mx-auto max-w-7xl px-5 pb-8 pt-24 sm:px-8 md:pt-32">
+      <SectionNumeral n={1} />
+      <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="eyebrow flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.18em] text-brass-ink">
             <span aria-hidden="true">01</span>
@@ -137,6 +142,9 @@ export function TaskBento() {
           >
             {t('tasksTitle')}
           </h2>
+          <p lang={ne ? 'en' : 'ne'} className={`mt-2 text-ink-3 ${ne ? 'font-display text-[clamp(22px,2.4vw,32px)] italic' : 'font-deva-display text-[clamp(20px,2.2vw,28px)]'}`}>
+            {ne ? 'I need to…' : 'मलाई … गर्नु छ'}
+          </p>
         </div>
         <p className="max-w-sm text-[16px] leading-relaxed text-ink-2">{t('tasksSub')}</p>
       </div>

@@ -24,7 +24,7 @@ export function Seal({ live, total, caption, className = '' }: { live: string; t
       <text x="100" y="118" textAnchor="middle" fill="#f4f1ea" fontSize="46" fontFamily="var(--font-display)">
         {live}
       </text>
-      <text x="100" y="138" textAnchor="middle" fill="#d9bd85" fontSize="10" fontFamily="var(--font-mono)" letterSpacing="1.6">
+      <text x="100" y="138" textAnchor="middle" fill="#d9bd85" fontSize="10" fontFamily="var(--font-mono)" letterSpacing={/^[\x20-\x7e]*$/.test(caption) ? 1.6 : 0}>
         / {total} {caption}
       </text>
     </svg>
