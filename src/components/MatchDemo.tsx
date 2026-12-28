@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { AnimatePresence, useInView, useReducedMotion } from 'motion/react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { AnimatePresence, useInView } from 'motion/react'
 import * as m from 'motion/react-m'
 import { useApp } from '../state'
 import { hostOf, portalById, portals, type Portal } from '../data/portals'
@@ -24,6 +24,16 @@ const SCRIPT_LABEL: Record<Script, { en: string; ne: string }> = {
   deva: { en: 'देवनागरी', ne: 'देवनागरी' },
   english: { en: 'English', ne: 'अंग्रेजी' },
 }
+
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
+const subscribeReducedMotion = (onChange: () => void) => {
+  const mq = window.matchMedia(REDUCED_MOTION)
+  mq.addEventListener('change', onChange)
+  return () => mq.removeEventListener('change', onChange)
+}
+/** Prerender and the hydration render both report no preference, so the markup matches. */
+const reducedMotionServer = () => false
+const reducedMotionClient = () => window.matchMedia(REDUCED_MOTION).matches
 
 const graphemes = (s: string) =>
   typeof Intl !== 'undefined' && 'Segmenter' in Intl
@@ -63,7 +73,7 @@ function Marked({ text, query }: { text: string; query: string }) {
  */
 export function MatchDemo() {
   const { t, lang, index } = useApp()
-  const reduce = useReducedMotion()
+  const reduce = useSyncExternalStore(subscribeReducedMotion, reducedMotionClient, reducedMotionServer)
   const ref = useRef<HTMLElement>(null)
   const inView = useInView(ref, { amount: 0.35 })
   const [query, setQuery] = useState(DEMO[0])
@@ -91,6 +101,9 @@ export function MatchDemo() {
 
   useEffect(() => {
     if (!autoplay) return
+    // The first client render still assumes motion is allowed, so this effect can run once
+    // before the reduced-motion preference is applied. Do not start typing in that case.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let alive = true
     let timer = 0
     const sleep = (ms: number) => new Promise<void>((r) => (timer = window.setTimeout(r, ms)))

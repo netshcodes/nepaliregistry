@@ -3402,6 +3402,12 @@ h1.stack,
     scroll-behavior: auto;
   }
 
+  /* The prerender includes the pause control so hydration can match it. Hide it immediately
+     when the visitor prefers reduced motion; the demo does not autoplay in that case. */
+  .match-pause {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {
