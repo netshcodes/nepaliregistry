@@ -334,35 +334,39 @@ kbd {
   pointer-events: none;
 }
 
+/* Soft edges come from the gradient, not filter: blur, so drifting never re-rasterises. */
 .cloud {
   position: absolute;
-  border-radius: 50%;
-  background: var(--cloud);
-  filter: blur(28px);
+  background: radial-gradient(closest-side, var(--cloud) 40%, transparent);
 }
 
 .cloud.c1 {
-  width: 380px;
-  height: 120px;
-  left: 6%;
-  top: 22%;
+  width: 436px;
+  height: 176px;
+  left: calc(6% - 28px);
+  top: calc(22% - 28px);
 }
 
 .cloud.c2 {
-  width: 460px;
-  height: 140px;
-  right: 4%;
-  top: 38%;
+  width: 516px;
+  height: 196px;
+  right: calc(4% - 28px);
+  top: calc(38% - 28px);
 }
 
 .cloud.c3 {
-  width: 300px;
-  height: 100px;
-  left: 42%;
-  bottom: 18%;
+  width: 356px;
+  height: 156px;
+  left: calc(42% - 28px);
+  bottom: calc(18% - 28px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .cloud.c1,
+  .cloud.c2 {
+    will-change: transform;
+  }
+
   .cloud.c1 {
     animation: drift 38s var(--ease-in-out) infinite alternate;
   }
@@ -411,8 +415,9 @@ kbd {
   }
 }
 
+/* Opacity and translate only: scaling text-bearing layers makes the type snap sharp when the animation ends. */
 @keyframes intro-panel {
-  from { opacity: 0; transform: scale(0.985); }
+  from { opacity: 0; }
 }
 
 @keyframes intro-fade-down {
@@ -428,7 +433,7 @@ kbd {
 }
 
 @keyframes intro-search {
-  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  from { opacity: 0; transform: translateY(18px); }
 }
 
 @keyframes intro-ridge {
@@ -574,7 +579,7 @@ kbd {
 
 .need-to-roll {
   position: absolute;
-  inset: 0 64px 0 42px;
+  inset: 9px 64px 9px 42px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -719,7 +724,8 @@ kbd {
 .example-slot {
   position: relative;
   display: inline-flex;
-  overflow: hidden;
+  overflow-x: visible;
+  overflow-y: clip;
   height: 1.5em;
   align-items: center;
 }
