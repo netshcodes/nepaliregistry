@@ -15,9 +15,9 @@ Nepali Registry ([nepaliregistry.com](https://nepaliregistry.com)) is an indepen
 
 ## Data
 
-`src/data/portals.ts` lists 74 portals. Each entry records how its domain was verified:
+`src/data/portals.ts` lists 85 portals. Each entry records how its domain was verified:
 
-- `http`: answered over HTTPS from outside Nepal.
+- `http`: answered an HTTP or HTTPS request from outside Nepal.
 - `dns`: resolves in public DNS and has a recent Internet Archive snapshot. Many government sites hosted at the national data centre block traffic from outside Nepal.
 
 No placeholder or guessed domains are included.
