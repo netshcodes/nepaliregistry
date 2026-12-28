@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { useApp } from '../state'
 import { portals } from '../data/portals'
+import { checks } from '../data/checks'
 import { num } from '../i18n'
 import { Icon } from './Icons'
 import { Link } from '../lib/router'
@@ -23,7 +24,7 @@ function Laurel({ flip = false }: { flip?: boolean }) {
 export function Footer() {
   const { t, lang } = useApp()
   const ref = useRef<HTMLElement>(null)
-  const live = portals.filter((p) => p.verified === 'http').length
+  const live = portals.filter((p) => (checks[p.id]?.status ?? p.verified) === 'http').length
 
   useGSAP(
     () => {

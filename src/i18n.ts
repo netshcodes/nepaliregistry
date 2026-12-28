@@ -50,6 +50,18 @@ const dict = {
     en: 'The Internet Archive holds a recent snapshot of this site.',
     ne: 'इन्टरनेट आर्काइभमा यो साइटको हालैको प्रति छ।',
   },
+  httpTipOn: {
+    en: 'Answered an HTTP request when we checked on {date}.',
+    ne: '{date} को जाँचमा HTTP अनुरोधको जवाफ दियो।',
+  },
+  dnsTipOn: {
+    en: 'Resolves in public DNS. On {date} it did not answer from outside Nepal; many government sites block foreign connections.',
+    ne: 'सार्वजनिक DNS मा भेटिन्छ। {date} मा नेपालबाहिरबाट जवाफ आएन; धेरै सरकारी साइटले विदेशी जडान रोक्छन्।',
+  },
+  unreachable: { en: 'Not reachable', ne: 'पहुँच भएन' },
+  unreachableTip: { en: 'The address did not resolve in public DNS on the last check.', ne: 'पछिल्लो जाँचमा यो ठेगाना सार्वजनिक DNS मा भेटिएन।' },
+  checkedOn: { en: 'Checked', ne: 'जाँचिएको' },
+  lastVerified: { en: 'Last verified', ne: 'पछिल्लो पटक प्रमाणित' },
   openSite: { en: 'Open', ne: 'खोल्नुहोस्' },
   keywords: { en: 'Also searched as', ne: 'यसरी पनि खोजिन्छ' },
   opensNewTab: { en: 'opens in a new tab', ne: 'नयाँ ट्याबमा खुल्छ' },

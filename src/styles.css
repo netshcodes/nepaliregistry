@@ -2331,6 +2331,12 @@ h1.stack,
   background: color-mix(in srgb, var(--ink) 6%, transparent);
 }
 
+.card-checked {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
 .card-foot {
   margin-top: auto;
   padding-top: 14px;

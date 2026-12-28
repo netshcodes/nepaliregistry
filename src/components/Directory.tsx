@@ -3,6 +3,7 @@ import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import { useApp } from '../state'
 import { hostOf, portalById, portals, type Category, type Portal } from '../data/portals'
+import { checks, type CheckStatus } from '../data/checks'
 import { categoryLabel, num, translate, type Key } from '../i18n'
 import { Icon } from './Icons'
 import { search, searchServices } from '../lib/fuzzy'
@@ -280,16 +281,36 @@ function gridKeys(e: React.KeyboardEvent, grid: HTMLUListElement | null) {
   }
 }
 
-type Check = 'http' | 'dns' | 'archived'
-const CHECK: Record<Check, { label: Key; tip: Key; icon: 'shield' | 'globe' | 'archive' }> = {
+type Check = 'http' | 'dns' | 'archived' | 'unreachable'
+const CHECK: Record<Check, { label: Key; tip: Key; icon: 'shield' | 'globe' | 'archive' | 'info' }> = {
   http: { label: 'httpVerified', tip: 'httpVerifiedTip', icon: 'shield' },
   dns: { label: 'dnsVerified', tip: 'dnsVerifiedTip', icon: 'globe' },
   archived: { label: 'archived', tip: 'archivedTip', icon: 'archive' },
+  unreachable: { label: 'unreachable', tip: 'unreachableTip', icon: 'info' },
 }
 
-/** A labelled verification badge; the tooltip explains exactly what was checked. */
-function CheckBadge({ kind }: { kind: Check }) {
-  const { t } = useApp()
+const NE_DIGITS = '०१२३४५६७८९'
+const MONTHS = {
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+  ne: ['जनवरी', 'फेब्रुअरी', 'मार्च', 'अप्रिल', 'मे', 'जुन', 'जुलाई', 'अगस्ट', 'सेप्टेम्बर', 'अक्टोबर', 'नोभेम्बर', 'डिसेम्बर'],
+}
+
+/** "2026-12-28" as "28 December 2026" or "२८ डिसेम्बर २०२६". */
+export function formatCheckDate(iso: string, lang: 'en' | 'ne') {
+  const [y, m, d] = iso.split('-').map(Number)
+  const text = `${d} ${MONTHS[lang][m - 1]} ${y}`
+  return lang === 'ne' ? text.replace(/\d/g, (n) => NE_DIGITS[Number(n)]) : text
+}
+
+/** The check recorded for a portal; falls back to portals.ts when checks.ts has no entry yet. */
+export function checkOf(p: Portal): { status: CheckStatus | 'dns'; checkedOn: string | null } {
+  const c = checks[p.id]
+  return c ? c : { status: p.verified, checkedOn: null }
+}
+
+/** A labelled verification badge; the tooltip says exactly what was checked, and when. */
+function CheckBadge({ kind, date }: { kind: Check; date: string | null }) {
+  const { t, lang } = useApp()
   const id = useId()
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLSpanElement>(null)
@@ -333,7 +354,7 @@ function CheckBadge({ kind }: { kind: Check }) {
         {t(c.label)}
       </button>
       <span role="tooltip" id={id} className={open ? 'tip open' : 'tip'}>
-        {t(c.tip)}
+        {date && kind !== 'archived' ? t(kind === 'http' ? 'httpTipOn' : 'dnsTipOn').replace('{date}', formatCheckDate(date, lang)) : t(c.tip)}
       </span>
     </span>
   )
@@ -349,7 +370,8 @@ const Card = memo(function Card({ portal: p, order, flash, layout }: { portal: P
   const secondary = lang === 'ne' ? p.nameEn : p.nameNe
   const desc = lang === 'ne' ? p.descNe : p.descEn
   const host = hostOf(p.url)
-  const checks: Check[] = p.verified === 'http' ? ['http'] : ['dns', 'archived']
+  const check = checkOf(p)
+  const badges: Check[] = check.status === 'http' ? ['http'] : check.status === 'dns' ? ['dns', 'archived'] : ['unreachable']
 
   useEffect(() => {
     if (!copied) return
@@ -372,8 +394,8 @@ const Card = memo(function Card({ portal: p, order, flash, layout }: { portal: P
       <div className="card-top">
         <span className={`badge cat-${p.category}`}>{categoryLabel[p.category].short[lang]}</span>
         <span className="card-checks">
-          {checks.map((c) => (
-            <CheckBadge key={c} kind={c} />
+          {badges.map((c) => (
+            <CheckBadge key={c} kind={c} date={check.checkedOn} />
           ))}
         </span>
       </div>
@@ -408,6 +430,11 @@ const Card = memo(function Card({ portal: p, order, flash, layout }: { portal: P
           <li key={k}>{k}</li>
         ))}
       </ul>
+      {check.checkedOn && (
+        <p className="card-checked">
+          {t('lastVerified')} <time dateTime={check.checkedOn}>{formatCheckDate(check.checkedOn, lang)}</time>
+        </p>
+      )}
       <div className="card-foot">
         <span className="card-host" lang="en">{host}</span>
         <div className="card-actions">
