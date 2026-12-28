@@ -10,6 +10,7 @@ import { Hero } from './components/Hero'
 import { PageHero } from './components/PageHero'
 import { PassportFeature } from './components/Featured'
 import { MatchDemo } from './components/MatchDemo'
+import { KathmanduBackdrop, KathmanduPins } from './components/KathmanduMap'
 import { Directory } from './components/Directory'
 import { About } from './components/About'
 import { Footer } from './components/Footer'
@@ -23,10 +24,9 @@ gsap.registerPlugin(useGSAP, ScrollTrigger)
 const loadFeatures = () => import('./lib/motionFeatures').then((mod) => mod.default)
 
 function RegistryPage() {
-  const { t } = useApp()
   return (
     <>
-      <PageHero title={t('registry')} sub={t('registryPageSub')} />
+      <PageHero title="registry" sub="registryPageSub" backdrop={<KathmanduBackdrop />} overlay={<KathmanduPins />} />
       <PassportFeature />
       <Directory />
     </>
@@ -34,7 +34,6 @@ function RegistryPage() {
 }
 
 function RouteView({ route }: { route: Route }) {
-  const { t } = useApp()
   const ref = useRef<HTMLDivElement>(null)
 
   useGSAP(
@@ -68,7 +67,7 @@ function RouteView({ route }: { route: Route }) {
       {route === '/registry' && <RegistryPage />}
       {route === '/method' && (
         <>
-          <PageHero title={t('howTitle')} sub={t('howPageSub')} />
+          <PageHero title="howTitle" sub="howPageSub" />
           <About standalone />
         </>
       )}

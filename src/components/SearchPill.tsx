@@ -24,7 +24,7 @@ export function SearchPill() {
 }
 
 function PalettePill() {
-  const { t, setPaletteOpen } = useApp()
+  const { t, lang, setPaletteOpen } = useApp()
   const modKey = useModKey()
   const [example, setExample] = useState(0)
 
@@ -53,7 +53,7 @@ function PalettePill() {
     >
       <Icon name="search" size={20} className="hero-search-icon" />
       <span className="sr-only">{`${t('searchLabel')} (${modKey} K)`}</span>
-      <span className="hero-search-text" aria-hidden="true">
+      <span key={lang} className="hero-search-text" aria-hidden="true">
         {t('tryPrefix')}{' '}
         <span className="example-slot">
           <AnimatePresence mode="popLayout" initial={false}>

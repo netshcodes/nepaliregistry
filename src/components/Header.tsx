@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { useApp } from '../state'
 import { Icon } from './Icons'
+import { Both } from './Both'
 import { Link, useRouter } from '../lib/router'
 
 export function Logo() {
@@ -49,7 +50,9 @@ function Disclaimer() {
         onBlur={() => setOpen(false)}
         onClick={() => setOpen((o) => !o)}
       >
-        {t('independent')}
+        <span className="stack">
+          <Both k="independent" />
+        </span>
         <Icon name="info" size={15} />
       </button>
       <span role="tooltip" id={id} className={open ? 'tip open' : 'tip'}>
@@ -119,19 +122,19 @@ function ThemeToggle() {
 
 /** On phones the registry link leaves the top bar and sits under the page search instead. */
 export function MobileRegistryLink() {
-  const { t } = useApp()
   const { route } = useRouter()
   if (route === '/registry') return null
   return (
     <Link className="mobile-registry-link" href="/registry">
-      {t('browseRegistry')}
+      <span className="stack">
+        <Both k="browseRegistry" />
+      </span>
       <Icon name="arrowRight" size={16} />
     </Link>
   )
 }
 
 export function Header() {
-  const { t } = useApp()
   const { route } = useRouter()
   return (
     <header className="site-header" data-intro="header">
@@ -142,7 +145,9 @@ export function Header() {
       <div className="header-controls">
         {route !== '/registry' && (
           <Link className="btn btn-primary header-cta" href="/registry">
-            {t('browseRegistry')}
+            <span className="stack">
+              <Both k="browseRegistry" />
+            </span>
             <Icon name="arrowRight" size={17} />
           </Link>
         )}

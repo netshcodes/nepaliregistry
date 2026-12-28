@@ -7,6 +7,7 @@ import { Header } from './Header'
 import { SearchPill } from './SearchPill'
 import { FlagBadge, RegistryBadge } from './TitleBadges'
 import { MobileRegistryLink } from './Header'
+import { Both } from './Both'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
@@ -70,7 +71,7 @@ function FullRidge() {
 function Peaks() {
   const { lang } = useApp()
   return (
-    <div className="peaks" aria-hidden="true">
+    <div className="peaks" aria-hidden="true" key={lang}>
       {PEAKS.map((p, i) => (
         <span
           key={p.en}
@@ -88,7 +89,7 @@ function Peaks() {
 }
 
 /** The headline with a waving flag after its first word and the registry badge after its last. */
-function HeroTitle({ text }: { text: string }) {
+function HeroTitle({ text, ghost }: { text: string; ghost?: boolean }) {
   const lines = text.split(/(?<=,)\s+/)
   const total = lines.reduce((n, l) => n + l.split(' ').length, 0)
   let n = 0
@@ -108,13 +109,13 @@ function HeroTitle({ text }: { text: string }) {
                 {at === 0 && (
                   <>
                     {' '}
-                    <FlagBadge />
+                    {ghost ? <span className="title-badge flag-badge" /> : <FlagBadge />}
                   </>
                 )}
                 {at === total - 1 && (
                   <>
                     {' '}
-                    <RegistryBadge />
+                    {ghost ? <span className="title-badge reg-badge" /> : <RegistryBadge />}
                   </>
                 )}
                 {i < arr.length - 1 ? ' ' : ''}
@@ -128,7 +129,7 @@ function HeroTitle({ text }: { text: string }) {
 }
 
 export function Hero() {
-  const { t, lang } = useApp()
+  const { lang } = useApp()
   const root = useRef<HTMLDivElement>(null)
 
   useGSAP(
@@ -164,10 +165,12 @@ export function Hero() {
         <Peaks />
         <Header />
         <div className="hero-inner">
-          <h1 id="hero-title" className={`hero-title ${lang === 'ne' ? 'is-ne' : ''}`} key={lang}>
-            <HeroTitle text={t('heroTitle')} />
+          <h1 id="hero-title" className="hero-title stack" key={lang}>
+            <Both k="heroTitle" render={(text, _l, active) => <HeroTitle text={text} ghost={!active} />} />
           </h1>
-          <p className="hero-sub">{t('heroSub')}</p>
+          <p className="hero-sub stack">
+            <Both k="heroSub" />
+          </p>
           <SearchPill />
           <MobileRegistryLink />
         </div>

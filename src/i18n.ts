@@ -18,6 +18,7 @@ const dict = {
   registryShort: { en: 'official websites', ne: 'आधिकारिक वेबसाइट' },
   browseFullRegistry: { en: 'Browse the full registry', ne: 'पूरा दर्ता हेर्नुहोस्' },
   showInRegistry: { en: 'Show in registry', ne: 'दर्तामा हेर्नुहोस्' },
+  mapOffices: { en: 'Offices on the map', ne: 'नक्सामा कार्यालयहरू' },
   heroTitle: { en: 'Every office, One registry', ne: 'हरेक कार्यालय, एउटै रजिस्ट्री' },
   heroSub: { en: 'Every official government website, one search away.', ne: 'सबै सरकारी वेबसाइट, एउटै खोजमा।' },
   searchLabel: { en: 'Search government portals', ne: 'सरकारी पोर्टल खोज्नुहोस्' },
