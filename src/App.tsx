@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, LazyMotion, MotionConfig } from 'motion/react'
 import * as m from 'motion/react-m'
 import gsap from 'gsap'
@@ -6,12 +6,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { AppProvider, useApp } from './state'
 import { RouterProvider, useRouter, type Route } from './lib/router'
-import { Banner } from './components/Banner'
 import { Hero } from './components/Hero'
 import { PageHero } from './components/PageHero'
-import { QuickStrip } from './components/QuickStrip'
-import { Featured } from './components/Featured'
-import { RegistryTeaser } from './components/RegistryTeaser'
+import { PassportFeature } from './components/Featured'
+import { MatchDemo } from './components/MatchDemo'
 import { Directory } from './components/Directory'
 import { About } from './components/About'
 import { Footer } from './components/Footer'
@@ -23,6 +21,25 @@ import { EASE_OUT } from './lib/motion'
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 const loadFeatures = () => import('./lib/motionFeatures').then((mod) => mod.default)
+
+function RegistryPage() {
+  const { t } = useApp()
+  const [filter, setFilter] = useState('')
+
+  useEffect(() => {
+    const clearForDeepLink = () => window.location.hash.startsWith('#portal-') && setFilter('')
+    window.addEventListener('hashchange', clearForDeepLink)
+    return () => window.removeEventListener('hashchange', clearForDeepLink)
+  }, [])
+
+  return (
+    <>
+      <PageHero title={t('registry')} sub={t('registryPageSub')} filter={{ value: filter, onChange: setFilter }} />
+      <PassportFeature />
+      <Directory filter={filter} />
+    </>
+  )
+}
 
 function RouteView({ route }: { route: Route }) {
   const { t } = useApp()
@@ -53,17 +70,10 @@ function RouteView({ route }: { route: Route }) {
       {route === '/' && (
         <>
           <Hero />
-          <QuickStrip />
-          <Featured />
-          <RegistryTeaser />
+          <MatchDemo />
         </>
       )}
-      {route === '/registry' && (
-        <>
-          <PageHero title={t('registry')} sub={t('registryPageSub')} />
-          <Directory standalone />
-        </>
-      )}
+      {route === '/registry' && <RegistryPage />}
       {route === '/method' && (
         <>
           <PageHero title={t('howTitle')} sub={t('howPageSub')} />
@@ -90,7 +100,6 @@ function Page() {
   return (
     <>
       <a className="skip-link" href="#main">{t('skip')}</a>
-      <Banner />
       <main id="main" tabIndex={-1}>
         <AnimatePresence mode="wait" initial={false} onExitComplete={settle}>
           <m.div
