@@ -1,7 +1,8 @@
-import { Header } from './Header'
+import { Header, MobileRegistryLink } from './Header'
+import { SearchPill, type LiveFilter } from './SearchPill'
 
-/** The sky panel of an inner page: the site header over a centred page title. */
-export function PageHero({ title, sub }: { title: string; sub: string }) {
+/** The sky panel of an inner page: the site header, a centred page title and the shared search. */
+export function PageHero({ title, sub, filter }: { title: string; sub: string; filter?: LiveFilter }) {
   return (
     <div className="hero-wrap">
       <section className="hero-panel page-panel" aria-labelledby="page-title">
@@ -11,6 +12,8 @@ export function PageHero({ title, sub }: { title: string; sub: string }) {
             {title}
           </h1>
           <p className="section-sub">{sub}</p>
+          <SearchPill filter={filter} />
+          <MobileRegistryLink />
         </div>
       </section>
     </div>

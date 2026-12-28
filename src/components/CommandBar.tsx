@@ -5,11 +5,12 @@ import { useApp } from '../state'
 import { useFocusTrap } from '../lib/useFocusTrap'
 import { highlightRanges, search } from '../lib/fuzzy'
 import { hostOf, portalById, type Portal } from '../data/portals'
-import { tasks } from '../data/tasks'
+import { quickPortalIds } from '../data/tasks'
 import { categoryLabel, num } from '../i18n'
 import { useModKey } from '../lib/platform'
 import { Icon } from './Icons'
 import { spring } from '../lib/motion'
+import { useRouter } from '../lib/router'
 
 function Highlight({ text, query }: { text: string; query: string }) {
   const ranges = highlightRanges(text, query)
@@ -32,6 +33,7 @@ export function CommandBar() {
 
 function Palette({ onClose }: { onClose: () => void }) {
   const { t, lang, index, paletteSeed, bookmarks, toggleBookmark, copyUrl } = useApp()
+  const { navigate } = useRouter()
   const modKey = useModKey()
   const [query, setQuery] = useState(paletteSeed)
   const [active, setActive] = useState(0)
@@ -55,7 +57,7 @@ function Palette({ onClose }: { onClose: () => void }) {
 
   const items: Portal[] = useMemo(() => {
     if (!query.trim()) {
-      const fromTasks = tasks.map((x) => portalById.get(x.portalId)!)
+      const fromTasks = quickPortalIds.map((id) => portalById.get(id)!)
       const marked = [...bookmarks].map((id) => portalById.get(id)).filter((p): p is Portal => !!p && !fromTasks.includes(p))
       return [...marked, ...fromTasks]
     }
@@ -69,6 +71,11 @@ function Palette({ onClose }: { onClose: () => void }) {
   const openPortal = (p: Portal) => {
     window.open(p.url, '_blank', 'noopener,noreferrer')
     onClose()
+  }
+
+  const showInRegistry = (p: Portal) => {
+    onClose()
+    navigate(`/registry#portal-${p.id}`)
   }
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -85,7 +92,8 @@ function Palette({ onClose }: { onClose: () => void }) {
       e.preventDefault()
       const p = items[active]
       if (!p) return
-      if (e.shiftKey) copyUrl(p)
+      if (e.metaKey || e.ctrlKey) showInRegistry(p)
+      else if (e.shiftKey) copyUrl(p)
       else if (e.altKey) toggleBookmark(p)
       else openPortal(p)
     }
@@ -127,6 +135,7 @@ function Palette({ onClose }: { onClose: () => void }) {
             aria-autocomplete="list"
             aria-activedescendant={items.length ? optionId(active) : undefined}
             aria-label={t('paletteLabel')}
+            aria-keyshortcuts="Enter Shift+Enter Control+Enter Meta+Enter Alt+Enter"
             placeholder={t('palettePlaceholder')}
             value={query}
             onChange={(e) => {
@@ -179,6 +188,19 @@ function Palette({ onClose }: { onClose: () => void }) {
                     </span>
                     <span className="palette-cat">{categoryLabel[p.category].short[lang]}</span>
                     {bookmarks.has(p.id) && <Icon name="bookmark" size={16} className="palette-bm" aria-label={t('bookmarked')} />}
+                    <button
+                      type="button"
+                      className="palette-show"
+                      tabIndex={-1}
+                      aria-hidden="true"
+                      title={t('showInRegistry')}
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        showInRegistry(p)
+                      }}
+                    >
+                      <Icon name="list" size={17} />
+                    </button>
                     <Icon name="arrowUpRight" size={18} className="palette-go" />
                   </li>
                 )
@@ -191,6 +213,7 @@ function Palette({ onClose }: { onClose: () => void }) {
           <span><kbd>↑</kbd><kbd>↓</kbd> {t('navSearch')}</span>
           <span><kbd>↵</kbd> {t('open')}</span>
           <span><kbd>⇧ ↵</kbd> {t('copyShort')}</span>
+          <span><kbd>{modKey} ↵</kbd> {t('showInRegistry')}</span>
           <span><kbd>{modKey === '⌘' ? '⌥' : 'Alt'} ↵</kbd> {t('bookmark')}</span>
           <span className="palette-foot-end"><kbd>Esc</kbd> {t('closeShort')}</span>
         </div>
