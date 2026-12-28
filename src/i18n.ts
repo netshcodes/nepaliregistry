@@ -78,7 +78,7 @@ const dict = {
   language: { en: 'Language', ne: 'भाषा' },
   switchLang: { en: 'Switch to Nepali', ne: 'अंग्रेजीमा बदल्नुहोस्' },
   navDirectory: { en: 'Registry', ne: 'दर्ता' },
-  navHow: { en: 'Method', ne: 'विधि' },
+  navHow: { en: 'How It Works', ne: 'कसरी काम गर्छ' },
   navSearch: { en: 'Search', ne: 'खोज' },
   featPassportBadge: { en: 'Online', ne: 'अनलाइन' },
   featPassportTitle: { en: 'Renew your passport.\nStart online.', ne: 'राहदानी नवीकरण।\nअनलाइनबाट सुरु।' },
@@ -124,6 +124,8 @@ const dict = {
   servicesHeading: { en: 'Services', ne: 'सेवाहरू' },
   officesHeading: { en: 'Offices', ne: 'कार्यालयहरू' },
   handledBy: { en: 'Handled by', ne: 'जिम्मेवार कार्यालय:' },
+  chooseCategory: { en: 'Choose a category', ne: 'वर्ग छान्नुहोस्' },
+  categories: { en: 'Categories', ne: 'वर्गहरू' },
 } as const
 
 export type Key = keyof typeof dict

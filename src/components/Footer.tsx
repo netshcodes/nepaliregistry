@@ -67,6 +67,10 @@ export function Footer() {
         <a href="https://github.com/netshcodes/nepaliregistry" target="_blank" rel="noopener noreferrer">
           <Icon name="github" size={15} /> {t('source')}
         </a>
+        <a href="https://x.com/netshcodes" target="_blank" rel="noopener noreferrer">
+          @netshcodes
+          <span className="sr-only">{lang === 'ne' ? ', X मा netsh, नयाँ ट्याबमा खुल्छ' : ', netsh on X, opens in a new tab'}</span>
+        </a>
         <span className="foot-status">
           <span className="dot" aria-hidden="true" /> {num(live, lang)} {t('footStatus')} · {num(portals.length - live, lang)} {t('footDns')}
         </span>

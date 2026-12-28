@@ -2041,6 +2041,81 @@ h1.stack,
   display: none;
 }
 
+.tab-picker {
+  display: none;
+}
+
+.tab-sheet-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.tab-sheet-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+}
+
+.tab-sheet {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: min(78svh, 560px);
+  overflow: auto;
+  padding: 8px 12px calc(16px + env(safe-area-inset-bottom));
+  border-radius: 24px 24px 0 0;
+  background: var(--bg);
+  box-shadow: 0 -12px 40px rgb(0 12 31 / 0.18);
+}
+
+.tab-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 8px 4px;
+}
+
+.tab-sheet-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.tab-sheet-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tab-sheet-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  text-align: start;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.tab-sheet-option span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tab-sheet-option.on {
+  background: var(--tint);
+  font-weight: 600;
+}
+
 .dir-controls {
   display: flex;
   flex-direction: column;
@@ -3014,6 +3089,26 @@ h1.stack,
     height: 180px;
   }
 
+  /* Phones: the negative margin pulled the passport over the form link. Keep it in flow under the copy. */
+  @media (max-width: 430px) {
+    .feat-card {
+      padding: 28px 20px 20px;
+    }
+
+    .feat-actions {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .passport-art {
+      align-self: center;
+      margin: 4px 0 0;
+      width: 128px;
+      height: 152px;
+    }
+  }
+
 
   .about-row,
   .about-row.reverse {
@@ -3034,6 +3129,45 @@ h1.stack,
     flex-wrap: nowrap;
     justify-content: flex-start;
     border-radius: 22px;
+  }
+
+  @media (max-width: 639px) {
+    .tabs {
+      display: none;
+    }
+
+    .tab-picker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      align-self: stretch;
+      width: 100%;
+      min-height: 64px;
+      padding: 8px 16px;
+      border-radius: 18px;
+      background: var(--tint);
+      color: var(--ink);
+      text-align: start;
+    }
+
+    .tab-picker[hidden] {
+      display: none;
+    }
+
+    .tab-picker-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .tab-picker-chevron {
+      flex: none;
+      transform: rotate(90deg);
+    }
   }
 
   .foot-row {

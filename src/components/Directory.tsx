@@ -1,4 +1,4 @@
-import { memo, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import { useApp } from '../state'
@@ -9,6 +9,7 @@ import { Icon } from './Icons'
 import { search, searchServices } from '../lib/fuzzy'
 import { EASE_OUT, spring } from '../lib/motion'
 import { Both } from './Both'
+import { useFocusTrap } from '../lib/useFocusTrap'
 
 type Tab = Category | 'bookmarked'
 const TABS: Tab[] = ['ministry', 'service', 'constitutional', 'province', 'bookmarked']
@@ -39,7 +40,11 @@ export function Directory() {
   const [tab, setTab] = useState<Tab>('ministry')
   const [query, setQuery] = useState('')
   const [flash, setFlash] = useState<string | null>(null)
+  const [pickerOpen, setPickerOpen] = useState(false)
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
+  const sheetRef = useRef<HTMLDivElement>(null)
+  const closePicker = useCallback(() => setPickerOpen(false), [])
+  useFocusTrap(sheetRef, pickerOpen, closePicker)
   const gridRef = useRef<HTMLUListElement>(null)
   const searchId = useId()
 
@@ -110,6 +115,17 @@ export function Directory() {
   const tabLabel = (x: Tab) => (x === 'bookmarked' ? t('bookmarked') : categoryLabel[x][lang])
   const tabLabelEn = (x: Tab) => (x === 'bookmarked' ? translate('en')('bookmarked') : categoryLabel[x].en)
 
+  useEffect(() => {
+    if (!pickerOpen) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const selected = sheetRef.current?.querySelector<HTMLElement>('[aria-pressed="true"]')
+    selected?.focus()
+    return () => {
+      document.body.style.overflow = prev
+    }
+  }, [pickerOpen])
+
   const onTabKey = (e: React.KeyboardEvent, i: number) => {
     let next = -1
     if (e.key === 'ArrowRight') next = (i + 1) % TABS.length
@@ -148,7 +164,10 @@ export function Directory() {
             autoCorrect="off"
             spellCheck={false}
             enterKeyHint="search"
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              if (e.target.value.trim()) setPickerOpen(false)
+            }}
             onKeyDown={(e) => e.key === 'Escape' && query && (e.preventDefault(), setQuery(''))}
           />
           {searching && (
@@ -158,6 +177,23 @@ export function Directory() {
             </button>
           )}
         </div>
+        <button
+          type="button"
+          className="tab-picker"
+          hidden={searching}
+          aria-haspopup="dialog"
+          aria-expanded={pickerOpen}
+          aria-controls={pickerOpen ? 'tab-sheet' : undefined}
+          onClick={() => setPickerOpen(true)}
+        >
+          <span className="tab-picker-label">
+            {tab === 'bookmarked' && <Icon name="bookmark" size={16} />}
+            <span>{tabLabel(tab)}</span>
+            <span className="tab-count">{num(counts[tab], lang)}</span>
+          </span>
+          <span className="sr-only">{t('chooseCategory')}</span>
+          <Icon name="arrowRight" size={16} className="tab-picker-chevron" />
+        </button>
         <div className="tabs" role="tablist" aria-label={t('navDirectory')} hidden={searching}>
           {TABS.map((x, i) => {
             const selected = tab === x
@@ -200,6 +236,48 @@ export function Directory() {
           })}
         </div>
       </div>
+
+      {pickerOpen && (
+        <div className="tab-sheet-layer">
+          <div className="tab-sheet-scrim" onClick={closePicker} />
+          <div
+            ref={sheetRef}
+            id="tab-sheet"
+            className="tab-sheet"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="tab-sheet-title"
+          >
+            <div className="tab-sheet-head">
+              <h2 id="tab-sheet-title">{t('categories')}</h2>
+              <button type="button" className="icon-btn" onClick={closePicker} aria-label={t('close')}>
+                <Icon name="close" size={18} />
+              </button>
+            </div>
+            <ul className="tab-sheet-list">
+              {TABS.map((x) => (
+                <li key={x}>
+                  <button
+                    type="button"
+                    className={tab === x ? 'tab-sheet-option on' : 'tab-sheet-option'}
+                    aria-pressed={tab === x}
+                    onClick={() => {
+                      setTab(x)
+                      setPickerOpen(false)
+                    }}
+                  >
+                    <span>
+                      {x === 'bookmarked' && <Icon name="bookmark" size={16} />}
+                      {tabLabel(x)}
+                    </span>
+                    <span className="tab-count">{num(counts[x], lang)}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
 
       <div
         id="dir-panel"
