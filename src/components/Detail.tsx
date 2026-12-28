@@ -87,7 +87,7 @@ function Verification({ portal, ofOffice }: { portal: Portal; ofOffice: boolean 
   const dateText = date ? formatCheckDate(date, lang) : null
   const method =
     check.status === 'http'
-      ? { en: 'HTTP', ne: 'HTTP' }
+      ? { en: 'HTTP verified', ne: 'HTTP प्रमाणित' }
       : check.status === 'dns'
         ? { en: 'DNS plus archive', ne: 'DNS र सङ्ग्रह' }
         : { en: 'Not reachable', ne: 'पहुँच भएन' }
@@ -117,31 +117,33 @@ function Verification({ portal, ofOffice }: { portal: Portal; ofOffice: boolean 
       <h2 id="detail-verified">
         <Pair en="Last verified" ne="पछिल्लो पटक प्रमाणित" />
       </h2>
-      {date ? (
-        <p className="detail-verified-date">
-          <time dateTime={date}>
-            <Pair en={formatCheckDate(date, 'en')} ne={formatCheckDate(date, 'ne')} />
-          </time>
+      <article className="card verify-card" tabIndex={0}>
+        {date ? (
+          <p className="detail-verified-date">
+            <time dateTime={date}>
+              <Pair en={formatCheckDate(date, 'en')} ne={formatCheckDate(date, 'ne')} />
+            </time>
+          </p>
+        ) : (
+          <p className="detail-verified-date">
+            <Pair en="Date not recorded" ne="मिति अभिलेख छैन" />
+          </p>
+        )}
+        <p className="verify-result">
+          <Pair en={method.en} ne={method.ne} />
         </p>
-      ) : (
-        <p className="detail-verified-date">
-          <Pair en="Date not recorded" ne="मिति अभिलेख छैन" />
+        <p className="card-desc">
+          <Pair en={explain.en} ne={explain.ne} />
         </p>
-      )}
-      <p className="detail-method">
-        <Pair en={method.en} ne={method.ne} />
-      </p>
-      <p className="detail-explain">
-        <Pair en={explain.en} ne={explain.ne} />
-      </p>
-      {ofOffice && (
-        <p className="detail-note">
-          <Pair
-            en={`This check is of ${portal.nameEn}, the office that runs the service.`}
-            ne={`यो जाँच सेवा सञ्चालन गर्ने कार्यालय ${portal.nameNe} को हो।`}
-          />
-        </p>
-      )}
+        {ofOffice && (
+          <p className="detail-note">
+            <Pair
+              en={`This check is of ${portal.nameEn}, the office that runs the service.`}
+              ne={`यो जाँच सेवा सञ्चालन गर्ने कार्यालय ${portal.nameNe} को हो।`}
+            />
+          </p>
+        )}
+      </article>
     </section>
   )
 }
@@ -178,10 +180,11 @@ const FACTS: { field: keyof PageFacts; id: string; en: string; ne: string }[] = 
 function Facts({ slug, nested = false, scopeEn, scopeNe }: { slug: string; nested?: boolean; scopeEn?: string; scopeNe?: string }) {
   const { lang } = useApp()
   const Heading = nested ? 'h3' : 'h2'
+  const shown = FACTS.map((f) => ({ ...f, items: publishedFacts(slug, f.field) })).filter((f) => f.items.length)
+  if (!shown.length) return null
   return (
     <>
-      {FACTS.map((f) => {
-        const items = publishedFacts(slug, f.field)
+      {shown.map((f) => {
         const id = nested ? `${slug}-${f.id}` : f.id
         const scope = lang === 'ne' ? scopeNe : scopeEn
         return (
@@ -194,13 +197,7 @@ function Facts({ slug, nested = false, scopeEn, scopeNe }: { slug: string; neste
             <Heading id={id}>
               <Pair en={f.en} ne={f.ne} />
             </Heading>
-            {items.length ? (
-              <FactList items={items} />
-            ) : (
-              <p className="detail-unpublished">
-                <Pair en="Not published" ne="प्रकाशित छैन" />
-              </p>
-            )}
+            <FactList items={f.items} />
           </section>
         )
       })}
@@ -208,14 +205,66 @@ function Facts({ slug, nested = false, scopeEn, scopeNe }: { slug: string; neste
   )
 }
 
-function ServiceLink({ href, nameEn, nameNe }: { href: string; nameEn: string; nameNe: string }) {
-  const { t } = useApp()
+function CardFacts({ slug }: { slug: string }) {
+  const shown = FACTS.map((f) => ({ ...f, items: publishedFacts(slug, f.field) })).filter((f) => f.items.length)
+  if (!shown.length) return null
   return (
-    <a className="detail-service-name" href={href} target="_blank" rel="noopener noreferrer">
-      <Pair en={nameEn} ne={nameNe} />
-      <span className="sr-only"> ({t('opensNewTab')})</span>
-      <Icon name="external" size={15} />
-    </a>
+    <div className="card-facts">
+      {shown.map((f) => (
+        <section key={f.field} className="card-fact">
+          <h4>
+            <Pair en={f.en} ne={f.ne} />
+          </h4>
+          <FactList items={f.items} />
+        </section>
+      ))}
+    </div>
+  )
+}
+
+function ServiceCard({
+  id,
+  href,
+  factSlug,
+  nameEn,
+  nameNe,
+  descEn,
+  descNe,
+}: {
+  id: string
+  href: string
+  factSlug: string
+  nameEn: string
+  nameNe: string
+  descEn: string
+  descNe: string
+}) {
+  const { t } = useApp()
+  const descId = `${id}-desc`
+  return (
+    <li className="card" id={id}>
+      <h3 className="card-name">
+        <a className="card-link" href={href} target="_blank" rel="noopener noreferrer" aria-describedby={descId}>
+          <Pair en={nameEn} ne={nameNe} />
+          <span className="sr-only"> ({t('opensNewTab')})</span>
+        </a>
+      </h3>
+      <p className="card-alt">
+        <AltName en={nameEn} ne={nameNe} />
+      </p>
+      <p className="card-desc" id={descId}>
+        <Pair en={descEn} ne={descNe} />
+      </p>
+      <CardFacts slug={factSlug} />
+      <div className="card-foot">
+        <span className="card-host" lang="en">
+          {hostOf(href)}
+        </span>
+        <span className="icon-btn" aria-hidden="true">
+          <Icon name="external" size={17} />
+        </span>
+      </div>
+    </li>
   )
 }
 
@@ -223,28 +272,28 @@ function ServiceRows({ list, sites }: { list: Service[]; sites: Portal[] }) {
   return (
     <ul className="detail-services">
       {list.map((s) => (
-        <li key={s.id} id={`service-${s.slug}`}>
-          <ServiceLink href={s.url} nameEn={s.nameEn} nameNe={s.nameNe} />
-          <p className="detail-service-desc">
-            <Pair en={s.descEn} ne={s.descNe} />
-          </p>
-          <span className="detail-host" lang="en">
-            {hostOf(s.url)}
-          </span>
-          <Facts slug={s.slug} nested scopeEn={s.nameEn} scopeNe={s.nameNe} />
-        </li>
+        <ServiceCard
+          key={s.id}
+          id={`service-${s.slug}`}
+          href={s.url}
+          factSlug={s.slug}
+          nameEn={s.nameEn}
+          nameNe={s.nameNe}
+          descEn={s.descEn}
+          descNe={s.descNe}
+        />
       ))}
       {sites.map((site) => (
-        <li key={site.id} id={`portal-${site.id}`}>
-          <ServiceLink href={site.url} nameEn={site.nameEn} nameNe={site.nameNe} />
-          <p className="detail-service-desc">
-            <Pair en={site.descEn} ne={site.descNe} />
-          </p>
-          <span className="detail-host" lang="en">
-            {hostOf(site.url)}
-          </span>
-          <Facts slug={site.id} nested scopeEn={site.nameEn} scopeNe={site.nameNe} />
-        </li>
+        <ServiceCard
+          key={site.id}
+          id={`portal-${site.id}`}
+          href={site.url}
+          factSlug={site.id}
+          nameEn={site.nameEn}
+          nameNe={site.nameNe}
+          descEn={site.descEn}
+          descNe={site.descNe}
+        />
       ))}
     </ul>
   )

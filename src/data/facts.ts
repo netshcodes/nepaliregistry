@@ -8,6 +8,7 @@
  * Keys are an office id, a service slug, or a subdomain portal id. Service and subdomain
  * facts are shown on the office page that lists that service.
  * The lists are empty until research records a source. Do not add a value without one.
+ * A section with no sourced fact is omitted from the office page.
  */
 export interface SourcedFact {
   valueEn: string
