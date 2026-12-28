@@ -4,12 +4,13 @@ import * as m from 'motion/react-m'
 import { useApp } from '../state'
 import { hostOf, portals, type Category, type Portal } from '../data/portals'
 import { search } from '../lib/fuzzy'
-import { categoryLabel, num } from '../i18n'
+import { categoryLabel, num, numPad } from '../i18n'
 import { Icon } from './Icons'
 import { EASE_OUT, spring } from '../lib/motion'
 
 type Tab = 'all' | Category | 'bookmarked'
 const TABS: Tab[] = ['all', 'ministry', 'service', 'constitutional', 'province', 'bookmarked']
+const entryNo = new Map(portals.map((p, i) => [p.id, i + 1]))
 
 export function Directory() {
   const { t, lang, bookmarks, index } = useApp()
@@ -64,6 +65,7 @@ export function Directory() {
   return (
     <section className="section directory" id="directory" aria-labelledby="dir-title">
       <div className="section-head" data-reveal>
+        <span className="section-num" aria-hidden="true">{numPad(2, lang)}</span>
         <h2 id="dir-title" className="display-md">{t('registry')}</h2>
         <p className="section-sub">
           <strong>{num(portals.length, lang)}</strong> {t('registrySub')}
@@ -186,13 +188,16 @@ const Card = memo(function Card({ portal: p, order }: { portal: Portal; order: n
   return (
     <m.li
       layout="position"
-      className="card"
-      initial={{ opacity: 0, y: 14, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1, transition: { ...spring.soft, delay: Math.min(order, 12) * 0.018 } }}
-      exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.14 } }}
+      className={`card cat-${p.category}`}
+      initial={{ opacity: 0, y: 14, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1, transition: { ...spring.soft, delay: (order % 4) * 0.045 } }}
+      viewport={{ once: true, margin: '0px 0px -40px 0px' }}
+      whileHover={{ y: -3, transition: spring.hover }}
+      exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.14 } }}
       transition={spring.soft}
     >
       <div className="card-top">
+        <span className="card-entry" aria-hidden="true">№ {numPad(entryNo.get(p.id)!, lang, 3)}</span>
         <span className={`badge cat-${p.category}`}>{categoryLabel[p.category].short[lang]}</span>
         <span className={`status status-${p.verified}`} title={status}>
           <span className="sr-only">{status}</span>

@@ -17,15 +17,15 @@ function PassportArt() {
         </linearGradient>
       </defs>
       <g transform="rotate(-9 110 130)">
-        <rect x="38" y="22" width="150" height="214" rx="12" fill="rgba(0,12,31,.18)" transform="translate(8 10)" />
+        <rect x="38" y="22" width="150" height="214" rx="12" fill="rgba(40,10,10,.2)" transform="translate(8 10)" />
         <rect x="38" y="22" width="150" height="214" rx="12" fill="url(#pp-cover)" />
         <rect x="46" y="30" width="134" height="198" rx="8" fill="none" stroke="url(#pp-gold)" strokeOpacity=".5" />
-        <text x="113" y="66" textAnchor="middle" fill="url(#pp-gold)" fontFamily="'Noto Serif Devanagari Variable', serif" fontSize="17" fontWeight="600">नेपाल</text>
-        <text x="113" y="84" textAnchor="middle" fill="url(#pp-gold)" fontFamily="'Instrument Sans Variable', sans-serif" fontSize="10" letterSpacing="3">NEPAL</text>
+        <text x="113" y="66" textAnchor="middle" fill="url(#pp-gold)" fontFamily="Martel, serif" fontSize="17" fontWeight="600">नेपाल</text>
+        <text x="113" y="84" textAnchor="middle" fill="url(#pp-gold)" fontFamily="'Hanken Grotesk Variable', sans-serif" fontSize="10" letterSpacing="3">NEPAL</text>
         <circle cx="113" cy="134" r="28" fill="none" stroke="url(#pp-gold)" strokeWidth="2" />
         <path d="M92 142 L104 122 L111 132 L119 116 L134 142Z" fill="url(#pp-gold)" />
-        <text x="113" y="196" textAnchor="middle" fill="url(#pp-gold)" fontFamily="'Noto Serif Devanagari Variable', serif" fontSize="15" fontWeight="600">राहदानी</text>
-        <text x="113" y="213" textAnchor="middle" fill="url(#pp-gold)" fontFamily="'Instrument Sans Variable', sans-serif" fontSize="9" letterSpacing="3">PASSPORT</text>
+        <text x="113" y="196" textAnchor="middle" fill="url(#pp-gold)" fontFamily="Martel, serif" fontSize="15" fontWeight="600">राहदानी</text>
+        <text x="113" y="213" textAnchor="middle" fill="url(#pp-gold)" fontFamily="'Hanken Grotesk Variable', sans-serif" fontSize="9" letterSpacing="3">PASSPORT</text>
         <rect x="104" y="220" width="18" height="10" rx="2" fill="none" stroke="url(#pp-gold)" strokeWidth="1.2" />
       </g>
     </svg>
@@ -57,7 +57,7 @@ export function Featured() {
   const dept = portalById.get('passport')!
   return (
     <section className="section featured" aria-label={t('navTasks')}>
-      <article className="feat-card" data-reveal>
+      <article className="feat-card feat-ink" data-reveal>
         <div className="feat-copy">
           <span className="badge">{t('featPassportBadge')}</span>
           <h2 className="feat-title">{t('featPassportTitle')}</h2>
@@ -81,7 +81,7 @@ export function Featured() {
         </div>
         <PassportArt />
       </article>
-      <article className="feat-card" data-reveal>
+      <article className="feat-card feat-ledger" data-reveal>
         <div className="feat-copy">
           <span className="badge">{t('featSearchBadge')}</span>
           <h2 className="feat-title">{t('featSearchTitle')}</h2>
