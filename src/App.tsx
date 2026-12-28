@@ -4,7 +4,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { AppProvider, useApp } from './state'
-import { Banner } from './components/Banner'
+import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { QuickStrip } from './components/QuickStrip'
 import { Featured } from './components/Featured'
@@ -13,7 +13,7 @@ import { About } from './components/About'
 import { Footer } from './components/Footer'
 import { CommandBar } from './components/CommandBar'
 import { useGlobalShortcuts } from './lib/useGlobalShortcuts'
-import { FloatingSearch, Toasts } from './components/Overlays'
+import { Toasts } from './components/Overlays'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
@@ -36,8 +36,26 @@ function Page() {
           start: 'top 88%',
           once: true,
           onEnter: (els) =>
-            gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'power4.out', stagger: 0.08, overwrite: true, clearProps: 'transform' }),
+            gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'power4.out', stagger: 0.07, overwrite: true, clearProps: 'transform' }),
         })
+
+        gsap.utils.toArray<HTMLElement>('.section-head').forEach((head) => {
+          gsap.fromTo(
+            head,
+            { '--rule-scale': 0 },
+            { '--rule-scale': 1, ease: 'none', scrollTrigger: { trigger: head, start: 'top 95%', end: 'top 60%', scrub: 0.5 } },
+          )
+        })
+
+        const drift = (target: string, from: gsap.TweenVars, to: gsap.TweenVars) =>
+          gsap.fromTo(target, from, {
+            ...to,
+            ease: 'none',
+            scrollTrigger: { trigger: target, start: 'top bottom', end: 'bottom top', scrub: 0.8 },
+          })
+        drift('.passport-art', { yPercent: 10, rotate: 2 }, { yPercent: -10, rotate: -2 })
+        drift('.chips-art', { x: 14 }, { x: -14 })
+        drift('.method-num', { yPercent: 30 }, { yPercent: -30 })
       })
       return () => mm.revert()
     },
@@ -47,7 +65,7 @@ function Page() {
   return (
     <>
       <a className="skip-link" href="#directory">{t('skip')}</a>
-      <Banner />
+      <Header />
       <main ref={main}>
         <Hero />
         <QuickStrip />
@@ -56,7 +74,6 @@ function Page() {
         <About />
       </main>
       <Footer />
-      <FloatingSearch />
       <CommandBar />
       <Toasts />
     </>
