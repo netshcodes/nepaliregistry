@@ -10,17 +10,17 @@ const EXAMPLES = ['passport', 'malpot', 'लोक सेवा', 'PAN', 'nagari
 
 const isPrintable = (e: React.KeyboardEvent) => e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey
 
-export interface LiveFilter {
-  value: string
-  onChange: (value: string) => void
-}
-
 /**
- * The centred pill search shown near the top of every page. It opens the command palette;
- * given `filter`, it is a real input that filters the page live and Enter opens the palette.
+ * The centred pill search shown near the top of every page. It is a trigger for the command
+ * palette: a click, tap, Enter or Space opens it, and a typed character opens it seeded with
+ * that character. Opening on focus alone is avoided so focus can return here on close.
  */
-export function SearchPill({ filter }: { filter?: LiveFilter }) {
-  return <div className="search-pill-wrap">{filter ? <FilterPill filter={filter} /> : <PalettePill />}</div>
+export function SearchPill() {
+  return (
+    <div className="search-pill-wrap">
+      <PalettePill />
+    </div>
+  )
 }
 
 function PalettePill() {
@@ -39,7 +39,11 @@ function PalettePill() {
       type="button"
       className="hero-search"
       aria-haspopup="dialog"
-      onClick={() => setPaletteOpen(true)}
+      onClick={(e) => {
+        // Touch browsers don't focus a tapped button; focus it so closing the palette returns here.
+        e.currentTarget.focus({ preventScroll: true })
+        setPaletteOpen(true)
+      }}
       onKeyDown={(e) => {
         if (isPrintable(e) && e.key !== ' ' && e.key !== '/') {
           e.preventDefault()
@@ -74,40 +78,5 @@ function PalettePill() {
         <Icon name="arrowRight" size={18} />
       </span>
     </button>
-  )
-}
-
-function FilterPill({ filter }: { filter: LiveFilter }) {
-  const { t, setPaletteOpen } = useApp()
-  const modKey = useModKey()
-  return (
-    <div className="hero-search is-field">
-      <Icon name="search" size={20} className="hero-search-icon" />
-      <input
-        type="search"
-        className="hero-search-input"
-        value={filter.value}
-        placeholder={t('filterPlaceholder')}
-        aria-label={t('filterLabel')}
-        aria-description={t('filterHint')}
-        enterKeyHint="search"
-        onChange={(e) => filter.onChange(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter') {
-            e.preventDefault()
-            setPaletteOpen(true, filter.value)
-          } else if (e.key === 'ArrowDown') {
-            e.preventDefault()
-            document.querySelector<HTMLElement>('#directory .card-link')?.focus()
-          }
-        }}
-      />
-      <span className="hero-search-keys" aria-hidden="true">
-        <kbd>{modKey} K</kbd>
-      </span>
-      <button type="button" className="hero-search-go" aria-label={t('searchLabel')} onClick={() => setPaletteOpen(true, filter.value)}>
-        <Icon name="arrowRight" size={18} />
-      </button>
-    </div>
   )
 }

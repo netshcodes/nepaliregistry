@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import { AnimatePresence, LazyMotion, MotionConfig } from 'motion/react'
 import * as m from 'motion/react-m'
 import gsap from 'gsap'
@@ -24,19 +24,11 @@ const loadFeatures = () => import('./lib/motionFeatures').then((mod) => mod.defa
 
 function RegistryPage() {
   const { t } = useApp()
-  const [filter, setFilter] = useState('')
-
-  useEffect(() => {
-    const clearForDeepLink = () => window.location.hash.startsWith('#portal-') && setFilter('')
-    window.addEventListener('hashchange', clearForDeepLink)
-    return () => window.removeEventListener('hashchange', clearForDeepLink)
-  }, [])
-
   return (
     <>
-      <PageHero title={t('registry')} sub={t('registryPageSub')} filter={{ value: filter, onChange: setFilter }} />
+      <PageHero title={t('registry')} sub={t('registryPageSub')} />
       <PassportFeature />
-      <Directory filter={filter} />
+      <Directory />
     </>
   )
 }

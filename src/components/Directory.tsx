@@ -3,7 +3,6 @@ import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import { useApp } from '../state'
 import { hostOf, portalById, portals, type Category, type Portal } from '../data/portals'
-import { search } from '../lib/fuzzy'
 import { categoryLabel, num } from '../i18n'
 import { Icon } from './Icons'
 import { EASE_OUT, spring } from '../lib/motion'
@@ -12,9 +11,9 @@ type Tab = Category | 'bookmarked'
 const TABS: Tab[] = ['ministry', 'service', 'constitutional', 'province', 'bookmarked']
 const PORTAL_HASH = 'portal-'
 
-/** The registry on /registry: category tabs over the cards, filtered live by the page's search pill. */
-export function Directory({ filter }: { filter: string }) {
-  const { t, lang, bookmarks, index } = useApp()
+/** The registry on /registry: category tabs over the cards; searching happens in the palette. */
+export function Directory() {
+  const { t, lang, bookmarks } = useApp()
   const [tab, setTab] = useState<Tab>('ministry')
   const [flash, setFlash] = useState<string | null>(null)
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
@@ -55,31 +54,18 @@ export function Directory({ filter }: { filter: string }) {
     }
   }, [flash])
 
-  const filtered = useMemo(() => {
-    if (!filter.trim()) return portals
-    const hits = search(index, filter, portals.length)
-    return hits.map((h) => h.portal)
-  }, [filter, index])
-
   const counts = useMemo(() => {
     const c: Record<Tab, number> = { ministry: 0, service: 0, constitutional: 0, province: 0, bookmarked: 0 }
-    for (const p of filtered) {
+    for (const p of portals) {
       c[p.category]++
       if (bookmarks.has(p.id)) c.bookmarked++
     }
     return c
-  }, [filtered, bookmarks])
-
-  // A search that misses the open tab moves to the first category it does match.
-  useEffect(() => {
-    if (!filter.trim() || counts[tab] > 0) return
-    const best = TABS.find((x) => counts[x] > 0)
-    if (best) setTab(best)
-  }, [filter, counts, tab])
+  }, [bookmarks])
 
   const visible = useMemo(
-    () => filtered.filter((p) => (tab === 'bookmarked' ? bookmarks.has(p.id) : p.category === tab)),
-    [filtered, tab, bookmarks],
+    () => portals.filter((p) => (tab === 'bookmarked' ? bookmarks.has(p.id) : p.category === tab)),
+    [tab, bookmarks],
   )
 
   const tabLabel = (x: Tab) => (x === 'bookmarked' ? t('bookmarked') : categoryLabel[x][lang])
@@ -149,7 +135,7 @@ export function Directory({ filter }: { filter: string }) {
         </p>
         {visible.length === 0 ? (
           <m.p className="dir-empty" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
-            {tab === 'bookmarked' && !filter ? t('noBookmarks') : t('noMatches')}
+            {tab === 'bookmarked' ? t('noBookmarks') : t('noMatches')}
           </m.p>
         ) : (
           <ul className="grid" ref={gridRef} role="list" onKeyDown={(e) => gridKeys(e, gridRef.current)}>
