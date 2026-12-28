@@ -35,8 +35,23 @@ const dict = {
   saved: { en: 'Bookmarked', ne: 'बुकमार्क गरियो' },
   removed: { en: 'Bookmark removed', ne: 'बुकमार्क हटाइयो' },
   copyFailed: { en: 'Couldn’t copy. Select the address instead.', ne: 'कपी भएन। ठेगाना छानेर कपी गर्नुहोस्।' },
-  liveCheck: { en: 'Responded to a live check', ne: 'प्रत्यक्ष जाँचमा प्रतिक्रिया दियो' },
-  dnsCheck: { en: 'Verified in DNS; may block visitors outside Nepal', ne: 'DNS मा प्रमाणित; नेपालबाहिरबाट अवरुद्ध हुन सक्छ' },
+  httpVerified: { en: 'HTTP verified', ne: 'HTTP प्रमाणित' },
+  httpVerifiedTip: {
+    en: 'Answered an HTTP request when we checked on 27 December 2026.',
+    ne: '२७ डिसेम्बर २०२६ को जाँचमा HTTP अनुरोधको जवाफ दियो।',
+  },
+  dnsVerified: { en: 'DNS verified', ne: 'DNS प्रमाणित' },
+  dnsVerifiedTip: {
+    en: 'Resolves in public DNS. On 27 December 2026 it did not answer from outside Nepal; many government sites block foreign connections.',
+    ne: 'सार्वजनिक DNS मा भेटिन्छ। २७ डिसेम्बर २०२६ मा नेपालबाहिरबाट जवाफ आएन; धेरै सरकारी साइटले विदेशी जडान रोक्छन्।',
+  },
+  archived: { en: 'Archived', ne: 'संग्रहित' },
+  archivedTip: {
+    en: 'The Internet Archive holds a recent snapshot of this site.',
+    ne: 'इन्टरनेट आर्काइभमा यो साइटको हालैको प्रति छ।',
+  },
+  openSite: { en: 'Open', ne: 'खोल्नुहोस्' },
+  keywords: { en: 'Also searched as', ne: 'यसरी पनि खोजिन्छ' },
   opensNewTab: { en: 'opens in a new tab', ne: 'नयाँ ट्याबमा खुल्छ' },
   paletteLabel: { en: 'Search the registry', ne: 'दर्तामा खोज्नुहोस्' },
   palettePlaceholder: { en: 'Try passport, malpot, लोक सेवा, PAN…', ne: 'राहदानी, मालपोत, loksewa, PAN… खोज्नुहोस्' },
@@ -62,8 +77,8 @@ const dict = {
   howTitle: { en: 'How it works', ne: 'कसरी काम गर्छ' },
   how1Title: { en: 'Only official addresses.', ne: 'आधिकारिक ठेगाना मात्र।' },
   how1Body: {
-    en: 'Every entry points at a government domain, checked against public DNS and the Internet Archive. Sites that answered our live check carry a green mark.',
-    ne: 'हरेक प्रविष्टि सरकारी डोमेनमा जोडिएको छ, सार्वजनिक DNS र इन्टरनेट आर्काइभमा जाँच गरिएको। प्रत्यक्ष जाँचमा प्रतिक्रिया दिने साइटमा हरियो चिन्ह छ।',
+    en: 'Every entry points at a government domain, checked against public DNS and the Internet Archive. Sites that answered our live check say “HTTP verified”; the rest say “DNS verified”.',
+    ne: 'हरेक प्रविष्टि सरकारी डोमेनमा जोडिएको छ, सार्वजनिक DNS र इन्टरनेट आर्काइभमा जाँच गरिएको। प्रत्यक्ष जाँचमा जवाफ दिने साइटमा “HTTP प्रमाणित” र बाँकीमा “DNS प्रमाणित” लेखिएको छ।',
   },
   how2Title: { en: 'Search the way you speak.', ne: 'बोलेजस्तै खोज्नुहोस्।' },
   how2Body: {

@@ -62,7 +62,7 @@ export function FloatingSearch() {
         <m.button
           type="button"
           className="float-search"
-          aria-label={`${t('searchLabel')} (${modKey} K)`}
+          aria-keyshortcuts={modKey === '⌘' ? 'Meta+K' : 'Control+K'}
           initial={{ opacity: 0, y: 24, x: '-50%', scale: 0.96 }}
           animate={{ opacity: 1, y: 0, x: '-50%', scale: 1 }}
           exit={{ opacity: 0, y: 24, x: '-50%', scale: 0.96, transition: { duration: 0.18 } }}

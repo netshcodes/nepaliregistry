@@ -1,9 +1,9 @@
-import { memo, useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import { useApp } from '../state'
 import { hostOf, portalById, portals, type Category, type Portal } from '../data/portals'
-import { categoryLabel, num } from '../i18n'
+import { categoryLabel, num, type Key } from '../i18n'
 import { Icon } from './Icons'
 import { EASE_OUT, spring } from '../lib/motion'
 
@@ -83,7 +83,7 @@ export function Directory() {
   }
 
   return (
-    <section className="section directory standalone" id="directory" aria-labelledby="page-title">
+    <section className="section directory standalone" id="directory" aria-labelledby="dir-heading">
       <div className="dir-controls">
         <div className="tabs" role="tablist" aria-label={t('navDirectory')}>
           {TABS.map((x, i) => {
@@ -129,7 +129,7 @@ export function Directory() {
       </div>
 
       <div id="dir-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
-        <h2 className="sr-only">{tabLabel(tab)}</h2>
+        <h2 className="sr-only" id="dir-heading">{tabLabel(tab)}</h2>
         <p className="sr-only" aria-live="polite">
           {num(visible.length, lang)} {t(visible.length === 1 ? 'resultCount' : 'resultsCount')}
         </p>
@@ -172,14 +172,84 @@ function gridKeys(e: React.KeyboardEvent, grid: HTMLUListElement | null) {
   }
 }
 
+type Check = 'http' | 'dns' | 'archived'
+const CHECK: Record<Check, { label: Key; tip: Key; icon: 'shield' | 'globe' | 'archive' }> = {
+  http: { label: 'httpVerified', tip: 'httpVerifiedTip', icon: 'shield' },
+  dns: { label: 'dnsVerified', tip: 'dnsVerifiedTip', icon: 'globe' },
+  archived: { label: 'archived', tip: 'archivedTip', icon: 'archive' },
+}
+
+/** A labelled verification badge; the tooltip explains exactly what was checked. */
+function CheckBadge({ kind }: { kind: Check }) {
+  const { t } = useApp()
+  const id = useId()
+  const [open, setOpen] = useState(false)
+  const ref = useRef<HTMLSpanElement>(null)
+  const openAtPress = useRef<boolean | null>(null)
+  const c = CHECK[kind]
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const onDown = (e: PointerEvent) => !ref.current?.contains(e.target as Node) && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('pointerdown', onDown)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('pointerdown', onDown)
+    }
+  }, [open])
+
+  return (
+    <span
+      ref={ref}
+      className="check"
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(true)}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
+    >
+      <button
+        type="button"
+        className={`check-btn check-${kind}`}
+        aria-describedby={id}
+        aria-expanded={open}
+        onPointerDown={() => (openAtPress.current = open)}
+        onFocus={() => setOpen(true)}
+        onBlur={() => setOpen(false)}
+        onClick={() => {
+          const was = openAtPress.current ?? open
+          openAtPress.current = null
+          setOpen(!was)
+        }}
+      >
+        <Icon name={c.icon} size={14} />
+        {t(c.label)}
+      </button>
+      <span role="tooltip" id={id} className={open ? 'tip open' : 'tip'}>
+        {t(c.tip)}
+      </span>
+    </span>
+  )
+}
+
+const tagsOf = (p: Portal) => [...new Set(p.keywords)].filter((k) => k !== p.id).slice(0, 4)
+
 const Card = memo(function Card({ portal: p, order, flash }: { portal: Portal; order: number; flash: boolean }) {
   const { t, lang, bookmarks, toggleBookmark, copyUrl } = useApp()
+  const [copied, setCopied] = useState(false)
   const marked = bookmarks.has(p.id)
   const primary = lang === 'ne' ? p.nameNe : p.nameEn
   const secondary = lang === 'ne' ? p.nameEn : p.nameNe
   const desc = lang === 'ne' ? p.descNe : p.descEn
   const host = hostOf(p.url)
-  const status = p.verified === 'http' ? t('liveCheck') : t('dnsCheck')
+  const checks: Check[] = p.verified === 'http' ? ['http'] : ['dns', 'archived']
+
+  useEffect(() => {
+    if (!copied) return
+    const id = window.setTimeout(() => setCopied(false), 1600)
+    return () => window.clearTimeout(id)
+  }, [copied])
+
+  const copy = () => copyUrl(p).then((ok) => ok && setCopied(true))
 
   return (
     <m.li
@@ -193,8 +263,10 @@ const Card = memo(function Card({ portal: p, order, flash }: { portal: Portal; o
     >
       <div className="card-top">
         <span className={`badge cat-${p.category}`}>{categoryLabel[p.category].short[lang]}</span>
-        <span className={`status status-${p.verified}`} title={status}>
-          <span className="sr-only">{status}</span>
+        <span className="card-checks">
+          {checks.map((c) => (
+            <CheckBadge key={c} kind={c} />
+          ))}
         </span>
       </div>
       <h3 className={`card-name ${lang === 'ne' ? 'ne' : ''}`}>
@@ -212,7 +284,7 @@ const Card = memo(function Card({ portal: p, order, flash }: { portal: Portal; o
               toggleBookmark(p)
             } else if (k === 'c') {
               e.preventDefault()
-              copyUrl(p)
+              copy()
             }
           }}
         >
@@ -222,17 +294,45 @@ const Card = memo(function Card({ portal: p, order, flash }: { portal: Portal; o
       </h3>
       <p className={`card-alt ${lang === 'ne' ? '' : 'ne'}`} lang={lang === 'ne' ? 'en' : 'ne'}>{secondary}</p>
       <p className="card-desc" id={`desc-${p.id}`}>{desc}</p>
+      <p className="sr-only">{t('keywords')}:</p>
+      <ul className="card-tags" lang="en">
+        {tagsOf(p).map((k) => (
+          <li key={k}>{k}</li>
+        ))}
+      </ul>
       <div className="card-foot">
-        <span className="card-host">{host}</span>
+        <span className="card-host" lang="en">{host}</span>
         <div className="card-actions">
+          <a
+            className="icon-btn"
+            href={p.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={-1}
+            aria-hidden="true"
+            title={t('openSite')}
+          >
+            <Icon name="external" size={17} />
+          </a>
           <button
             type="button"
-            className="icon-btn"
+            className={copied ? 'icon-btn copy done' : 'icon-btn copy'}
             aria-label={`${t('copyUrl')}: ${host}`}
             title={t('copyUrl')}
-            onClick={() => copyUrl(p)}
+            onClick={copy}
           >
-            <Icon name="copy" size={17} />
+            <AnimatePresence mode="popLayout" initial={false}>
+              <m.span
+                key={String(copied)}
+                className="icon-swap"
+                initial={{ scale: 0.5, opacity: 0, rotate: copied ? -20 : 0 }}
+                animate={{ scale: 1, opacity: 1, rotate: 0 }}
+                exit={{ scale: 0.5, opacity: 0 }}
+                transition={{ type: 'spring', stiffness: 600, damping: 22 }}
+              >
+                <Icon name={copied ? 'check' : 'copy'} size={17} />
+              </m.span>
+            </AnimatePresence>
           </button>
           <m.button
             type="button"

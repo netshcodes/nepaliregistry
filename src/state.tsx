@@ -58,7 +58,7 @@ interface AppState {
   setTheme: (t: ThemePref, origin?: { x: number; y: number }) => void
   bookmarks: Set<string>
   toggleBookmark: (p: Portal) => void
-  copyUrl: (p: Portal) => void
+  copyUrl: (p: Portal) => Promise<boolean>
   toasts: Toast[]
   dismissToast: (id: number) => void
   paletteOpen: boolean
@@ -171,10 +171,12 @@ export function AppProvider({ children, hydrating = false }: { children: ReactNo
         ta.remove()
         return ok
       }
-      const done = (ok: boolean) =>
+      const done = (ok: boolean) => {
         pushToast(ok ? { message: t('copied'), detail: p.url, tone: 'ok' } : { message: t('copyFailed'), tone: 'neutral' })
-      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(p.url).then(() => done(true), () => done(fallback()))
-      else done(fallback())
+        return ok
+      }
+      if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(p.url).then(() => done(true), () => done(fallback()))
+      return Promise.resolve(done(fallback()))
     },
     [pushToast, t],
   )
