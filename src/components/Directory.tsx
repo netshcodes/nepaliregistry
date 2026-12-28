@@ -15,7 +15,7 @@ import { EASE_OUT, spring } from '../lib/motion'
 import { Both } from './Both'
 import { useFocusTrap } from '../lib/useFocusTrap'
 import { Link } from '../lib/router'
-import { pageHref } from '../lib/pages'
+import { officePages, pageHref } from '../lib/pages'
 
 type Tab = Category | 'bookmarked'
 const TABS: Tab[] = ['ministry', 'service', 'constitutional', 'province', 'bookmarked']
@@ -349,6 +349,16 @@ export function Directory() {
           </ul>
         )}
       </div>
+      <details className="office-index">
+        <summary>{t('allOffices')}</summary>
+        <ul>
+          {officePages.map((office) => (
+            <li key={office.id}>
+              <Link href={pageHref(office.id)}>{lang === 'ne' ? office.nameNe : office.nameEn}</Link>
+            </li>
+          ))}
+        </ul>
+      </details>
     </section>
   )
 }

@@ -4,6 +4,7 @@ import { useSubmissions, type SubmissionsState } from './lib/submissions'
 import { buildIndex, buildServiceIndex } from './lib/fuzzy'
 import { services } from './data/services'
 import { translate, type Key, type Lang } from './i18n'
+import { langFromPath, localizedPath, logicalPath } from './lib/langPath'
 
 export type ThemePref = 'system' | 'light' | 'dark'
 
@@ -87,8 +88,25 @@ function applyTheme(pref: ThemePref) {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0b0d12' : '#ffffff')
 }
 
-export function AppProvider({ children, hydrating = false }: { children: ReactNode; hydrating?: boolean }) {
-  const [lang, setLang] = usePersisted<Lang>('nr:lang', 'en', isLang)
+function readInitialLang(hydrating: boolean, ssrLang?: Lang): Lang {
+  if (ssrLang) return ssrLang
+  if (typeof window === 'undefined') return 'en'
+  const fromUrl = langFromPath(location.pathname)
+  if (fromUrl) return fromUrl
+  if (hydrating) return document.documentElement.lang === 'ne' ? 'ne' : 'en'
+  return readStored('nr:lang', 'en', isLang)
+}
+
+export function AppProvider({
+  children,
+  hydrating = false,
+  initialLang,
+}: {
+  children: ReactNode
+  hydrating?: boolean
+  initialLang?: Lang
+}) {
+  const [lang, setLangState] = useState<Lang>(() => readInitialLang(hydrating, initialLang))
   const [theme, setThemePref] = usePersisted<ThemePref>('nr:theme', 'system', isTheme)
   const [bookmarkList, setBookmarkList] = usePersisted<string[]>('nr:bookmarks', [], isIdList, hydrating)
   const [toasts, setToasts] = useState<Toast[]>([])
@@ -104,7 +122,19 @@ export function AppProvider({ children, hydrating = false }: { children: ReactNo
 
   useEffect(() => {
     document.documentElement.lang = lang === 'ne' ? 'ne' : 'en'
+    try {
+      localStorage.setItem('nr:lang', JSON.stringify(lang))
+    } catch {
+      /* storage unavailable */
+    }
   }, [lang])
+
+  const setLang = useCallback((next: Lang) => {
+    setLangState(next)
+    document.documentElement.lang = next
+    const dest = localizedPath(logicalPath(location.pathname), next) + location.hash
+    if (`${location.pathname}${location.hash}` !== dest) history.pushState(null, '', dest)
+  }, [])
 
   useEffect(() => {
     applyTheme(theme)

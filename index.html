@@ -3,19 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- seo:start -->
     <title>Nepali Registry: every official Government of Nepal website, one search away</title>
     <link rel="canonical" href="https://nepaliregistry.com/" />
+    <link rel="alternate" hreflang="en" href="https://nepaliregistry.com/" />
+    <link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne" />
+    <link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/" />
     <meta
       name="description"
       content="A fast, bilingual (English and नेपाली) directory of official Government of Nepal websites. Search by English, Devanagari or romanised Nepali: passport, malpot, loksewa, PAN."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Nepali Registry" />
-    <meta property="og:title" content="Nepali Registry" />
-    <meta property="og:description" content="Every official Government of Nepal website, one search away." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ne_NP" />
+    <meta property="og:title" content="Nepali Registry: every official Government of Nepal website, one search away" />
+    <meta property="og:description" content="A fast, bilingual (English and नेपाली) directory of official Government of Nepal websites. Search by English, Devanagari or romanised Nepali: passport, malpot, loksewa, PAN." />
     <meta property="og:url" content="https://nepaliregistry.com/" />
-    <meta property="og:image" content="https://nepaliregistry.com/icon-512.png" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://nepaliregistry.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nepali Registry — every official Government of Nepal website, one search away" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Nepali Registry: every official Government of Nepal website, one search away" />
+    <meta name="twitter:description" content="A fast, bilingual (English and नेपाली) directory of official Government of Nepal websites. Search by English, Devanagari or romanised Nepali: passport, malpot, loksewa, PAN." />
+    <meta name="twitter:image" content="https://nepaliregistry.com/og.png" />
+    <meta name="twitter:image:alt" content="Nepali Registry — every official Government of Nepal website, one search away" />
+    <!-- seo:end -->
     <meta name="theme-color" content="#ffffff" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
@@ -27,11 +41,15 @@
         var pref = JSON.parse(localStorage.getItem('nr:theme') || '"system"')
         var dark = pref === 'dark' || (pref !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
         document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-        if (JSON.parse(localStorage.getItem('nr:lang') || '"en"') === 'ne') document.documentElement.lang = 'ne'
+        var path = location.pathname.replace(/\/+$/, '') || '/'
+        var urlNe = path === '/ne' || path.indexOf('/ne/') === 0
+        var storedNe = JSON.parse(localStorage.getItem('nr:lang') || '"en"') === 'ne'
+        document.documentElement.lang = urlNe || storedNe ? 'ne' : 'en'
       } catch (e) {}
     </script>
     <style>
-      html[lang='ne'] #root[data-prerendered] {
+      html[lang='ne'] #root[data-prerendered][data-lang='en'],
+      html[lang='en'] #root[data-prerendered][data-lang='ne'] {
         visibility: hidden;
       }
       /* A detail URL that was served the homepage fallback must not flash the homepage. */

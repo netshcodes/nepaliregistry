@@ -8,18 +8,20 @@ import './styles.css'
 import App from './App'
 import { detailSlug } from './lib/router'
 import { redirectTarget } from './lib/pages'
+import { langFromPath, localizeHref } from './lib/langPath'
 
 const container = document.getElementById('root')!
 const prerendered = container.hasAttribute('data-prerendered')
 const incoming = detailSlug(location.pathname)
 const moved = incoming ? redirectTarget(incoming) : null
-if (moved) history.replaceState(null, '', moved)
+if (moved) history.replaceState(null, '', localizeHref(moved, langFromPath(location.pathname) ?? (document.documentElement.lang === 'ne' ? 'ne' : 'en')))
 const path = location.pathname.replace(/\/+$/, '') || '/'
-// Unknown /registry/<slug> URLs fall back to the homepage HTML on this host. Hydrating that
-// markup would flash the homepage, so those visits get a fresh render of the not-found page.
+// Unknown URLs may be served the 404 document. Hydrating mismatched markup would flash the wrong page.
 const routeMatches = (container.dataset.route || '/') === path
-// The prerendered HTML is English; a visitor who chose Nepali gets a fresh client render instead.
-const canHydrate = prerendered && routeMatches && document.documentElement.lang !== 'ne'
+const pageLang = container.dataset.lang === 'ne' ? 'ne' : 'en'
+// Hydrate only when the prerendered language matches the visitor. A stored Nepali preference on an
+// English URL still gets a fresh client render, which is what the previous build did.
+const canHydrate = prerendered && routeMatches && document.documentElement.lang === pageLang
 
 if (canHydrate) {
   hydrateRoot(

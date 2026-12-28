@@ -37,7 +37,7 @@ Also run these when they apply:
 - **Layout.** Check widths from 320px up, in light and dark themes.
 - **Accessibility.** Use semantic elements, keep controls keyboard operable, and respect `prefers-reduced-motion`.
 - **Data.** Add only verified official domains. Give each fact in `src/data/facts.ts` a source URL and the date you checked it.
-- **Sitemap.** The build rewrites `public/sitemap.xml`. Commit it when a page is added or removed.
+- **Sitemap.** The build rewrites `public/sitemap.xml`, including `/ne` language URLs. Commit it when a page is added or removed.
 - **Database changes.** Add a new numbered file in `migrations/` and leave applied migrations unchanged.
 - **Secrets.** Keep local secrets in `.dev.vars`, which Git ignores. Never commit `REVIEW_SECRET` or other credentials.
 - **Commits.** Use [Conventional Commits](https://www.conventionalcommits.org/), such as `fix(search): ...` or `docs: ...`.

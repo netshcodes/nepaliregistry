@@ -2032,6 +2032,30 @@ h1.stack,
   scroll-margin-top: 12px;
 }
 
+.office-index {
+  margin-top: 28px;
+  color: var(--ink-2);
+}
+
+.office-index summary {
+  cursor: pointer;
+  width: fit-content;
+  font-weight: 550;
+}
+
+.office-index ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px 16px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.office-index a {
+  color: inherit;
+}
+
 /* The heading box hugs its text so the focus ring after "Browse the registry" frames the title. */
 #dir-heading {
   width: fit-content;

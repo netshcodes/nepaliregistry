@@ -397,8 +397,21 @@ async function api(request: Request, env: Env, db: D1Database, path: string): Pr
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    const path = new URL(request.url).pathname
-    if (path !== '/api' && !path.startsWith('/api/')) return env.ASSETS.fetch(request)
+    const url = new URL(request.url)
+    if (url.hostname === 'www.nepaliregistry.com') {
+      url.hostname = 'nepaliregistry.com'
+      return Response.redirect(url.toString(), 301)
+    }
+    const path = url.pathname
+    if (path !== '/api' && !path.startsWith('/api/')) {
+      const asset = await env.ASSETS.fetch(request)
+      if (path === '/review' || path === '/review/' || path === '/review.html') {
+        const headers = new Headers(asset.headers)
+        headers.set('x-robots-tag', 'noindex, nofollow')
+        return new Response(asset.body, { status: asset.status, statusText: asset.statusText, headers })
+      }
+      return asset
+    }
     const db = env.DB
     if (!db) {
       const known = path === '/api/submissions' || path === '/api/submissions/token' || path === '/api/review' || path.startsWith('/api/review/')

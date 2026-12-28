@@ -20,6 +20,7 @@ Nepali Registry ([nepaliregistry.com](https://nepaliregistry.com)) is an indepen
 | Route | Page |
 | --- | --- |
 | `/` | Homepage with search, the registry and the submission card |
+| `/ne`, `/ne/registry/<id>`, `/ne/method` | The same pages in Nepali |
 | `/registry/<id>` | Office page |
 | `/method` | How It Works |
 | `/review` | Private review queue for submissions |
@@ -75,7 +76,7 @@ npm run lint
 npm run eval:search
 ```
 
-The build prerenders every public page to static HTML (`src/entry-server.tsx` and `scripts/prerender.mjs`) and writes `sitemap.xml`.
+The build prerenders every public page to static HTML (`src/entry-server.tsx` and `scripts/prerender.mjs`), including Nepali URLs under `/ne`, and writes `sitemap.xml` with hreflang alternates. Each page gets its own title, description, canonical URL, Open Graph tags and JSON-LD.
 
 `npm run test:lang` checks language switching in Chrome against a running preview. Set `BASE` to change the address and `CHROME` to point at your Chrome binary.
 
