@@ -13,15 +13,7 @@ const preload = [/^instrument-sans-latin-wght-normal-.*\.woff2$/, /^newsreader-l
   .map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`)
   .join('\n    ')
 
-const cssLink = /<link rel="stylesheet" crossorigin href="\/assets\/(index-[^"]+\.css)">/
-const template = readFileSync(htmlPath, 'utf8')
-const cssFile = template.match(cssLink)?.[1]
-if (!cssFile) throw new Error('prerender: stylesheet link not found')
-const css = readFileSync(resolve(root, 'dist/assets', cssFile), 'utf8')
-
-// Inlining the stylesheet removes the only render-blocking request on first paint.
-const html = template
-  .replace(cssLink, () => `<style>${css}</style>`)
+const html = readFileSync(htmlPath, 'utf8')
   .replace('</title>', `</title>\n    ${preload}`)
   .replace('<div id="root"></div>', `<div id="root" data-prerendered>${render()}</div>`)
 

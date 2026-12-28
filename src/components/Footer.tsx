@@ -5,29 +5,16 @@ import { useApp } from '../state'
 import { portals } from '../data/portals'
 import { num } from '../i18n'
 import { Icon } from './Icons'
-import { DhakaBand } from './Dhaka'
 
 const WORD = 'NepaliRegistry'
 
-/** A sprig of laliguras, the rhododendron that is Nepal's national flower. */
-function Laliguras({ flip = false }: { flip?: boolean }) {
+function Laurel({ flip = false }: { flip?: boolean }) {
   return (
-    <svg className="laliguras" width="30" height="64" viewBox="0 0 30 64" aria-hidden="true" focusable="false" style={flip ? { transform: 'scaleX(-1)' } : undefined}>
-      <path d="M21 62 C14 48 12 32 15 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-      {[
-        [17, 52, -30],
-        [12, 44, 32],
-        [16, 36, -34],
-        [11, 29, 36],
-      ].map(([x, y, r]) => (
-        <ellipse key={y} cx={x} cy={y} rx="6.5" ry="3" transform={`rotate(${r} ${x} ${y})`} fill="currentColor" />
+    <svg width="26" height="64" viewBox="0 0 26 64" aria-hidden="true" focusable="false" style={flip ? { transform: 'scaleX(-1)' } : undefined}>
+      <path d="M20 4 C6 18 6 44 20 60" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      {[10, 18, 26, 34, 42, 50].map((y, i) => (
+        <ellipse key={y} cx={i < 3 ? 11 - i * 0.6 : 10 + (i - 3) * 0.8} cy={y} rx="6" ry="2.6" transform={`rotate(-38 ${10} ${y})`} fill="currentColor" />
       ))}
-      <g className="petals">
-        {[0, 72, 144, 216, 288].map((a) => (
-          <ellipse key={a} cx="15" cy="7.5" rx="3.4" ry="4.6" transform={`rotate(${a} 15 12)`} />
-        ))}
-        <circle cx="15" cy="12" r="1.8" className="pistil" />
-      </g>
     </svg>
   )
 }
@@ -63,13 +50,12 @@ export function Footer() {
           <span className="ch" key={i} aria-hidden="true">{c}</span>
         ))}
       </p>
-      <DhakaBand className="foot-trim" />
       <div className="foot-row">
         <p className="foot-left">{t('footLeft')}</p>
         <div className="foot-center">
-          <Laliguras />
+          <Laurel />
           <p>{t('footCenter')}</p>
-          <Laliguras flip />
+          <Laurel flip />
         </div>
         <p className="foot-right">{t('footRight')}</p>
       </div>

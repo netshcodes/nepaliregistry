@@ -110,11 +110,10 @@ function Palette({ onClose }: { onClose: () => void }) {
         aria-modal="true"
         aria-label={t('paletteLabel')}
         className="palette"
-        initial={{ opacity: 0, scale: 0.975, y: -10 }}
+        initial={{ opacity: 0, scale: 0.96, y: -12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.985, y: -4, transition: { duration: 0.12, ease: [0.4, 0, 1, 1] } }}
+        exit={{ opacity: 0, scale: 0.98, y: -6, transition: { duration: 0.14 } }}
         transition={spring.panel}
-        style={{ transformOrigin: '50% 0%' }}
       >
         <div className="palette-input-row">
           <Icon name="search" size={20} />
@@ -157,12 +156,8 @@ function Palette({ onClose }: { onClose: () => void }) {
                 const primary = lang === 'ne' ? p.nameNe : p.nameEn
                 const secondary = lang === 'ne' ? p.nameEn : p.nameNe
                 return (
-                  <m.li
+                  <li
                     key={p.id}
-                    layout="position"
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0, transition: { ...spring.soft, delay: Math.min(i, 8) * 0.022 } }}
-                    transition={spring.soft}
                     id={optionId(i)}
                     data-index={i}
                     role="option"
@@ -185,7 +180,7 @@ function Palette({ onClose }: { onClose: () => void }) {
                     <span className="palette-cat">{categoryLabel[p.category].short[lang]}</span>
                     {bookmarks.has(p.id) && <Icon name="bookmark" size={16} className="palette-bm" aria-label={t('bookmarked')} />}
                     <Icon name="arrowUpRight" size={18} className="palette-go" />
-                  </m.li>
+                  </li>
                 )
               })}
             </ul>
