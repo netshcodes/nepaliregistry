@@ -19,7 +19,7 @@ export function QuickStrip() {
           const label = lang === 'ne' ? task.ne : task.en
           const alt = lang === 'ne' ? task.en : task.ne
           return (
-            <li key={task.id}>
+            <li key={task.id} data-reveal>
               <m.a
                 className="task"
                 href={p.url}

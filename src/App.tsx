@@ -36,8 +36,20 @@ function Page() {
           start: 'top 88%',
           once: true,
           onEnter: (els) =>
-            gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'power4.out', stagger: 0.08, overwrite: true, clearProps: 'transform' }),
+            gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'power4.out', stagger: 0.07, overwrite: true, clearProps: 'transform' }),
         })
+
+        const drift = (target: gsap.DOMTarget, from: gsap.TweenVars, to: gsap.TweenVars) =>
+          gsap.fromTo(target, from, {
+            ...to,
+            ease: 'none',
+            scrollTrigger: { trigger: target as Element, start: 'top bottom', end: 'bottom top', scrub: 0.8 },
+          })
+        drift('.passport-art', { yPercent: 10, rotate: 2 }, { yPercent: -10, rotate: -2 })
+        drift('.chips-art', { x: 14 }, { x: -14 })
+        gsap.utils.toArray<HTMLElement>('.about-art > *').forEach((el, i) =>
+          drift(el, { y: 14 + (i % 3) * 4 }, { y: -14 - (i % 3) * 4 }),
+        )
       })
       return () => mm.revert()
     },

@@ -187,9 +187,11 @@ const Card = memo(function Card({ portal: p, order }: { portal: Portal; order: n
     <m.li
       layout="position"
       className="card"
-      initial={{ opacity: 0, y: 14, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1, transition: { ...spring.soft, delay: Math.min(order, 12) * 0.018 } }}
-      exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.14 } }}
+      initial={{ opacity: 0, y: 14, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1, transition: { ...spring.soft, delay: (order % 4) * 0.045 } }}
+      viewport={{ once: true, margin: '0px 0px -40px 0px' }}
+      whileHover={{ y: -3, transition: spring.hover }}
+      exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.14 } }}
       transition={spring.soft}
     >
       <div className="card-top">
