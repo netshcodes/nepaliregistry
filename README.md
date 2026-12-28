@@ -1,46 +1,98 @@
 # Nepali Registry
 
-A fast, bilingual (English / नेपाली) directory of official Government of Nepal websites. Search in English, Devanagari, or romanized Nepali (`malpot`, `nagarikta`, `loksewa`) and jump straight to the right `.gov.np` portal.
+A fast, bilingual (English / नेपाली) directory of official Government of Nepal websites. Search in English, Devanagari, or romanized Nepali (`malpot`, `nagarikta`, `loksewa`) and go straight to the right `.gov.np` portal.
 
 Nepali Registry ([nepaliregistry.com](https://nepaliregistry.com)) is an independent project. It is not affiliated with the Government of Nepal.
 
 ## Features
 
-- **Command bar search.** Press `/` or `Ctrl/⌘ K`. Fuzzy matching folds romanization variants (`chh`/`ch`, `sh`/`s`, aspirates, `v`/`w`) and Devanagari vowel forms, and tolerates typos.
-- **"I need to…" strip.** One-tap shortcuts for passports, PAN/tax, driving licences, Lok Sewa, land records, and visas.
-- **Directory.** Filter tabs with live counts (Ministries, Departments & agencies, Constitutional & Judicial Bodies, Provincial Governments, Bookmarked), plus an inline filter and arrow-key grid navigation.
+- **Search in three scripts.** The registry search box and the command bar (`/` or `Ctrl/⌘ K`) combine fuzzy keyword matching with an office classifier, so both short keywords and full questions find the right office.
+- **Directory.** Category tabs with live counts (Ministries, Departments & agencies, Constitutional & Judicial Bodies, Provincial Governments, Bookmarked), a category sheet on small screens, and arrow-key grid navigation.
+- **Office pages.** Each office has a page at `/registry/<id>` with its online services, related subdomain sites, and the date it was last verified.
+- **Online services.** Services link straight to their application pages. Search shows them separately from offices, and service cards carry illustrations and sourced facts such as required documents, fees and processing time.
+- **Link submissions.** Visitors can suggest a missing `.gov.np` link. Suggestions stay private until they are reviewed and approved.
 - **Bookmarks and copy.** Bookmarks persist in `localStorage`, and toasts confirm copy and bookmark actions.
 - **Light and dark themes.** Follows the system setting by default, with a manual toggle.
 - **Accessible.** Full keyboard support, focus trapping in dialogs, visible focus rings, and `prefers-reduced-motion` support.
 
+## Pages
+
+| Route | Page |
+| --- | --- |
+| `/` | Homepage with search, the registry and the submission card |
+| `/registry/<id>` | Office page |
+| `/method` | How It Works |
+| `/review` | Private review queue for submissions |
+
+Subdomain portals and services redirect to the office page that lists them.
+
 ## Data
 
-`src/data/portals.ts` lists 85 portals. Each entry records how its domain was verified:
-
-- `http`: answered an HTTP or HTTPS request from outside Nepal.
-- `dns`: resolves in public DNS and has a recent Internet Archive snapshot. Many government sites hosted at the national data centre block traffic from outside Nepal.
+- `src/data/portals.ts` lists 85 portals, 75 of which have their own office page. Each entry records how its domain was verified:
+  - `http`: answered an HTTP or HTTPS request from outside Nepal.
+  - `dns`: resolves in public DNS and has a recent Internet Archive snapshot. Many government sites hosted at the national data centre block traffic from outside Nepal.
+- `src/data/services.ts` lists 15 online services and the office that runs each one.
+- `src/data/checks.ts` holds the latest check status and date for each portal.
+- `src/data/facts.ts` holds facts about services. A fact is shown only when it has a source URL and a checked date.
+- `src/data/serviceArt.ts` maps services to the WebP illustrations in `public/service-art/`.
 
 No placeholder or guessed domains are included.
 
+## Search
+
+Keyword matching lives in `src/lib/fuzzy.ts`. It folds romanization variants (`chh`/`ch`, `sh`/`s`, aspirates, `v`/`w`) and Devanagari vowel forms, and tolerates typos.
+
+`src/lib/fusion.ts` combines those results with a classifier that predicts which office a query is about:
+
+- The classifier is a TF-IDF model over character n-grams (3 to 5) with multinomial logistic regression across 75 offices. `src/lib/classifier/model.json` holds the weights and `src/lib/classifier/scorer.ts` runs it in the browser.
+- The model loads as a separate chunk, about 74 KB gzipped, the first time search is used. Until then, and if loading fails, search uses keywords alone.
+- Results are ranked with reciprocal rank fusion (`k = 60`). Exact matches of an office name, acronym or keyword stay on top.
+- The classifier is used only when its top prediction is at least 0.15. The query also needs at least two known n-grams, and either 20% of its n-grams must be known or the top prediction must lead the next by 0.45.
+
+`npm run eval:search` compares keyword-only and fused search on the held-out queries in `scripts/search-eval/`. Add `-- --set short` for the short-query set or `-- --details` for each query.
+
 ## Stack
 
-React 19, TypeScript, and Vite. GSAP with ScrollTrigger handles scroll-linked motion, and Motion handles springs, layout, and dialog transitions; Motion's features are lazy-loaded. Fonts are self-hosted through Fontsource.
+React 19, TypeScript and Vite on the front end, served by a Cloudflare Worker with a D1 database for submissions. GSAP with ScrollTrigger handles scroll-linked motion, and Motion handles springs, layout and dialog transitions. Fonts are self-hosted through Fontsource.
 
-The production build prerenders the page to static HTML (`src/entry-server.tsx` and `scripts/prerender.mjs`), so content and the hero intro appear before JavaScript loads.
+## Setup
 
-## Development
+You need Node.js 22.19 or later.
 
 ```bash
-npm install
-npm run dev       # http://localhost:5173
-npm run build     # type-check, build, prerender into dist/
-npm run preview   # serve dist/
+npm ci
+npm run dev   # http://localhost:5173
+```
+
+The Vite dev server serves the site only. To try link submissions locally, run the Worker as described under [Link submissions](#link-submissions).
+
+## Build and checks
+
+```bash
+npm run build       # type-check, build and prerender into dist/
+npm run preview     # serve dist/ on http://localhost:4173
 npm run lint
+npm run eval:search
+```
+
+The build prerenders every public page to static HTML (`src/entry-server.tsx` and `scripts/prerender.mjs`) and writes `sitemap.xml`.
+
+`npm run test:lang` checks language switching in Chrome against a running preview. Set `BASE` to change the address and `CHROME` to point at your Chrome binary.
+
+## Deploy
+
+Cloudflare Workers Builds deploys `main` to production. Other branches get a preview build. `wrangler.jsonc` configures the Worker, the static assets in `dist/` and the D1 binding.
+
+To deploy by hand:
+
+```bash
+npm run build
+npm run deploy
 ```
 
 ## Link submissions
 
-Visitors can submit a missing `.gov.np` link from the card below the registry. Submissions stay private: only the owner sees them at `/review`, and a link becomes public once it is approved and joins the directory.
+Visitors can submit a missing `.gov.np` link from the card below the registry. Submissions stay private: only the owner sees them at `/review`, where each one can be approved or rejected. An approved link joins the directory and search.
 
 The API is a Cloudflare Worker (`worker/index.ts`) that serves `/api/*` next to the static site and stores submissions in D1 (`migrations/`).
 
@@ -55,17 +107,37 @@ The API is a Cloudflare Worker (`worker/index.ts`) that serves `/api/*` next to 
 ```bash
 cp .dev.vars.example .dev.vars   # set REVIEW_SECRET
 npm run build
-npm run dev:worker               # http://localhost:8787
+npm run dev:worker               # http://localhost:8787, applies local migrations
+```
+
+In another terminal:
+
+```bash
 REVIEW_SECRET=... npm run test:submissions
 ```
 
+The test needs network access for DNS lookups and adds rows to the local database. If it runs out of unused test hosts, delete `.wrangler/state` and restart `npm run dev:worker`.
+
 ### Cloudflare setup
 
+For a new deployment:
+
 ```bash
+npx wrangler login
 npx wrangler d1 create nepaliregistry-submissions --location apac
 # Put the returned database_id in wrangler.jsonc.
-npx wrangler d1 migrations apply nepaliregistry-submissions --remote
+npx wrangler d1 migrations apply DB --remote
 npx wrangler secret put REVIEW_SECRET
 ```
 
+Run `npx wrangler d1 migrations apply DB --remote` again whenever a new file is added to `migrations/`. Deploys do not apply migrations.
+
 Branch previews use the empty `previews` block in `wrangler.jsonc`, so they have no database. The submissions API answers `503 unavailable` there.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE)
