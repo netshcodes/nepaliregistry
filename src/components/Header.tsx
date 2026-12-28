@@ -10,10 +10,10 @@ import { useModKey } from '../lib/platform'
 
 export function Logo() {
   return (
-    <a className="logo" href="#top" aria-label="NepaliRegistry home">
+    <a className="logo" href="#top" aria-label="Nepali Registry home">
       <NepalFlag size={24} />
       <span className="logo-word">
-        Nepali<span>Registry</span>
+        Nepali <span>Registry</span>
       </span>
     </a>
   )

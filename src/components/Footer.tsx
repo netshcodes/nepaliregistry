@@ -6,7 +6,7 @@ import { portals } from '../data/portals'
 import { num } from '../i18n'
 import { Icon } from './Icons'
 
-const WORD = 'NepaliRegistry'
+const WORD = 'Nepali Registry'
 
 function Laurel({ flip = false }: { flip?: boolean }) {
   return (
@@ -47,7 +47,7 @@ export function Footer() {
       <p className="wordmark">
         <span className="sr-only">{WORD}</span>
         {WORD.split('').map((c, i) => (
-          <span className="ch" key={i} aria-hidden="true">{c}</span>
+          <span className="ch" key={i} aria-hidden="true">{c === ' ' ? '\u00a0' : c}</span>
         ))}
       </p>
       <div className="foot-row">

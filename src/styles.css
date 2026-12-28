@@ -1,4 +1,4 @@
-/* NepaliRegistry, modeled on america.gov's 2026 design language:
+/* Nepali Registry, modeled on america.gov's 2026 design language:
    sky hero panel, oversized serif display, grotesque UI text, navy pill buttons,
    soft tinted tiles and squircle-ish radii. */
 
@@ -1416,7 +1416,7 @@ kbd {
 
 .wordmark {
   font-family: var(--font-serif);
-  font-size: clamp(48px, 12.4vw, 178px);
+  font-size: clamp(42px, 11.4vw, 164px);
   line-height: 1;
   letter-spacing: -0.06em;
   text-align: center;

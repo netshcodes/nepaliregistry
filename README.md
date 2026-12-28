@@ -1,8 +1,8 @@
-# NepaliRegistry
+# Nepali Registry
 
 A fast, bilingual (English / नेपाली) directory of official Government of Nepal websites. Search in English, Devanagari, or romanized Nepali (`malpot`, `nagarikta`, `loksewa`) and jump straight to the right `.gov.np` portal.
 
-NepaliRegistry is an independent project. It is not affiliated with the Government of Nepal.
+Nepali Registry ([nepaliregistry.com](https://nepaliregistry.com)) is an independent project. It is not affiliated with the Government of Nepal.
 
 ## Features
 

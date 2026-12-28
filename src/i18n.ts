@@ -5,8 +5,8 @@ export type Lang = 'en' | 'ne'
 const dict = {
   banner: { en: 'An independent directory of official Government of Nepal websites', ne: 'नेपाल सरकारका आधिकारिक वेबसाइटहरूको स्वतन्त्र निर्देशिका' },
   bannerMore: {
-    en: 'NepaliRegistry is not run by the Government of Nepal. Official sites end in .gov.np; always check the address bar before you sign in or pay.',
-    ne: 'NepaliRegistry नेपाल सरकारद्वारा सञ्चालित होइन। आधिकारिक साइटहरू .gov.np मा अन्त्य हुन्छन्; लगइन वा भुक्तानी गर्नुअघि ठेगाना जाँच गर्नुहोस्।',
+    en: 'Nepali Registry is not run by the Government of Nepal. Official sites end in .gov.np; always check the address bar before you sign in or pay.',
+    ne: 'नेपाली रजिस्ट्री नेपाल सरकारद्वारा सञ्चालित होइन। आधिकारिक साइटहरू .gov.np मा अन्त्य हुन्छन्; लगइन वा भुक्तानी गर्नुअघि ठेगाना जाँच गर्नुहोस्।',
   },
   menu: { en: 'Menu', ne: 'मेनु' },
   close: { en: 'Close', ne: 'बन्द' },
