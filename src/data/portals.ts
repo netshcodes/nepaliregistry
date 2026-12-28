@@ -144,10 +144,10 @@ export const portals: Portal[] = [
 
   // Citizen services
   p('nepal-portal', 'service', 'https://nepal.gov.np', 'http',
-    'Nepal Government Portal', 'नेपाल सरकारको पोर्टल',
-    'nepal sarkar, government portal, national portal, sarkari sewa, services',
-    'The national entry point to government information and services.',
-    'सरकारी सूचना र सेवाहरूको राष्ट्रिय प्रवेशद्वार।'),
+    'Nepal Government Updates Portal', 'नेपाल सरकारको पोर्टल',
+    'nepal sarkar, government updates, policy forum, public suggestions, sujhav, national portal',
+    'Live updates, public suggestions and Policy Forum posts from the Government of Nepal.',
+    'नेपाल सरकारका प्रत्यक्ष अपडेट, सार्वजनिक सुझाव र नीति फोरम।'),
   p('passport', 'service', 'https://nepalpassport.gov.np', 'http',
     'Department of Passports', 'राहदानी विभाग',
     'passport, rahadani, raahadani, e-passport, epassport, mrp, passport renew, passport renewal, travel document',
@@ -204,7 +204,7 @@ export const portals: Portal[] = [
     'Foreign employment permits, licensed agencies and worker protection.',
     'वैदेशिक रोजगार अनुमति, इजाजतप्राप्त संस्था र श्रमिक संरक्षण।'),
   p('feims', 'service', 'https://feims.dofe.gov.np', 'http',
-    'Foreign Employment Information System (FEIMS)', 'वैदेशिक रोजगार सूचना प्रणाली',
+    'Foreign Employment Information Management System (FEIMS)', 'वैदेशिक रोजगार सूचना प्रणाली',
     'labour permit online, shram swikriti, re-entry, punah shram swikriti, feims, baideshik rojgar',
     'Apply online for labour permits and re-entry approvals.',
     'श्रम स्वीकृति र पुनः श्रम स्वीकृतिका लागि अनलाइन आवेदन।'),
@@ -308,7 +308,7 @@ export const portals: Portal[] = [
     'mausam, mausam purvanuman, weather, forecast, rainfall, barsha, flood, badhi, monsoon, dhm',
     'Weather forecasts, rainfall and flood warnings.',
     'मौसम पूर्वानुमान, वर्षा र बाढी चेतावनी।'),
-  p('hellosarkar', 'service', 'https://hellosarkar.gov.np', 'dns',
+  p('hellosarkar', 'service', 'https://gunaso.opmcm.gov.np', 'http',
     'Hello Sarkar', 'हेलो सरकार',
     'hello sarkar, gunaso, complaint, grievance, ujuri, 1111',
     'File a public grievance with the Prime Minister’s office.',
@@ -385,7 +385,7 @@ export const portals: Portal[] = [
     'बीमा नियमन र बीमितका गुनासा।'),
 
   // Constitutional and judicial bodies
-  p('president', 'constitutional', 'https://presidentofnepal.gov.np', 'http',
+  p('president', 'constitutional', 'https://president.gov.np', 'http',
     'Office of the President', 'राष्ट्रपतिको कार्यालय',
     'rastrapati, president, sheetal niwas, head of state',
     'The Head of State: ordinances, appointments and official programmes.',
