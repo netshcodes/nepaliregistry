@@ -8,6 +8,7 @@ export function useGlobalShortcuts() {
   const { paletteOpen, setPaletteOpen } = useApp()
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (document.querySelector('.submit-layer')) return
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
         setPaletteOpen(!paletteOpen)

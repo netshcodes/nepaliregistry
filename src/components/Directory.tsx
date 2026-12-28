@@ -2,7 +2,10 @@ import { memo, useCallback, useEffect, useId, useMemo, useRef, useState } from '
 import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import { useApp } from '../state'
-import { hostOf, portalById, portals, type Category, type Portal } from '../data/portals'
+import { hostOf, portalById, type Category, type Portal } from '../data/portals'
+import { entryHref, type ListedPortal } from '../lib/submissions'
+import { APPROVED_PREFIX } from '../lib/submission'
+import { SubmitButton, SubmitDialog, SubmittedList } from './Submissions'
 import { checks, type CheckStatus } from '../data/checks'
 import { categoryLabel, num, translate, type Key } from '../i18n'
 import { Icon } from './Icons'
@@ -14,8 +17,9 @@ import { useFocusTrap } from '../lib/useFocusTrap'
 import { Link } from '../lib/router'
 import { pageHref } from '../lib/pages'
 
-type Tab = Category | 'bookmarked'
-const TABS: Tab[] = ['ministry', 'service', 'constitutional', 'province', 'bookmarked']
+type Tab = Category | 'bookmarked' | 'submitted'
+const TABS: Tab[] = ['ministry', 'service', 'constitutional', 'province', 'bookmarked', 'submitted']
+const isExtra = (x: Tab): x is 'bookmarked' | 'submitted' => x === 'bookmarked' || x === 'submitted'
 const PORTAL_HASH = 'portal-'
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -23,7 +27,7 @@ const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 /** Hashes that point into the registry section on the homepage. */
 export const isRegistryHash = (hash: string) => {
   const h = decodeURIComponent(hash.slice(1))
-  return h === 'registry' || h.startsWith(PORTAL_HASH) || (TABS as string[]).includes(h)
+  return h === 'registry' || h === 'submit' || h.startsWith(PORTAL_HASH) || (TABS as string[]).includes(h)
 }
 
 /**
@@ -39,7 +43,11 @@ export function scrollToRegistry({ focus = false, instant = false } = {}) {
 
 /** The registry section of the homepage: a heading, a search box and category tabs over the cards. */
 export function Directory() {
-  const { t, lang, bookmarks, index, serviceIndex } = useApp()
+  const { t, lang, bookmarks, index, serviceIndex, submissions } = useApp()
+  const { directory, find } = submissions
+  const [submitOpen, setSubmitOpen] = useState(false)
+  const openSubmit = useCallback(() => setSubmitOpen(true), [])
+  const closeSubmit = useCallback(() => setSubmitOpen(false), [])
   const [tab, setTab] = useState<Tab>('ministry')
   const [query, setQuery] = useState('')
   const [flash, setFlash] = useState<string | null>(null)
@@ -50,30 +58,39 @@ export function Directory() {
   useFocusTrap(sheetRef, pickerOpen, closePicker)
   const gridRef = useRef<HTMLUListElement>(null)
   const searchId = useId()
+  const hashSeen = useRef(false)
 
   useEffect(() => {
     const onTab = (e: Event) => setTab((e as CustomEvent<Tab>).detail)
     const fromHash = () => {
       const hash = decodeURIComponent(window.location.hash.slice(1))
-      if ((TABS as string[]).includes(hash)) {
+      if (hash === 'submit') {
+        history.replaceState(null, '', '#registry')
+        scrollToRegistry({ instant: true })
+        document.getElementById('dir-heading')?.focus({ preventScroll: true })
+        setSubmitOpen(true)
+      } else if ((TABS as string[]).includes(hash)) {
         setTab(hash as Tab)
         scrollToRegistry()
       } else if (hash.startsWith(PORTAL_HASH)) {
-        const p = portalById.get(hash.slice(PORTAL_HASH.length))
+        const p = find(hash.slice(PORTAL_HASH.length))
         if (!p) return
         setTab(p.category)
         setQuery('')
         setFlash(p.id)
       }
     }
-    fromHash()
+    if (!hashSeen.current) {
+      hashSeen.current = true
+      fromHash()
+    } else if (window.location.hash.startsWith(`#${PORTAL_HASH}${APPROVED_PREFIX}`)) fromHash()
     window.addEventListener('nr:tab', onTab)
     window.addEventListener('hashchange', fromHash)
     return () => {
       window.removeEventListener('nr:tab', onTab)
       window.removeEventListener('hashchange', fromHash)
     }
-  }, [])
+  }, [find])
 
   useEffect(() => {
     if (!flash) return
@@ -88,24 +105,24 @@ export function Directory() {
   }, [flash])
 
   const counts = useMemo(() => {
-    const c: Record<Tab, number> = { ministry: 0, service: 0, constitutional: 0, province: 0, bookmarked: 0 }
-    for (const p of portals) {
+    const c: Record<Tab, number> = { ministry: 0, service: 0, constitutional: 0, province: 0, bookmarked: 0, submitted: submissions.pending.length }
+    for (const p of directory) {
       c[p.category]++
       if (bookmarks.has(p.id)) c.bookmarked++
     }
     return c
-  }, [bookmarks])
+  }, [bookmarks, directory, submissions.pending.length])
 
   const searching = query.trim().length > 0
   const inTab = useMemo(
-    () => portals.filter((p) => (tab === 'bookmarked' ? bookmarks.has(p.id) : p.category === tab)),
-    [tab, bookmarks],
+    () => directory.filter((p) => (tab === 'bookmarked' ? bookmarks.has(p.id) : p.category === tab)),
+    [tab, bookmarks, directory],
   )
   // A search looks across every category, best match first; the tabs only apply while it is empty.
   // Services come before offices: someone searching "driving license renewal" wants the application, not the department.
   const found = useMemo(
-    () => (searching ? searchAll(index, serviceIndex, query, { offices: portals.length, services: 6 }) : null),
-    [searching, index, serviceIndex, query],
+    () => (searching ? searchAll(index, serviceIndex, query, { offices: directory.length, services: 6 }) : null),
+    [searching, index, serviceIndex, query, directory.length],
   )
   const serviceHits = useMemo(() => found?.services.map((h) => h.service) ?? [], [found])
   // Offices follow the services: those that run a matched service first, then the other matches.
@@ -115,8 +132,10 @@ export function Directory() {
     return [...new Set([...lead, ...found.offices.map((hit) => hit.portal)])]
   }, [found, serviceHits, inTab])
 
-  const tabLabel = (x: Tab) => (x === 'bookmarked' ? t('bookmarked') : categoryLabel[x][lang])
-  const tabLabelEn = (x: Tab) => (x === 'bookmarked' ? translate('en')('bookmarked') : categoryLabel[x].en)
+  const tabLabel = (x: Tab) => (isExtra(x) ? t(x) : categoryLabel[x][lang])
+  const tabLabelEn = (x: Tab) => (isExtra(x) ? translate('en')(x) : categoryLabel[x].en)
+  const submittedTab = !searching && tab === 'submitted'
+  const shownCount = submittedTab ? submissions.pending.length : serviceHits.length + officeHits.length
 
   useEffect(() => {
     if (!pickerOpen) return
@@ -278,6 +297,17 @@ export function Directory() {
                 </li>
               ))}
             </ul>
+            <div className="tab-sheet-foot">
+              <SubmitButton
+                onClick={() => {
+                  setPickerOpen(false)
+                  requestAnimationFrame(() => {
+                    document.querySelector<HTMLElement>('.tab-picker')?.focus()
+                    setSubmitOpen(true)
+                  })
+                }}
+              />
+            </div>
           </div>
         </div>
       )}
@@ -295,7 +325,7 @@ export function Directory() {
           <h3 className="sr-only">{tabLabel(tab)}</h3>
         )}
         <p className="sr-only" aria-live="polite">
-          {num(serviceHits.length + officeHits.length, lang)} {t(serviceHits.length + officeHits.length === 1 ? 'resultCount' : 'resultsCount')}
+          {num(shownCount, lang)} {t(shownCount === 1 ? 'resultCount' : 'resultsCount')}
         </p>
         {serviceHits.length > 0 && (
           <div className="svc-block">
@@ -328,7 +358,9 @@ export function Directory() {
           </div>
         )}
         {searching && officeHits.length > 0 && <h3 className="svc-heading">{t('officesHeading')}</h3>}
-        {officeHits.length === 0 && serviceHits.length === 0 ? (
+        {submittedTab ? (
+          <SubmittedList formatDate={(iso) => formatCheckDate(iso, lang)} onSubmit={openSubmit} />
+        ) : officeHits.length === 0 && serviceHits.length === 0 ? (
           <m.p className="dir-empty" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
             {searching ? t('noResults') : tab === 'bookmarked' ? t('noBookmarks') : t('noMatches')}
           </m.p>
@@ -342,6 +374,23 @@ export function Directory() {
           </ul>
         )}
       </div>
+      {!submittedTab && (
+        <div className="submit-cta">
+          <p>{t('submitMissing')}</p>
+          <SubmitButton onClick={openSubmit} />
+        </div>
+      )}
+      {submitOpen && (
+        <SubmitDialog
+          onClose={closeSubmit}
+          onView={() => {
+            setSubmitOpen(false)
+            setQuery('')
+            setTab('submitted')
+            requestAnimationFrame(() => scrollToRegistry({ focus: true }))
+          }}
+        />
+      )}
     </section>
   )
 }
@@ -389,9 +438,9 @@ export function formatCheckDate(iso: string, lang: 'en' | 'ne') {
 }
 
 /** The check recorded for a portal; falls back to portals.ts when checks.ts has no entry yet. */
-export function checkOf(p: Portal): { status: CheckStatus | 'dns'; checkedOn: string | null } {
+export function checkOf(p: ListedPortal): { status: CheckStatus | 'dns'; checkedOn: string | null } {
   const c = checks[p.id]
-  return c ? c : { status: p.verified, checkedOn: null }
+  return c ? c : { status: p.verified, checkedOn: p.checkedOn ?? null }
 }
 
 /** A labelled verification badge; the tooltip says exactly what was checked, and when. */
@@ -488,7 +537,7 @@ const Card = memo(function Card({ portal: p, order, flash, layout }: { portal: P
       <h3 className={`card-name ${lang === 'ne' ? 'ne' : ''}`}>
         <Link
           className="card-link"
-          href={pageHref(p.id)}
+          href={entryHref(p)}
           aria-describedby={`desc-${p.id}`}
           onKeyDown={(e) => {
             if (e.metaKey || e.ctrlKey || e.altKey) return

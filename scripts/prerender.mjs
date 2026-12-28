@@ -4,7 +4,7 @@ import { dirname, resolve } from 'node:path'
 
 const SITE = 'https://nepaliregistry.com'
 const root = fileURLToPath(new URL('..', import.meta.url))
-const { render, PRERENDER, titleFor, redirectSlugs, redirectTarget } = await import(pathToFileURL(resolve(root, 'dist-ssr/entry-server.js')).href)
+const { render, PRERENDER, PRIVATE_ROUTES, titleFor, redirectSlugs, redirectTarget } = await import(pathToFileURL(resolve(root, 'dist-ssr/entry-server.js')).href)
 const template = readFileSync(resolve(root, 'dist/index.html'), 'utf8')
 const assets = readdirSync(resolve(root, 'dist/assets'))
 
@@ -18,11 +18,11 @@ const preload = [/^instrument-sans-latin-wght-normal-.*\.woff2$/, /^newsreader-l
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
-for (const route of PRERENDER) {
+for (const route of [...PRERENDER, ...PRIVATE_ROUTES]) {
   const url = `${SITE}${route === '/' ? '/' : route}`
   const title = escape(titleFor(route))
   const html = template
-    .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>\n    ${preload}`)
+    .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>${PRIVATE_ROUTES.includes(route) ? '\n    <meta name="robots" content="noindex, nofollow" />' : ''}\n    ${preload}`)
     .replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${url}"`)
     .replace(/<meta property="og:url" content="[^"]*"/, `<meta property="og:url" content="${url}"`)
     .replace(/<meta property="og:title" content="[^"]*"/, `<meta property="og:title" content="${title}"`)

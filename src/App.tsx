@@ -7,6 +7,7 @@ import { useGSAP } from '@gsap/react'
 import { AppProvider, useApp } from './state'
 import { detailSlug, RouterProvider, useRouter, type Route } from './lib/router'
 import { Detail, NotFound } from './components/Detail'
+import { Review } from './components/Review'
 import { Hero } from './components/Hero'
 import { PageHero } from './components/PageHero'
 import { PassportFeature } from './components/Featured'
@@ -63,7 +64,8 @@ function RouteView({ route }: { route: Route }) {
           <About standalone />
         </>
       )}
-      {route !== '/' && route !== '/method' && (detailSlug(route) ? <Detail slug={detailSlug(route)!} /> : <NotFound />)}
+      {route === '/review' && <Review />}
+      {route !== '/' && route !== '/method' && route !== '/review' && (detailSlug(route) ? <Detail slug={detailSlug(route)!} /> : <NotFound />)}
       <FloatingSearch />
     </div>
   )
@@ -85,7 +87,8 @@ function Page() {
   }, [route])
 
   const settle = () => {
-    if (location.hash === '#registry') scrollToRegistry({ focus: true, instant: true })
+    if (document.querySelector('.submit-layer')) scrollToRegistry({ instant: true })
+    else if (location.hash === '#registry') scrollToRegistry({ focus: true, instant: true })
     else if (isRegistryHash(location.hash)) window.dispatchEvent(new HashChangeEvent('hashchange'))
     else window.scrollTo({ top: 0, behavior: 'instant' })
     ScrollTrigger.refresh()
