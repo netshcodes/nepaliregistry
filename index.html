@@ -17,7 +17,10 @@
         var pref = JSON.parse(localStorage.getItem('nr:theme') || '"system"')
         var dark = pref === 'dark' || (pref !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
         document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-        if (JSON.parse(localStorage.getItem('nr:lang') || '"en"') === 'ne') document.documentElement.lang = 'ne'
+        if (JSON.parse(localStorage.getItem('nr:lang') || '"en"') === 'ne') {
+          document.documentElement.lang = 'ne'
+          document.documentElement.classList.add('ne-fonts')
+        }
       } catch (e) {}
     </script>
     <style>

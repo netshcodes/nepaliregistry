@@ -97,7 +97,17 @@ export function AppProvider({ children, hydrating = false }: { children: ReactNo
   const index = useMemo(() => buildIndex(portals), [])
 
   useEffect(() => {
-    document.documentElement.lang = lang === 'ne' ? 'ne' : 'en'
+    const root = document.documentElement
+    root.lang = lang === 'ne' ? 'ne' : 'en'
+    if (lang === 'ne' || root.classList.contains('ne-fonts')) {
+      root.classList.add('ne-fonts')
+      return
+    }
+    const enable = () => root.classList.add('ne-fonts')
+    const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(enable, { timeout: 2000 }) : setTimeout(enable, 200))
+    if (document.readyState === 'complete') idle()
+    else window.addEventListener('load', idle, { once: true })
+    return () => window.removeEventListener('load', idle)
   }, [lang])
 
   useEffect(() => {

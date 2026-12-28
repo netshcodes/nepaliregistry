@@ -3,10 +3,14 @@
    and deep blue, Himalayan dawn skies, ridge silhouettes and sparing Dhaka-weave accents. */
 
 :root {
-  --font-sans: 'Instrument Sans Variable', 'Noto Sans Devanagari Variable', 'Helvetica Neue', Arial, sans-serif;
-  --font-serif: 'Newsreader Variable', 'Noto Serif Devanagari Variable', 'Times New Roman', Times, serif;
-  --font-ne: 'Noto Sans Devanagari Variable', 'Instrument Sans Variable', sans-serif;
-  --font-ne-serif: 'Noto Serif Devanagari Variable', 'Newsreader Variable', serif;
+  /* English pages show Devanagari only in secondary labels, so the ~240 kB Devanagari web fonts
+     stay out of the critical path: system Devanagari until .ne-fonts lands (at once for Nepali). */
+  --dev-sans: 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI';
+  --dev-serif: 'Noto Serif Devanagari', 'Kohinoor Devanagari', 'Nirmala UI';
+  --font-sans: 'Instrument Sans Variable', var(--dev-sans), 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Newsreader Variable', var(--dev-serif), 'Times New Roman', Times, serif;
+  --font-ne: var(--dev-sans), 'Instrument Sans Variable', sans-serif;
+  --font-ne-serif: var(--dev-serif), 'Newsreader Variable', serif;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -18,6 +22,11 @@
   --page-pad: clamp(16px, 2.2vw, 32px);
   --content: 1200px;
   --narrow: 820px;
+}
+
+.ne-fonts {
+  --dev-sans: 'Noto Sans Devanagari Variable';
+  --dev-serif: 'Noto Serif Devanagari Variable';
 }
 
 :root,
