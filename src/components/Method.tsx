@@ -23,7 +23,7 @@ export function Method() {
       <div className="mx-auto max-w-7xl scroll-mt-24 px-5 py-24 sm:px-8 md:py-28">
         <div className="grid gap-12 lg:grid-cols-[1fr_2fr]">
           <div>
-            <p className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.18em] text-brass-ink">
+            <p className="eyebrow flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.18em] text-brass-ink">
               <span aria-hidden="true">03</span>
               <span aria-hidden="true" className="h-px w-8 bg-brass" />
               {t('methodEyebrow')}
@@ -50,7 +50,7 @@ export function Method() {
                 <p className="mt-3 text-[14.5px] leading-relaxed text-ink-2">{item.body}</p>
                 <p className="mt-auto flex items-baseline gap-2 pt-8 font-mono">
                   <span className="text-[22px] text-ink">{item.stat}</span>
-                  <span className="text-[11px] uppercase tracking-[0.14em] text-ink-3">{item.label}</span>
+                  <span className="eyebrow text-[11px] uppercase tracking-[0.14em] text-ink-3">{item.label}</span>
                 </p>
               </motion.li>
             ))}

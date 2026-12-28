@@ -66,7 +66,7 @@ export function Footer() {
 
         <div className="mt-16 grid gap-12 border-t border-snow/10 pt-12 md:grid-cols-[1.1fr_0.8fr_1.3fr]">
           <div>
-            <h2 className="font-mono text-[11.5px] uppercase tracking-[0.18em] text-[#d9bd85]">{t('footShortcuts')}</h2>
+            <h2 className="eyebrow font-mono text-[11.5px] uppercase tracking-[0.18em] text-[#d9bd85]">{t('footShortcuts')}</h2>
             <ul className="mt-5 space-y-3">
               {shortcuts.map((s) => (
                 <li key={s.label} className="flex items-center justify-between gap-4 text-[14px] text-snow/75">
@@ -84,7 +84,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="font-mono text-[11.5px] uppercase tracking-[0.18em] text-[#d9bd85]">{t('footExplore')}</h2>
+            <h2 className="eyebrow font-mono text-[11.5px] uppercase tracking-[0.18em] text-[#d9bd85]">{t('footExplore')}</h2>
             <ul className="mt-5 space-y-3 text-[15px]">
               {[
                 ['#tasks', t('tasksTitle')],
@@ -113,7 +113,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="font-mono text-[11.5px] uppercase tracking-[0.18em] text-[#d9bd85]">{t('footDisclaimerTitle')}</h2>
+            <h2 className="eyebrow font-mono text-[11.5px] uppercase tracking-[0.18em] text-[#d9bd85]">{t('footDisclaimerTitle')}</h2>
             <p className={`mt-5 text-[14.5px] leading-relaxed text-snow/75 ${ne ? '' : 'max-w-md'}`}>{t('footDisclaimer')}</p>
           </div>
         </div>

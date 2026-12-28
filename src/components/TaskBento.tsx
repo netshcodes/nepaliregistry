@@ -63,7 +63,7 @@ function TaskCard({ task, index }: { task: Task; index: number }) {
         whileFocus={reduce ? undefined : 'hover'}
         variants={card}
         className={`group relative flex h-full flex-col overflow-hidden rounded-[28px] border p-6 transition-shadow duration-500 hover:shadow-[var(--shadow-lift)] sm:p-7 ${
-          feature ? 'on-night min-h-[300px] border-night bg-night text-snow md:min-h-[420px]' : 'min-h-[188px] border-line bg-card shadow-[var(--shadow-card)]'
+          feature ? 'on-night min-h-[260px] border-night bg-night text-snow md:min-h-[420px]' : 'min-h-[188px] border-line bg-card shadow-[var(--shadow-card)]'
         }`}
       >
         {feature && (
@@ -91,7 +91,7 @@ function TaskCard({ task, index }: { task: Task; index: number }) {
           </span>
         </div>
 
-        <div className="relative mt-auto pt-10">
+        <div className="relative mt-auto pt-6 md:pt-10">
           <h3
             className={
               ne
@@ -126,7 +126,7 @@ export function TaskBento() {
     <section id="tasks" aria-labelledby="tasks-title" className="mx-auto max-w-7xl px-5 pb-8 pt-24 sm:px-8 md:pt-32">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.18em] text-brass-ink">
+          <p className="eyebrow flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.18em] text-brass-ink">
             <span aria-hidden="true">01</span>
             <span aria-hidden="true" className="h-px w-8 bg-brass" />
             {ne ? 'सेवा' : 'Services'}

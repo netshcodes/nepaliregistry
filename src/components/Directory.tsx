@@ -86,7 +86,7 @@ export function Directory() {
     <section id="registry" aria-labelledby="registry-title" className="mx-auto max-w-7xl scroll-mt-24 px-5 pb-28 pt-24 sm:px-8 md:pt-32">
       <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.18em] text-brass-ink">
+          <p className="eyebrow flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.18em] text-brass-ink">
             <span aria-hidden="true">02</span>
             <span aria-hidden="true" className="h-px w-8 bg-brass" />
             {ne ? 'निर्देशिका' : 'Directory'}

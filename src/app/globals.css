@@ -145,6 +145,13 @@
   }
 }
 
+/* Letter-spacing and the Latin mono face break Devanagari conjuncts. */
+html:lang(ne) .eyebrow {
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+  font-size: 13px;
+}
+
 /* Hero intro runs in CSS so it plays on the prerendered HTML before JavaScript arrives. */
 .mask-line {
   display: block;

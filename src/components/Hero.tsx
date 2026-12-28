@@ -43,7 +43,7 @@ export function Hero({ background }: { background: ReactNode }) {
         className="mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-center px-5 pb-20 pt-32 sm:px-8 md:min-h-[860px] md:pb-24 md:pt-40"
       >
         <p
-          className="fade-up flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-[#d9bd85]"
+          className={`fade-up flex items-center gap-3 font-semibold text-[#d9bd85] ${ne ? 'text-[14px]' : 'text-[12px] uppercase tracking-[0.22em]'}`}
           style={{ '--i': 0 } as CSSProperties}
         >
           <span aria-hidden="true" className="h-px w-10 bg-brass" />
@@ -60,7 +60,7 @@ export function Hero({ background }: { background: ReactNode }) {
         >
           <span className="mask-line">
             <span style={{ '--i': 0 } as CSSProperties}>{t('heroLine1')}</span>
-          </span>
+          </span>{' '}
           <span className="mask-line">
             <span style={{ '--i': 1 } as CSSProperties}>
               {ne ? (

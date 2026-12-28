@@ -148,7 +148,7 @@ function Palette({ onClose }: { onClose: () => void }) {
           <kbd className="kbd">Esc</kbd>
         </div>
 
-        <p className="px-5 pb-1 pt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3" aria-live="polite">
+        <p className="eyebrow px-5 pb-1 pt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3" aria-live="polite">
           {heading}
         </p>
 
