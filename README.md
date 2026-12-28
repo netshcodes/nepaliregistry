@@ -8,7 +8,7 @@ Nepali Registry ([nepaliregistry.com](https://nepaliregistry.com)) is an indepen
 
 - **Command bar search.** Press `/` or `Ctrl/⌘ K`. Fuzzy matching folds romanization variants (`chh`/`ch`, `sh`/`s`, aspirates, `v`/`w`) and Devanagari vowel forms, and tolerates typos.
 - **"I need to…" strip.** One-tap shortcuts for passports, PAN/tax, driving licences, Lok Sewa, land records, and visas.
-- **Directory.** Filter tabs with live counts (Ministries, Citizen Services, Constitutional & Judicial Bodies, Provincial Governments, Bookmarked), plus an inline filter and arrow-key grid navigation.
+- **Directory.** Filter tabs with live counts (Ministries, Departments & agencies, Constitutional & Judicial Bodies, Provincial Governments, Bookmarked), plus an inline filter and arrow-key grid navigation.
 - **Bookmarks and copy.** Bookmarks persist in `localStorage`, and toasts confirm copy and bookmark actions.
 - **Light and dark themes.** Follows the system setting by default, with a manual toggle.
 - **Accessible.** Full keyboard support, focus trapping in dialogs, visible focus rings, and `prefers-reduced-motion` support.

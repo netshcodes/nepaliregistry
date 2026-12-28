@@ -63,13 +63,6 @@ function editDistance(a: string, b: string, max: number): number {
   return prev[b.length]
 }
 
-function isSubsequence(needle: string, hay: string): boolean {
-  if (needle[0] !== hay[0]) return false
-  let i = 0
-  for (let j = 0; j < hay.length && i < needle.length; j++) if (hay[j] === needle[i]) i++
-  return i === needle.length
-}
-
 interface Field {
   phrase: string
   folded: string
@@ -93,6 +86,8 @@ const makeField = (text: string, weight: number): Field => {
   return { phrase, folded: tokens.join(' '), tokens, weight }
 }
 
+const HOST_WEIGHT = 0.85
+
 export function buildIndex(portals: Portal[]): Indexed[] {
   return portals.map((portal) => ({
     portal,
@@ -100,8 +95,8 @@ export function buildIndex(portals: Portal[]): Indexed[] {
       ...portal.keywords.map((k) => makeField(k, 1)),
       makeField(portal.nameEn, 0.9),
       makeField(portal.nameNe, 0.9),
-      makeField(hostOf(portal.url), 0.85),
-      makeField(hostOf(portal.url).replace(/^www\./, '').replace(/\.(gov|org)\.np$|\.org$/, ''), 0.85),
+      makeField(hostOf(portal.url), HOST_WEIGHT),
+      makeField(hostOf(portal.url).replace(/^www\./, '').replace(/\.(gov|org)\.np$|\.org$/, ''), HOST_WEIGHT),
       makeField(portal.descEn, 0.35),
       makeField(portal.descNe, 0.35),
     ],
@@ -115,84 +110,188 @@ export function buildServiceIndex(services: Service[]): ServiceIndexed[] {
       ...service.keywords.map((k) => makeField(k, 1)),
       makeField(service.nameEn, 0.9),
       makeField(service.nameNe, 0.9),
-      makeField(hostOf(service.url), 0.85),
+      makeField(hostOf(service.url), HOST_WEIGHT),
     ],
   }))
 }
 
-/** Same scoring as office search, so "driving license renewal" finds the licence service by its keywords. */
-export function searchServices(index: ServiceIndexed[], query: string, limit = 20): Array<{ service: Service; score: number }> {
-  const qPhrase = normalize(query)
-  if (!qPhrase) return []
-  const qTokens = qPhrase.split(' ').map(fold)
-  const qFolded = qTokens.join(' ')
-  const results: Array<{ service: Service; score: number }> = []
-  for (const entry of index) {
-    const score = scoreFields(entry.fields, qPhrase, qTokens, qFolded)
-    if (score > 18) results.push({ service: entry.service, score })
+/** Words that carry no meaning in a search such as "renewal of my passport". */
+const FILLER = new Set(['a', 'an', 'and', 'for', 'how', 'i', 'in', 'my', 'of', 'on', 'the', 'to', 'do', 'can'])
+
+/** English endings that join related forms: renew/renewal, election/elections. */
+const SUFFIXES = ['ation', 'ment', 'ing', 'ers', 'ial', 'ion', 'ist', 'ism', 'es', 'ed', 'al', 'er', 's', 'd', 'e']
+
+/** Endings that swap on the same root: finance/financial, medical/medicine, tourism/tourist. */
+const SWAPS = [['ce', 'cial'], ['cal', 'cine'], ['ism', 'ist']].map(([x, y]) => [fold(x), fold(y)])
+
+function stemOf(token: string): string {
+  for (const suffix of SUFFIXES) {
+    if (token.endsWith(suffix) && token.length - suffix.length >= 5) return token.slice(0, -suffix.length)
   }
-  return results.sort((a, b) => b.score - a.score || a.service.nameEn.localeCompare(b.service.nameEn)).slice(0, limit)
+  return token
 }
 
-function tokenScore(q: string, field: Field): number {
+/** True when two folded words share a stem and differ only by a common ending. */
+function sameStem(q: string, t: string): boolean {
+  if (q.length < 5 || t.length < 5 || q[0] !== t[0] || DEVANAGARI.test(q)) return false
+  const [short, long] = q.length <= t.length ? [q, t] : [t, q]
+  if (long.startsWith(short)) return SUFFIXES.includes(long.slice(short.length))
+  if (stemOf(q) === stemOf(t)) return true
+  for (const [x, y] of SWAPS) {
+    if (q.endsWith(x) && t.endsWith(y) && q.length - x.length >= 4 && q.slice(0, -x.length) === t.slice(0, -y.length)) return true
+    if (q.endsWith(y) && t.endsWith(x) && q.length - y.length >= 4 && q.slice(0, -y.length) === t.slice(0, -x.length)) return true
+  }
+  return false
+}
+
+const startsWord = (hay: string, needle: string) => hay.startsWith(needle) || hay.includes(' ' + needle)
+
+interface Query {
+  phrase: string
+  folded: string
+  tokens: string[]
+}
+
+function parseQuery(query: string): Query | null {
+  const phrase = normalize(query)
+  if (!phrase) return null
+  const words = phrase.split(' ')
+  const kept = words.filter((w) => !FILLER.has(w))
+  const tokens = (kept.length ? kept : words).map(fold)
+  return { phrase, folded: words.map(fold).join(' '), tokens }
+}
+
+/** How well one query word matches a field: 0 to 1, and whether the match was literal. */
+function tokenScore(q: string, field: Field): { score: number; literal: boolean } {
   let best = 0
+  let literal = false
+  const description = field.weight < 0.5
   for (const t of field.tokens) {
     let s = 0
+    let exact = true
     if (t === q) s = 1
     else if (q.length >= 2 && t.startsWith(q)) s = 0.86 - Math.min(0.2, (t.length - q.length) * 0.02)
-    else if (q.length >= 3 && t.includes(q)) s = 0.6
-    else if (q.length >= 4) {
-      const max = q.length >= 7 ? 2 : 1
-      const d = Math.min(editDistance(q, t, max), editDistance(q, t.slice(0, q.length), max))
-      if (d <= max) s = 0.62 - d * 0.12
-      else if (isSubsequence(q, t)) s = 0.3
+    else if (sameStem(q, t)) s = 0.8
+    else if (q.length >= 5 && t.includes(q)) {
+      // Host names run words together, as in nepalconsular.gov.np.
+      exact = field.weight === HOST_WEIGHT && q.length >= 6
+      s = exact ? 0.6 : 0.5
+    } else if (!description && q.length >= 5 && (t[0] === q[0] || (t[0] === q[1] && t[1] === q[0]))) {
+      const max = q.length >= 9 ? 2 : 1
+      const d = Math.min(editDistance(q, t, max), t.length > q.length ? editDistance(q, t.slice(0, q.length), max) : max + 1)
+      if (d <= max) {
+        s = 0.62 - d * 0.12
+        exact = false
+      }
     }
-    if (s > best) best = s
+    if (s > best) {
+      best = s
+      literal = exact
+    }
     if (best === 1) break
   }
-  return best * field.weight
+  return { score: best * field.weight, literal }
+}
+
+interface Scored {
+  score: number
+  literal: boolean
+}
+
+/** Null when the query does not match; otherwise the phrase bonus plus the average token score. */
+function scoreFields(fields: Field[], q: Query): Scored | null {
+  let phraseBonus = 0
+  for (const f of fields) {
+    let b = 0
+    if (f.phrase === q.phrase || f.folded === q.folded) b = 120
+    else if (q.phrase.length >= 2 && (f.phrase.startsWith(q.phrase) || f.folded.startsWith(q.folded))) b = 80
+    else if (q.phrase.length >= 3 && (startsWord(f.phrase, q.phrase) || startsWord(f.folded, q.folded))) b = 50
+    phraseBonus = Math.max(phraseBonus, b * f.weight)
+  }
+  let tokenTotal = 0
+  let literal = true
+  for (const qt of q.tokens) {
+    let best = 0
+    let bestLiteral = false
+    for (const f of fields) {
+      const r = tokenScore(qt, f)
+      best = Math.max(best, r.score)
+      if (r.literal && r.score >= 0.2) bestLiteral = true
+    }
+    if (best < 0.2 && phraseBonus === 0) return null
+    if (!bestLiteral) literal = false
+    tokenTotal += best
+  }
+  const score = phraseBonus + (tokenTotal / q.tokens.length) * 60
+  return score > 18 ? { score, literal: literal || phraseBonus >= 40 } : null
 }
 
 export interface Match {
   portal: Portal
   score: number
+  literal: boolean
 }
 
-/** 0 when the query does not match; otherwise the phrase bonus plus the average token score. */
-function scoreFields(fields: Field[], qPhrase: string, qTokens: string[], qFolded: string): number {
-  let phraseBonus = 0
-  for (const f of fields) {
-    let b = 0
-    if (f.phrase === qPhrase || f.folded === qFolded) b = 120
-    else if (qPhrase.length >= 2 && (f.phrase.startsWith(qPhrase) || f.folded.startsWith(qFolded))) b = 80
-    else if (qPhrase.length >= 3 && (f.phrase.includes(qPhrase) || f.folded.includes(qFolded))) b = 50
-    phraseBonus = Math.max(phraseBonus, b * f.weight)
+export interface ServiceMatch {
+  service: Service
+  score: number
+  literal: boolean
+}
+
+/**
+ * When the query matches some entry literally, entries that only match through a typo or a
+ * fragment inside another word are dropped. Typo tolerance stays for queries with no literal hit.
+ */
+function keepRelevant<T extends Scored>(results: T[], literalElsewhere = false): T[] {
+  const strong = literalElsewhere || results.some((r) => r.literal && r.score >= 40)
+  return strong ? results.filter((r) => r.literal) : results
+}
+
+function rankOffices(index: Indexed[], q: Query): Match[] {
+  const results: Match[] = []
+  for (const entry of index) {
+    const r = scoreFields(entry.fields, q)
+    if (r) results.push({ portal: entry.portal, ...r })
   }
-  let tokenTotal = 0
-  let allMatched = true
-  for (const qt of qTokens) {
-    let best = 0
-    for (const f of fields) best = Math.max(best, tokenScore(qt, f))
-    if (best < 0.2) allMatched = false
-    tokenTotal += best
+  return results.sort((a, b) => b.score - a.score || a.portal.nameEn.localeCompare(b.portal.nameEn))
+}
+
+function rankServices(index: ServiceIndexed[], q: Query): ServiceMatch[] {
+  const results: ServiceMatch[] = []
+  for (const entry of index) {
+    const r = scoreFields(entry.fields, q)
+    if (r) results.push({ service: entry.service, ...r })
   }
-  if (!allMatched && phraseBonus === 0) return 0
-  return phraseBonus + (tokenTotal / qTokens.length) * 60
+  return results.sort((a, b) => b.score - a.score || a.service.nameEn.localeCompare(b.service.nameEn))
 }
 
 export function search(index: Indexed[], query: string, limit = 50): Match[] {
-  const qPhrase = normalize(query)
-  if (!qPhrase) return []
-  const qTokens = qPhrase.split(' ').map(fold)
-  const qFolded = qTokens.join(' ')
-  const results: Match[] = []
+  const q = parseQuery(query)
+  return q ? keepRelevant(rankOffices(index, q)).slice(0, limit) : []
+}
 
-  for (const entry of index) {
-    const score = scoreFields(entry.fields, qPhrase, qTokens, qFolded)
-    if (score > 18) results.push({ portal: entry.portal, score })
+/** Same scoring as office search, so "driving license renewal" finds the licence service by its keywords. */
+export function searchServices(index: ServiceIndexed[], query: string, limit = 20): ServiceMatch[] {
+  const q = parseQuery(query)
+  return q ? keepRelevant(rankServices(index, q)).slice(0, limit) : []
+}
+
+/** Services and offices for one query, judged together so a typo-only hit in either list is dropped. */
+export function searchAll(
+  index: Indexed[],
+  serviceIndex: ServiceIndexed[],
+  query: string,
+  limits: { offices: number; services: number },
+): { offices: Match[]; services: ServiceMatch[] } {
+  const q = parseQuery(query)
+  if (!q) return { offices: [], services: [] }
+  const offices = rankOffices(index, q)
+  const services = rankServices(serviceIndex, q)
+  const strong = [...offices, ...services].some((r) => r.literal && r.score >= 40)
+  return {
+    offices: keepRelevant(offices, strong).slice(0, limits.offices),
+    services: keepRelevant(services, strong).slice(0, limits.services),
   }
-
-  return results.sort((a, b) => b.score - a.score || a.portal.nameEn.localeCompare(b.portal.nameEn)).slice(0, limit)
 }
 
 /** Character ranges in `text` matching any query token, for highlighting. */

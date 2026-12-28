@@ -121,8 +121,9 @@ const dict = {
   dirSearchLabel: { en: 'Search the registry', ne: 'दर्तामा खोज्नुहोस्' },
   dirSearchPlaceholder: { en: 'Search an office, service or keyword…', ne: 'कार्यालय, सेवा वा शब्द खोज्नुहोस्…' },
   clearSearch: { en: 'Clear search', ne: 'खोज हटाउनुहोस्' },
-  servicesHeading: { en: 'Services', ne: 'सेवाहरू' },
-  officesHeading: { en: 'Offices', ne: 'कार्यालयहरू' },
+  servicesHeading: { en: 'Online services', ne: 'अनलाइन सेवाहरू' },
+  onlineService: { en: 'Online service', ne: 'अनलाइन सेवा' },
+  officesHeading: { en: 'Government offices', ne: 'सरकारी कार्यालयहरू' },
   handledBy: { en: 'Handled by', ne: 'जिम्मेवार कार्यालय:' },
   chooseCategory: { en: 'Choose a category', ne: 'वर्ग छान्नुहोस्' },
   categories: { en: 'Categories', ne: 'वर्गहरू' },
@@ -134,7 +135,7 @@ export const translate = (lang: Lang) => (key: Key) => dict[key][lang]
 
 export const categoryLabel: Record<Category, { en: string; ne: string; short: { en: string; ne: string } }> = {
   ministry: { en: 'Ministries', ne: 'मन्त्रालयहरू', short: { en: 'Ministry', ne: 'मन्त्रालय' } },
-  service: { en: 'Citizen Services', ne: 'नागरिक सेवा', short: { en: 'Service', ne: 'सेवा' } },
+  service: { en: 'Departments & agencies', ne: 'विभाग तथा निकायहरू', short: { en: 'Department/agency', ne: 'विभाग/निकाय' } },
   constitutional: { en: 'Constitutional & Judicial Bodies', ne: 'संवैधानिक निकाय', short: { en: 'Constitutional', ne: 'संवैधानिक' } },
   province: { en: 'Provincial Governments', ne: 'प्रदेश सरकार', short: { en: 'Province', ne: 'प्रदेश' } },
 }

@@ -3,7 +3,7 @@ import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import { useApp } from '../state'
 import { useFocusTrap } from '../lib/useFocusTrap'
-import { highlightRanges, search, searchServices } from '../lib/fuzzy'
+import { highlightRanges, searchAll } from '../lib/fuzzy'
 import { hostOf, portalById, type Portal } from '../data/portals'
 import type { Service } from '../data/services'
 import { quickPortalIds } from '../data/tasks'
@@ -41,7 +41,7 @@ function Palette({ onClose }: { onClose: () => void }) {
   const [active, setActive] = useState(0)
   const panelRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
-  const listRef = useRef<HTMLUListElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
   const listId = useId()
   const stableClose = useCallback(() => onClose(), [onClose])
   useFocusTrap(panelRef, true, stableClose)
@@ -65,9 +65,10 @@ function Palette({ onClose }: { onClose: () => void }) {
       return [...marked, ...fromTasks].map((portal) => ({ kind: 'portal' as const, portal }))
     }
     // Services first, then the offices: the application page is what most searches are for.
-    const svc = searchServices(serviceIndex, query, 4).map((h) => ({ kind: 'service' as const, service: h.service }))
+    const found = searchAll(index, serviceIndex, query, { offices: 12, services: 4 })
+    const svc = found.services.map((h) => ({ kind: 'service' as const, service: h.service }))
     const lead = svc.map((x) => portalById.get(x.service.office)).filter((p): p is Portal => !!p)
-    const matched = search(index, query, 12).map((hit) => hit.portal)
+    const matched = found.offices.map((hit) => hit.portal)
     const offices = [...new Set([...lead, ...matched])].slice(0, 12 - svc.length).map((portal) => ({ kind: 'portal' as const, portal }))
     return [...svc, ...offices]
   }, [query, index, serviceIndex, bookmarks])
@@ -118,6 +119,74 @@ function Palette({ onClose }: { onClose: () => void }) {
 
   const heading = query.trim() ? t('results') : bookmarks.size ? `${t('bookmarked')} · ${t('quickTasks')}` : t('quickTasks')
   const optionId = (i: number) => `${listId}-opt-${i}`
+
+  const renderItem = (item: Item, i: number) => {
+    const p = item.kind === 'portal' ? item.portal : null
+    const svc = item.kind === 'service' ? item.service : null
+    const office = svc ? portalById.get(svc.office) : null
+    const primary = svc ? (lang === 'ne' ? svc.nameNe : svc.nameEn) : lang === 'ne' ? p!.nameNe : p!.nameEn
+    const secondary = svc
+      ? `${t('handledBy')} ${office ? (lang === 'ne' ? office.nameNe : office.nameEn) : ''}`
+      : lang === 'ne' ? p!.nameEn : p!.nameNe
+    const url = svc ? svc.url : p!.url
+    return (
+      <div
+        key={svc ? `svc-${svc.id}` : p!.id}
+        id={optionId(i)}
+        data-index={i}
+        role="option"
+        aria-selected={i === active}
+        className={svc ? 'palette-item is-service' : 'palette-item'}
+        onMouseMove={() => i !== active && setActive(i)}
+        onClick={() => openItem(item)}
+      >
+        {i === active && <m.span layoutId="palette-active" className="palette-active" transition={spring.snappy} />}
+        <span className={`cat-dot ${svc ? 'cat-online' : `cat-${p!.category}`}`} aria-hidden="true" />
+        <span className="palette-text">
+          {query.trim() && (
+            <span className={svc ? 'palette-kind is-service' : 'palette-kind'}>
+              {svc ? t('onlineService') : categoryLabel[p!.category].short[lang]}
+            </span>
+          )}
+          <span className={`palette-name ${lang === 'ne' ? 'ne' : ''}`}>
+            {lang === 'ne' ? primary : <Highlight text={primary} query={query} />}
+          </span>
+          <span className="palette-meta">
+            <span className={!svc && lang !== 'ne' ? 'ne' : undefined}>{secondary}</span>
+            <span className="palette-host">{hostOf(url)}</span>
+          </span>
+        </span>
+        {svc ? (
+          <span className="badge svc-badge palette-cat">{t('onlineService')}</span>
+        ) : (
+          <span className="palette-cat">{categoryLabel[p!.category].short[lang]}</span>
+        )}
+        {p && bookmarks.has(p.id) && <Icon name="bookmark" size={16} className="palette-bm" aria-label={t('bookmarked')} />}
+        {/* Pointer shortcut only; keyboard users have Ctrl/⌘ + Enter, and an option can't hold a control. */}
+        <span
+          className="palette-show"
+          aria-hidden="true"
+          title={t('showInRegistry')}
+          onClick={(e) => {
+            e.stopPropagation()
+            showItem(item)
+          }}
+        >
+          <Icon name="list" size={17} />
+        </span>
+        {svc && <span className="sr-only"> ({t('opensNewTab')})</span>}
+        <Icon name={svc ? 'external' : 'arrowUpRight'} size={18} className="palette-go" />
+      </div>
+    )
+  }
+
+  const serviceCount = items.filter((item) => item.kind === 'service').length
+  const groups = query.trim()
+    ? [
+        { key: 'services', label: t('servicesHeading'), from: 0, to: serviceCount },
+        { key: 'offices', label: t('officesHeading'), from: serviceCount, to: items.length },
+      ].filter((g) => g.to > g.from)
+    : []
 
   return (
     <div className="palette-layer">
@@ -177,58 +246,18 @@ function Palette({ onClose }: { onClose: () => void }) {
           {items.length === 0 ? (
             <p className="palette-empty">{t('noResults')}</p>
           ) : (
-            <ul ref={listRef} id={listId} role="listbox" aria-label={heading} className="palette-list">
-              {items.map((item, i) => {
-                const p = item.kind === 'portal' ? item.portal : null
-                const svc = item.kind === 'service' ? item.service : null
-                const office = svc ? portalById.get(svc.office) : null
-                const primary = svc ? (lang === 'ne' ? svc.nameNe : svc.nameEn) : lang === 'ne' ? p!.nameNe : p!.nameEn
-                const secondary = svc
-                  ? `${t('handledBy')} ${office ? (lang === 'ne' ? office.nameNe : office.nameEn) : ''}`
-                  : lang === 'ne' ? p!.nameEn : p!.nameNe
-                const url = svc ? svc.url : p!.url
-                return (
-                  <li
-                    key={svc ? `svc-${svc.id}` : p!.id}
-                    id={optionId(i)}
-                    data-index={i}
-                    role="option"
-                    aria-selected={i === active}
-                    className="palette-item"
-                    onMouseMove={() => i !== active && setActive(i)}
-                    onClick={() => openItem(item)}
-                  >
-                    {i === active && <m.span layoutId="palette-active" className="palette-active" transition={spring.snappy} />}
-                    <span className={`cat-dot ${svc ? 'cat-service' : `cat-${p!.category}`}`} aria-hidden="true" />
-                    <span className="palette-text">
-                      <span className={`palette-name ${lang === 'ne' ? 'ne' : ''}`}>
-                        {lang === 'ne' ? primary : <Highlight text={primary} query={query} />}
-                      </span>
-                      <span className="palette-meta">
-                        <span className={!svc && lang !== 'ne' ? 'ne' : undefined}>{secondary}</span>
-                        <span className="palette-host">{hostOf(url)}</span>
-                      </span>
-                    </span>
-                    <span className="palette-cat">{svc ? t('servicesHeading') : categoryLabel[p!.category].short[lang]}</span>
-                    {p && bookmarks.has(p.id) && <Icon name="bookmark" size={16} className="palette-bm" aria-label={t('bookmarked')} />}
-                    {/* Pointer shortcut only; keyboard users have Ctrl/⌘ + Enter, and an option can't hold a control. */}
-                    <span
-                      className="palette-show"
-                      aria-hidden="true"
-                      title={t('showInRegistry')}
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        showItem(item)
-                      }}
-                    >
-                      <Icon name="list" size={17} />
-                    </span>
-                    {svc && <span className="sr-only"> ({t('opensNewTab')})</span>}
-                    <Icon name={svc ? 'external' : 'arrowUpRight'} size={18} className="palette-go" />
-                  </li>
-                )
-              })}
-            </ul>
+            <div ref={listRef} id={listId} role="listbox" aria-label={heading} className="palette-list">
+              {groups.length
+                ? groups.map((g) => (
+                    <div key={g.key} role="group" aria-labelledby={`${listId}-${g.key}`} className="palette-group">
+                      <div id={`${listId}-${g.key}`} role="presentation" className="palette-group-label">
+                        {g.label}
+                      </div>
+                      {items.slice(g.from, g.to).map((item, j) => renderItem(item, g.from + j))}
+                    </div>
+                  ))
+                : items.map(renderItem)}
+            </div>
           )}
         </div>
 

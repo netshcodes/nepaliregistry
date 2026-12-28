@@ -6,7 +6,7 @@ import { hostOf, portalById, portals, type Category, type Portal } from '../data
 import { checks, type CheckStatus } from '../data/checks'
 import { categoryLabel, num, translate, type Key } from '../i18n'
 import { Icon } from './Icons'
-import { search, searchServices } from '../lib/fuzzy'
+import { searchAll } from '../lib/fuzzy'
 import { EASE_OUT, spring } from '../lib/motion'
 import { Both } from './Both'
 import { useFocusTrap } from '../lib/useFocusTrap'
@@ -101,18 +101,18 @@ export function Directory() {
     [tab, bookmarks],
   )
   // A search looks across every category, best match first; the tabs only apply while it is empty.
-  const visible = useMemo(
-    () => (searching ? search(index, query, portals.length).map((hit) => hit.portal) : inTab),
-    [searching, index, query, inTab],
-  )
   // Services come before offices: someone searching "driving license renewal" wants the application, not the department.
-  const serviceHits = useMemo(() => (searching ? searchServices(serviceIndex, query, 6).map((h) => h.service) : []), [searching, serviceIndex, query])
+  const found = useMemo(
+    () => (searching ? searchAll(index, serviceIndex, query, { offices: portals.length, services: 6 }) : null),
+    [searching, index, serviceIndex, query],
+  )
+  const serviceHits = useMemo(() => found?.services.map((h) => h.service) ?? [], [found])
   // Offices follow the services: those that run a matched service first, then the other matches.
   const officeHits = useMemo(() => {
-    if (!searching) return visible
+    if (!found) return inTab
     const lead = serviceHits.map((s) => portalById.get(s.office)).filter((p): p is Portal => !!p)
-    return [...new Set([...lead, ...visible])]
-  }, [searching, serviceHits, visible])
+    return [...new Set([...lead, ...found.offices.map((hit) => hit.portal)])]
+  }, [found, serviceHits, inTab])
 
   const tabLabel = (x: Tab) => (x === 'bookmarked' ? t('bookmarked') : categoryLabel[x][lang])
   const tabLabelEn = (x: Tab) => (x === 'bookmarked' ? translate('en')('bookmarked') : categoryLabel[x].en)
@@ -304,6 +304,7 @@ export function Directory() {
                 const office = portalById.get(s.office)
                 return (
                   <li key={s.id} className="svc">
+                    <span className="badge svc-badge">{t('onlineService')}</span>
                     <a className="svc-link" href={s.url} target="_blank" rel="noopener noreferrer">
                       <span className={lang === 'ne' ? 'ne' : undefined}>{lang === 'ne' ? s.nameNe : s.nameEn}</span>
                       <span className="sr-only"> ({t('opensNewTab')})</span>

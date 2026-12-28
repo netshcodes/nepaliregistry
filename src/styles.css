@@ -1970,6 +1970,18 @@ h1.stack,
   background: var(--panel);
 }
 
+.badge.svc-badge {
+  background: var(--primary);
+  color: var(--primary-ink);
+  white-space: nowrap;
+}
+
+.svc .svc-badge {
+  display: flex;
+  width: fit-content;
+  margin-bottom: 4px;
+}
+
 .svc-link {
   display: inline-flex;
   align-items: center;
@@ -2903,6 +2915,37 @@ h1.stack,
 .cat-dot.cat-service { background: var(--cat-service); }
 .cat-dot.cat-constitutional { background: var(--cat-constitutional); }
 .cat-dot.cat-province { background: var(--cat-province); }
+.cat-dot.cat-online { background: var(--primary); border-radius: 50%; }
+
+.palette-group + .palette-group {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.palette-group-label {
+  padding: 4px 12px 6px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink-2);
+}
+
+.palette-kind {
+  display: none;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ink-2);
+}
+
+.palette-kind.is-service {
+  color: var(--badge-ink);
+}
+
+.palette-item.is-service .palette-go {
+  opacity: 1;
+  transform: none;
+  color: var(--ink-2);
+}
 
 .palette-text {
   flex: 1;
@@ -3191,6 +3234,10 @@ h1.stack,
 
   .palette-cat {
     display: none;
+  }
+
+  .palette-kind {
+    display: block;
   }
 
   .palette-foot {
