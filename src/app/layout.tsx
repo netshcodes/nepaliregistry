@@ -1,35 +1,47 @@
 import type { Metadata, Viewport } from 'next'
-import localFont from 'next/font/local'
-import { Instrument_Serif, JetBrains_Mono, Noto_Sans_Devanagari, Noto_Serif_Devanagari, Plus_Jakarta_Sans } from 'next/font/google'
+import { Instrument_Sans, Newsreader, Noto_Sans_Devanagari, Noto_Serif_Devanagari } from 'next/font/google'
+import { Shell } from '@/components/Shell'
 import './globals.css'
 
-const display = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-instrument', display: 'swap' })
-const sans = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta', display: 'swap' })
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains', display: 'swap', preload: false })
+const serif = Newsreader({ subsets: ['latin'], axes: ['opsz'], variable: '--font-newsreader', display: 'swap' })
+const sans = Instrument_Sans({ subsets: ['latin'], variable: '--font-instrument-sans', display: 'swap' })
 // Devanagari faces are large; globals.css swaps them in through .ne-fonts after first paint on English pages.
-const devaSerif = Noto_Serif_Devanagari({ subsets: ['devanagari'], variable: '--font-deva-serif', display: 'swap', preload: false })
-// The hero's Devanagari headline is its largest paint, so its few glyphs ship as a tiny preloaded subset.
-const devaHeadline = localFont({ src: './fonts/deva-headline.woff2', weight: '500', variable: '--font-deva-hl', display: 'swap', adjustFontFallback: false })
-const devaSans = Noto_Sans_Devanagari({ subsets: ['devanagari'], variable: '--font-deva-sans', display: 'swap', preload: false })
+const devaSerif = Noto_Serif_Devanagari({ subsets: ['devanagari'], variable: '--font-noto-serif-deva', display: 'swap', preload: false })
+const devaSans = Noto_Sans_Devanagari({ subsets: ['devanagari'], variable: '--font-noto-sans-deva', display: 'swap', preload: false })
+
+const description =
+  'An independent, bilingual directory of official .gov.np portals. Search in English, नेपाली or romanised Nepali: malpot, loksewa, nagarikta, passport, PAN.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://nepalregistry.com'),
-  title: 'NepalRegistry · Every official Government of Nepal website',
-  description:
-    'An independent, bilingual directory of official .gov.np portals. Search in English, नेपाली or romanised Nepali: malpot, loksewa, nagarikta, passport, PAN.',
-  applicationName: 'NepalRegistry',
-  icons: { icon: '/favicon.svg' },
-  openGraph: {
-    title: 'NepalRegistry',
-    description: 'Every official Government of Nepal website, one search away.',
-    url: 'https://nepalregistry.com',
-    siteName: 'NepalRegistry',
-    type: 'website',
+  metadataBase: new URL('https://nepaliregistry.com'),
+  title: { default: 'Nepali Registry · Every official Government of Nepal website', template: '%s · Nepali Registry' },
+  description,
+  applicationName: 'Nepali Registry',
+  alternates: { canonical: '/' },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+      { url: '/icon-192.png', type: 'image/png', sizes: '192x192' },
+    ],
+    apple: { url: '/apple-touch-icon.png', sizes: '180x180' },
   },
+  manifest: '/manifest.webmanifest',
+  openGraph: {
+    title: 'Nepali Registry',
+    description: 'Every official Government of Nepal website, one search away.',
+    url: '/',
+    siteName: 'Nepali Registry',
+    type: 'website',
+    images: [{ url: '/icon-512.png', width: 512, height: 512, alt: 'Nepali Registry' }],
+  },
+  twitter: { card: 'summary', title: 'Nepali Registry', description: 'Every official Government of Nepal website, one search away.' },
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0B132B',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fffdfa' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0d12' },
+  ],
   colorScheme: 'light dark',
 }
 
@@ -37,16 +49,13 @@ const boot = `try{var t=JSON.parse(localStorage.getItem('nr:theme')||'null');if(
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      data-theme="light"
-      suppressHydrationWarning
-      className={`${display.variable} ${sans.variable} ${mono.variable} ${devaSerif.variable} ${devaSans.variable} ${devaHeadline.variable}`}
-    >
+    <html lang="en" data-theme="light" suppressHydrationWarning className={`${serif.variable} ${sans.variable} ${devaSerif.variable} ${devaSans.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <Shell>{children}</Shell>
+      </body>
     </html>
   )
 }

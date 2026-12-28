@@ -3,30 +3,30 @@ import type { Category } from '@/data/portals'
 export type Lang = 'en' | 'ne'
 
 const dict = {
-  brandNe: { en: 'नेपाल रजिस्ट्री', ne: 'नेपाल रजिस्ट्री' },
-  skip: { en: 'Skip to the registry', ne: 'दर्तामा जानुहोस्' },
-  navTasks: { en: 'I need to', ne: 'सेवा' },
+  brand: { en: 'Nepali Registry', ne: 'नेपाली रजिस्ट्री' },
+  brandNe: { en: 'नेपाली रजिस्ट्री', ne: 'नेपाली रजिस्ट्री' },
+  home: { en: 'Nepali Registry home', ne: 'नेपाली रजिस्ट्री गृहपृष्ठ' },
+  skip: { en: 'Skip to content', ne: 'सामग्रीमा जानुहोस्' },
+  menu: { en: 'Menu', ne: 'मेनु' },
+  close: { en: 'Close', ne: 'बन्द' },
+  navHome: { en: 'Home', ne: 'गृहपृष्ठ' },
   navRegistry: { en: 'Registry', ne: 'दर्ता' },
+  navBookmarks: { en: 'Bookmarks', ne: 'बुकमार्क' },
   navMethod: { en: 'Method', ne: 'विधि' },
+  needTo: { en: 'I need to…', ne: 'मलाई … छ' },
+  needToLabel: { en: 'I need to: search services and offices', ne: 'मलाई चाहिन्छ: सेवा र कार्यालय खोज्नुहोस्' },
+  theme: { en: 'Theme', ne: 'रङ' },
+  language: { en: 'Language', ne: 'भाषा' },
   search: { en: 'Search', ne: 'खोज' },
   themeToLight: { en: 'Switch to light theme', ne: 'उज्यालो रङमा बदल्नुहोस्' },
   themeToDark: { en: 'Switch to dark theme', ne: 'अँध्यारो रङमा बदल्नुहोस्' },
   langSwitch: { en: 'नेपालीमा हेर्नुहोस्', ne: 'View in English' },
 
-  eyebrow: { en: 'Independent civic directory', ne: 'स्वतन्त्र नागरिक निर्देशिका' },
-  heroLine1: { en: 'Every office', ne: 'राज्यका सबै' },
-  heroLine2: { en: 'of the Nepali state.', ne: 'कार्यालय, एकै ठाउँमा।' },
-  heroEcho: { en: 'राज्यका सबै कार्यालय, एकै ठाउँमा।', ne: 'Every office of the Nepali state.' },
-  heroSub: {
-    en: 'Official .gov.np portals, searchable in English, नेपाली and romanised Nepali.',
-    ne: 'आधिकारिक .gov.np पोर्टलहरू, अंग्रेजी, नेपाली र रोमन नेपालीमा खोज्न सकिने।',
-  },
-  searchCta: { en: 'Search ministries, services, offices…', ne: 'मन्त्रालय, सेवा, कार्यालय खोज्नुहोस्…' },
-  searchCtaShort: { en: 'Search the registry…', ne: 'दर्तामा खोज्नुहोस्…' },
-  try: { en: 'Frequent', ne: 'बढी खोजिएका' },
-  rail: { en: 'An independent register of .gov.np', ne: '.gov.np को स्वतन्त्र दर्ता' },
-  kathmandu: { en: 'Kathmandu', ne: 'काठमाडौं' },
-  sealCaption: { en: 'LIVE', ne: 'प्रत्यक्ष' },
+  heroTitle: { en: 'Namaste, Nepal', ne: 'नमस्ते, नेपाल' },
+  heroSub: { en: 'Every official government website, one search away.', ne: 'सबै सरकारी वेबसाइट, एउटै खोजमा।' },
+  searchLabel: { en: 'Search ministries, services and offices', ne: 'मन्त्रालय, सेवा र कार्यालय खोज्नुहोस्' },
+  tryPrefix: { en: 'Try', ne: 'खोज्नुहोस्' },
+  browseAll: { en: 'Browse all portals', ne: 'सबै पोर्टल हेर्नुहोस्' },
   statPortals: { en: 'portals', ne: 'पोर्टल' },
   statLive: { en: 'verified live', ne: 'प्रत्यक्ष प्रमाणित' },
   statProvinces: { en: 'provinces', ne: 'प्रदेश' },
@@ -36,6 +36,23 @@ const dict = {
     en: 'The errands people come here for most, one tap from the office that handles them.',
     ne: 'मानिसहरू सबैभन्दा बढी खोज्ने काम, सम्बन्धित कार्यालयबाट एक क्लिक टाढा।',
   },
+
+  featPassportBadge: { en: 'Online', ne: 'अनलाइन' },
+  featPassportTitle: { en: 'Renew your passport.\nStart online.', ne: 'राहदानी नवीकरण।\nअनलाइनबाट सुरु।' },
+  featPassportCta: { en: 'Fill the form', ne: 'फाराम भर्नुहोस्' },
+  featPassportMore: { en: 'Department of Passports', ne: 'राहदानी विभाग' },
+  featSearchBadge: { en: 'Bilingual', ne: 'द्विभाषी' },
+  featSearchTitle: { en: 'Type it how you say it.\nमालपोत or malpot.', ne: 'जसरी बोल्नुहुन्छ, त्यसरी लेख्नुहोस्।\nमालपोत वा malpot।' },
+  featSearchCta: { en: 'Open search', ne: 'खोज खोल्नुहोस्' },
+
+  ctaEyebrow: { en: 'The registry', ne: 'दर्ता' },
+  ctaTitle: { en: 'Every ministry, service and province, in one list.', ne: 'सबै मन्त्रालय, सेवा र प्रदेश, एउटै सूचीमा।' },
+  ctaBody: {
+    en: 'Filter by category, bookmark the offices you use, and copy any address in a tap.',
+    ne: 'वर्गअनुसार छान्नुहोस्, प्रयोग गर्ने कार्यालय बुकमार्क गर्नुहोस्, र ठेगाना एक क्लिकमा कपी गर्नुहोस्।',
+  },
+  ctaButton: { en: 'Open the registry', ne: 'दर्ता खोल्नुहोस्' },
+  methodLink: { en: 'How we verify', ne: 'हामी कसरी जाँच्छौं' },
 
   registryTitle: { en: 'The Registry', ne: 'दर्ता' },
   registrySub: {
@@ -89,6 +106,10 @@ const dict = {
 
   methodEyebrow: { en: 'Method', ne: 'विधि' },
   methodTitle: { en: 'Verified, not assumed.', ne: 'अनुमान होइन, प्रमाणित।' },
+  methodSub: {
+    en: 'How the directory is compiled, checked and kept honest.',
+    ne: 'यो निर्देशिका कसरी बनाइन्छ, जाँचिन्छ र इमानदार राखिन्छ।',
+  },
   method1Title: { en: 'Only real domains', ne: 'वास्तविक डोमेन मात्र' },
   method1Body: {
     en: 'Every address was resolved in public DNS and matched to an Internet Archive snapshot. Nothing is guessed or invented.',
@@ -96,8 +117,8 @@ const dict = {
   },
   method2Title: { en: 'Live checks, labelled honestly', ne: 'प्रत्यक्ष जाँच, इमानदार चिन्ह' },
   method2Body: {
-    en: 'Portals that answered a live HTTPS request carry the brass Verified seal. The rest sit behind the national data centre, which often blocks visitors abroad, so they are marked DNS-listed.',
-    ne: 'प्रत्यक्ष HTTPS जाँचमा जवाफ दिने पोर्टलमा पित्तलको प्रमाणित छाप छ। बाँकी राष्ट्रिय डाटा सेन्टरमा छन्, जसले विदेशबाट पहुँच रोक्न सक्छ, त्यसैले DNS मा सूचीकृत लेखिएको छ।',
+    en: 'Portals that answered a live HTTPS request carry the green Verified badge. The rest sit behind the national data centre, which often blocks visitors abroad, so they are marked DNS-listed.',
+    ne: 'प्रत्यक्ष HTTPS जाँचमा जवाफ दिने पोर्टलमा हरियो प्रमाणित चिन्ह छ। बाँकी राष्ट्रिय डाटा सेन्टरमा छन्, जसले विदेशबाट पहुँच रोक्न सक्छ, त्यसैले DNS मा सूचीकृत लेखिएको छ।',
   },
   method3Title: { en: 'Search the way you speak', ne: 'बोलेजस्तै खोज्नुहोस्' },
   method3Body: {
@@ -114,8 +135,8 @@ const dict = {
   footExplore: { en: 'Explore', ne: 'हेर्नुहोस्' },
   footDisclaimerTitle: { en: 'Independent', ne: 'स्वतन्त्र' },
   footDisclaimer: {
-    en: 'NepalRegistry is an independent civic directory. It is not operated by, affiliated with, or endorsed by the Government of Nepal. Official sites end in .gov.np; check the address bar before you sign in or pay.',
-    ne: 'नेपाल रजिस्ट्री एक स्वतन्त्र नागरिक निर्देशिका हो। यो नेपाल सरकारद्वारा सञ्चालित, सम्बद्ध वा समर्थित होइन। आधिकारिक साइटहरू .gov.np मा अन्त्य हुन्छन्; लगइन वा भुक्तानी गर्नुअघि ठेगाना जाँच्नुहोस्।',
+    en: 'Nepali Registry is an independent civic directory. It is not operated by, affiliated with, or endorsed by the Government of Nepal. Official sites end in .gov.np; check the address bar before you sign in or pay.',
+    ne: 'नेपाली रजिस्ट्री एक स्वतन्त्र नागरिक निर्देशिका हो। यो नेपाल सरकारद्वारा सञ्चालित, सम्बद्ध वा समर्थित होइन। आधिकारिक साइटहरू .gov.np मा अन्त्य हुन्छन्; लगइन वा भुक्तानी गर्नुअघि ठेगाना जाँच्नुहोस्।',
   },
   footChecked: { en: 'Links checked December 2026', ne: 'लिंकहरू डिसेम्बर २०२६ मा जाँचिएको' },
   footSource: { en: 'Source on GitHub', ne: 'GitHub मा स्रोत' },

@@ -1,160 +1,138 @@
 'use client'
 
-import { useRef, useSyncExternalStore, type CSSProperties } from 'react'
-import dynamic from 'next/dynamic'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { Search } from 'lucide-react'
+import { Fragment, useEffect, useRef, useState, type CSSProperties } from 'react'
+import Link from 'next/link'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { ArrowRight, Search } from 'lucide-react'
+import { portals } from '@/data/portals'
+import { num } from '@/lib/i18n'
 import { useApp } from '@/lib/store'
 import { useModKey } from '@/lib/platform'
-import { num } from '@/lib/i18n'
-import { portals } from '@/data/portals'
-import { Ridgeline } from './Ridgeline'
-import { Seal } from './Seal'
-import { SurveyCursor } from './SurveyCursor'
 
-// Decorative and deterministic, so it renders in the browser instead of inflating the prerendered HTML.
-const Contours = dynamic(() => import('./Contours').then((m) => m.Contours), { ssr: false })
-
-const TRY = ['malpot', 'loksewa', 'nagarikta', 'passport', 'PAN']
+const EXAMPLES = ['passport', 'malpot', 'लोक सेवा', 'PAN', 'nagarikta', 'license', 'राहदानी', 'visa']
 const LIVE = portals.filter((p) => p.verified === 'http').length
 
-const tick = (cb: () => void) => {
-  const id = window.setInterval(cb, 10_000)
-  return () => window.clearInterval(id)
-}
-/** Nepal Standard Time is UTC+05:45. */
-const nepalTime = () => {
-  const d = new Date(Date.now() + 345 * 60_000)
-  return `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`
+function Words({ text }: { text: string }) {
+  return text.split(' ').map((w, i, all) => (
+    <Fragment key={`${w}-${i}`}>
+      <span className="word-mask">
+        <span className="word" style={{ '--i': i } as CSSProperties}>
+          {w}
+        </span>
+      </span>
+      {i < all.length - 1 ? ' ' : ''}
+    </Fragment>
+  ))
 }
 
 export function Hero() {
-  const { t, lang, openPalette } = useApp()
+  const { t, lang, openPalette, paletteOpen } = useApp()
   const mod = useModKey()
-  const ref = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
-  const clock = useSyncExternalStore(tick, nepalTime, () => '')
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '24%'])
-  const farY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 90])
-  const midY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 45])
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -70])
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, reduce ? 1 : 0.1])
-
+  const panel = useRef<HTMLDivElement>(null)
+  const [example, setExample] = useState(0)
   const ne = lang === 'ne'
-  const ledger = [
-    { label: t('statPortals'), value: num(portals.length, lang), live: false },
-    { label: t('statLive'), value: num(LIVE, lang), live: true },
-    { label: t('statProvinces'), value: num(7, lang), live: false },
-  ]
+
+  const { scrollYProgress } = useScroll({ target: panel, offset: ['start start', 'end start'] })
+  const y = useTransform(scrollYProgress, [0, 1], [0, 90])
+  const opacity = useTransform(scrollYProgress, [0, 0.75], [1, 0])
+
+  useEffect(() => {
+    if (reduce || paletteOpen) return
+    const id = window.setInterval(() => {
+      if (!document.hidden) setExample((i) => (i + 1) % EXAMPLES.length)
+    }, 2600)
+    return () => window.clearInterval(id)
+  }, [reduce, paletteOpen])
 
   return (
-    <section id="top" ref={ref} aria-labelledby="hero-title" className="on-night relative isolate overflow-hidden bg-night text-snow">
-      <motion.div aria-hidden="true" className="absolute inset-0 -z-10 will-change-transform" style={{ y: bgY }}>
-        <Contours />
-        <div className="absolute inset-0 bg-[radial-gradient(55%_50%_at_78%_22%,rgb(28_63_148/0.5),transparent_70%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(40%_40%_at_6%_70%,rgb(200_16_46/0.18),transparent_70%)]" />
-      </motion.div>
-      <SurveyCursor area={ref} />
-
-      <div aria-hidden="true" className="rail-draw absolute inset-y-0 left-5 z-10 hidden w-px bg-gradient-to-b from-transparent via-brass/50 to-transparent xl:block" />
-      <div className="fade-up absolute bottom-[max(320px,25vw)] left-5 z-10 hidden -translate-x-1/2 xl:block" style={{ '--i': 6 } as CSSProperties}>
-        <p className="eyebrow origin-center -rotate-90 whitespace-nowrap font-mono text-[10.5px] uppercase tracking-[0.3em] text-[#d9bd85]/80">{t('rail')}</p>
-      </div>
-
-      <motion.div
-        style={{ y: contentY, opacity: contentOpacity }}
-        className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col px-5 pb-[250px] pt-28 sm:pb-[max(320px,25vw)] sm:px-8 md:pt-[7.5rem] xl:pl-14"
+    <section aria-labelledby="hero-title" className="px-[clamp(12px,2.2vw,32px)]">
+      <div
+        ref={panel}
+        className="relative isolate flex min-h-[clamp(500px,70vh,660px)] overflow-hidden rounded-[clamp(28px,3vw,44px)] bg-[linear-gradient(180deg,var(--sky-1),var(--sky-2))]"
       >
-        <div className="fade-up flex items-center justify-between gap-6 font-mono text-[11.5px] uppercase tracking-[0.2em] text-[#d9bd85]" style={{ '--i': 0 } as CSSProperties}>
-          <p className="eyebrow flex items-center gap-3">
-            <span aria-hidden="true" className="h-px w-10 bg-brass" />
-            {t('eyebrow')}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(48%_55%_at_14%_32%,rgb(200_16_46/0.11),transparent_72%),radial-gradient(52%_58%_at_88%_30%,rgb(0_56_147/0.14),transparent_72%)] dark:bg-[radial-gradient(48%_55%_at_14%_32%,rgb(224_48_76/0.14),transparent_72%),radial-gradient(52%_58%_at_88%_30%,rgb(64_120_255/0.16),transparent_72%)]"
+        />
+        <motion.div
+          style={reduce ? undefined : { y, opacity }}
+          className="flex flex-1 flex-col items-center justify-center gap-5 px-5 pb-16 pt-12 text-center will-change-transform sm:pb-20"
+        >
+          <h1
+            id="hero-title"
+            key={lang}
+            className={
+              ne
+                ? 'font-deva-serif text-[clamp(48px,7.4vw,100px)] font-medium leading-[1.25] text-ink'
+                : 'font-serif text-[clamp(56px,9vw,120px)] font-normal leading-none tracking-[-0.055em] text-ink'
+            }
+          >
+            <Words text={t('heroTitle')} />
+          </h1>
+          <p className="fade-up max-w-[34ch] text-balance text-[clamp(18px,2vw,24px)] leading-snug tracking-[-0.01em] text-ink-2" style={{ '--i': 2 } as CSSProperties}>
+            {t('heroSub')}
           </p>
-          <p className="hidden items-center gap-3 tabular-nums sm:flex">
-            <span className="text-snow/55">27.7172° N · 85.3240° E</span>
-            <span aria-hidden="true" className="h-3 w-px bg-brass/50" />
-            <span className="eyebrow">{t('kathmandu')}</span>
-            <span className="min-w-[5ch] text-snow">{clock || '--:--'}</span>
-            <span className="text-snow/55">NPT</span>
-          </p>
-        </div>
 
-        <h1 id="hero-title" className="mt-9 md:mt-10">
-          <span lang="ne" className="mask-line deva font-headline-ne text-[clamp(52px,9vw,150px)] font-medium leading-[1.16] tracking-normal">
-            <span style={{ '--i': 0 } as CSSProperties}>राज्यका सबै ढोका,</span>
-          </span>{' '}
-          <span lang="en" className="mt-1 block font-display text-[clamp(40px,6vw,100px)] leading-[0.94] tracking-[-0.03em] md:pl-[18%]">
-            <span className="mask-line">
-              <span style={{ '--i': 1 } as CSSProperties}>
-                <em className="text-[#ff8a9c]">Every door</em> of the state,
-              </span>
-            </span>{' '}
-            <span className="mask-line md:pl-[14%]">
-              <span style={{ '--i': 2 } as CSSProperties}>
-                in one register<span className="text-crimson">.</span>
+          <button
+            type="button"
+            aria-label={`${t('searchLabel')} (${mod} K)`}
+            aria-haspopup="dialog"
+            onClick={() => openPalette()}
+            onKeyDown={(e) => {
+              if (e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey && e.key !== ' ' && e.key !== '/') {
+                e.preventDefault()
+                openPalette(e.key)
+              }
+            }}
+            className="fade-up group mt-4 flex h-[68px] w-[min(680px,100%)] items-center gap-3 rounded-full border-[1.5px] border-[var(--input-border)] bg-card pl-6 pr-2.5 text-left text-ink-2 shadow-[var(--shadow-input)] transition-[border-color,box-shadow,transform] duration-300 ease-out-expo hover:border-ink hover:shadow-[0_20px_48px_-18px_rgb(0_32_90/0.45)] active:scale-[0.99]"
+            style={{ '--i': 3 } as CSSProperties}
+          >
+            <Search className="size-[22px] shrink-0 text-ink-3" aria-hidden="true" />
+            <span aria-hidden="true" className="flex min-w-0 flex-1 items-baseline gap-[0.35em] overflow-hidden whitespace-nowrap text-[17px]">
+              {t('tryPrefix')}
+              <span className="relative inline-flex h-[1.6em] items-center overflow-hidden">
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.span
+                    key={EXAMPLES[example]}
+                    initial={{ y: '100%', opacity: 0 }}
+                    animate={{ y: '0%', opacity: 1 }}
+                    exit={{ y: '-100%', opacity: 0 }}
+                    transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                    className="inline-block text-ink will-change-transform"
+                  >
+                    “{EXAMPLES[example]}”
+                  </motion.span>
+                </AnimatePresence>
               </span>
             </span>
-          </span>
-        </h1>
-
-        <div className="mt-10 grid items-end gap-10 lg:grid-cols-12">
-          <div className="fade-up lg:col-span-7" style={{ '--i': 2 } as CSSProperties}>
-            <p className="max-w-lg text-[16.5px] leading-relaxed text-snow/75">{t('heroSub')}</p>
-            <button
-              type="button"
-              onClick={() => openPalette()}
-              className="search-ring group mt-7 flex h-[60px] w-full max-w-xl items-center gap-4 rounded-[10px] pl-5 pr-2 text-left md:h-16"
+            <span aria-hidden="true" className="hidden items-center gap-1.5 sm:flex">
+              <span className="kbd">/</span>
+              <span className="kbd">{mod} K</span>
+            </span>
+            <span
+              aria-hidden="true"
+              className="grid size-12 shrink-0 place-items-center rounded-full bg-primary text-primary-ink transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5"
             >
-              <Search className="size-5 shrink-0 text-[#d9bd85] transition-transform duration-500 ease-out-expo group-hover:scale-110" aria-hidden="true" />
-              <span className="flex-1 truncate text-[16px] text-snow/75">
-                <span className="hidden sm:inline">{t('searchCta')}</span>
-                <span className="sm:hidden">{t('searchCtaShort')}</span>
-              </span>
-              <kbd className="hidden rounded-[6px] border border-brass/40 px-2.5 py-1.5 font-mono text-[12px] text-[#e6cf9f] sm:inline" aria-hidden="true">
-                {mod} K
-              </kbd>
-            </button>
-            <p className="mt-4 flex flex-wrap items-center gap-x-1 gap-y-2 font-mono text-[12.5px] text-snow/55">
-              <span className="eyebrow mr-2 uppercase tracking-[0.18em] text-[#d9bd85]/80">{t('try')}</span>
-              {TRY.map((q, i) => (
-                <span key={q} className="flex items-center">
-                  {i > 0 && (
-                    <span aria-hidden="true" className="px-1.5 text-snow/25">
-                      /
-                    </span>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => openPalette(q)}
-                    className="rounded-sm text-snow/85 underline decoration-snow/20 underline-offset-[5px] transition-colors hover:text-white hover:decoration-crimson"
-                  >
-                    {q}
-                  </button>
-                </span>
-              ))}
-            </p>
-          </div>
+              <ArrowRight className="size-5" />
+            </span>
+          </button>
 
-          <div className="fade-up flex items-center gap-6 lg:col-span-5 lg:justify-end" style={{ '--i': 3 } as CSSProperties}>
-            <Seal live={num(LIVE, lang)} total={num(portals.length, lang)} caption={t('sealCaption')} className="seal-stamp size-[104px] shrink-0 md:size-[150px]" />
-            <dl className="w-full max-w-[250px] font-mono text-[12px] uppercase tracking-[0.12em]">
-              {ledger.map((row) => (
-                <div key={row.label} className="flex items-baseline gap-2 border-b border-snow/10 py-2 first:border-t">
-                  <dt className={`text-snow/60 ${ne ? 'font-sans normal-case tracking-normal text-[13px]' : ''}`}>{row.label}</dt>
-                  <span aria-hidden="true" className="flex-1 translate-y-[-3px] border-b border-dotted border-snow/20" />
-                  <dd className="flex items-center gap-2 text-[15px] tabular-nums text-snow">
-                    {row.live && <span className="pulse-dot" aria-hidden="true" />}
-                    {row.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+          <div className="fade-up mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[15px] text-ink-2" style={{ '--i': 4 } as CSSProperties}>
+            <span>
+              <strong className="font-semibold text-ink">{num(portals.length, lang)}</strong> {t('statPortals')}
+            </span>
+            <span className="flex items-center gap-2">
+              <span className="pulse-dot" aria-hidden="true" />
+              <strong className="font-semibold text-ink">{num(LIVE, lang)}</strong> {t('statLive')}
+            </span>
+            <Link href="/registry" className="text-link inline-flex items-center gap-1.5">
+              {t('browseAll')}
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
           </div>
-        </div>
-      </motion.div>
-
-      <Ridgeline far={farY} mid={midY} />
+        </motion.div>
+      </div>
     </section>
   )
 }
