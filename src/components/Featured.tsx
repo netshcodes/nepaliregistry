@@ -32,31 +32,12 @@ function PassportArt() {
   )
 }
 
-function SearchArt() {
-  const chips = [
-    ['malpot', 'मालपोत'],
-    ['loksewa', 'लोक सेवा'],
-    ['rahadani', 'राहदानी'],
-  ]
-  return (
-    <div className="feat-art chips-art" aria-hidden="true">
-      {chips.map(([en, ne], i) => (
-        <span className="chip-pair" key={en} style={{ ['--i' as string]: i }}>
-          <span className="chip">{en}</span>
-          <span className="chip-eq">=</span>
-          <span className="chip ne">{ne}</span>
-        </span>
-      ))}
-    </div>
-  )
-}
-
-export function Featured() {
-  const { t, setPaletteOpen } = useApp()
+export function PassportFeature() {
+  const { t } = useApp()
   const form = portalById.get('emrtds')!
   const dept = portalById.get('passport')!
   return (
-    <section className="section featured" aria-label={t('navTasks')}>
+    <section className="section featured" aria-label={t('featPassportMore')}>
       <article className="feat-card" data-reveal>
         <div className="feat-copy">
           <span className="badge">{t('featPassportBadge')}</span>
@@ -80,24 +61,6 @@ export function Featured() {
           </div>
         </div>
         <PassportArt />
-      </article>
-      <article className="feat-card" data-reveal>
-        <div className="feat-copy">
-          <span className="badge">{t('featSearchBadge')}</span>
-          <h2 className="feat-title">{t('featSearchTitle')}</h2>
-          <div className="feat-actions">
-            <m.button
-              type="button"
-              className="btn btn-primary btn-lg"
-              onClick={() => setPaletteOpen(true)}
-              whileTap={{ scale: 0.96 }}
-              transition={spring.snappy}
-            >
-              {t('featSearchCta')}
-            </m.button>
-          </div>
-        </div>
-        <SearchArt />
       </article>
     </section>
   )

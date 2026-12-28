@@ -2,29 +2,37 @@ import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import { useApp } from '../state'
-import { hostOf, portals, type Category, type Portal } from '../data/portals'
+import { hostOf, portalById, portals, type Category, type Portal } from '../data/portals'
 import { search } from '../lib/fuzzy'
 import { categoryLabel, num } from '../i18n'
 import { Icon } from './Icons'
 import { EASE_OUT, spring } from '../lib/motion'
 
-type Tab = 'all' | Category | 'bookmarked'
-const TABS: Tab[] = ['all', 'ministry', 'service', 'constitutional', 'province', 'bookmarked']
+type Tab = Category | 'bookmarked'
+const TABS: Tab[] = ['ministry', 'service', 'constitutional', 'province', 'bookmarked']
+const PORTAL_HASH = 'portal-'
 
-export function Directory({ standalone = false }: { standalone?: boolean }) {
+/** The registry on /registry: category tabs over the cards, filtered live by the page's search pill. */
+export function Directory({ filter }: { filter: string }) {
   const { t, lang, bookmarks, index } = useApp()
-  const [tab, setTab] = useState<Tab>('all')
-  const [filter, setFilter] = useState('')
+  const [tab, setTab] = useState<Tab>('ministry')
+  const [flash, setFlash] = useState<string | null>(null)
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
   const gridRef = useRef<HTMLUListElement>(null)
 
   useEffect(() => {
     const onTab = (e: Event) => setTab((e as CustomEvent<Tab>).detail)
     const fromHash = () => {
-      const hash = window.location.hash.slice(1) as Tab
-      if (!TABS.includes(hash)) return
-      setTab(hash)
-      document.getElementById('directory')?.scrollIntoView({ behavior: 'smooth' })
+      const hash = decodeURIComponent(window.location.hash.slice(1))
+      if ((TABS as string[]).includes(hash)) {
+        setTab(hash as Tab)
+        document.getElementById('directory')?.scrollIntoView({ behavior: 'smooth' })
+      } else if (hash.startsWith(PORTAL_HASH)) {
+        const p = portalById.get(hash.slice(PORTAL_HASH.length))
+        if (!p) return
+        setTab(p.category)
+        setFlash(p.id)
+      }
     }
     fromHash()
     window.addEventListener('nr:tab', onTab)
@@ -35,6 +43,18 @@ export function Directory({ standalone = false }: { standalone?: boolean }) {
     }
   }, [])
 
+  useEffect(() => {
+    if (!flash) return
+    const raf = requestAnimationFrame(() => {
+      document.getElementById(`${PORTAL_HASH}${flash}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    })
+    const id = window.setTimeout(() => setFlash(null), 2600)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.clearTimeout(id)
+    }
+  }, [flash])
+
   const filtered = useMemo(() => {
     if (!filter.trim()) return portals
     const hits = search(index, filter, portals.length)
@@ -42,7 +62,7 @@ export function Directory({ standalone = false }: { standalone?: boolean }) {
   }, [filter, index])
 
   const counts = useMemo(() => {
-    const c: Record<Tab, number> = { all: filtered.length, ministry: 0, service: 0, constitutional: 0, province: 0, bookmarked: 0 }
+    const c: Record<Tab, number> = { ministry: 0, service: 0, constitutional: 0, province: 0, bookmarked: 0 }
     for (const p of filtered) {
       c[p.category]++
       if (bookmarks.has(p.id)) c.bookmarked++
@@ -50,15 +70,19 @@ export function Directory({ standalone = false }: { standalone?: boolean }) {
     return c
   }, [filtered, bookmarks])
 
+  // A search that misses the open tab moves to the first category it does match.
+  useEffect(() => {
+    if (!filter.trim() || counts[tab] > 0) return
+    const best = TABS.find((x) => counts[x] > 0)
+    if (best) setTab(best)
+  }, [filter, counts, tab])
+
   const visible = useMemo(
-    () =>
-      filtered.filter((p) => (tab === 'all' ? true : tab === 'bookmarked' ? bookmarks.has(p.id) : p.category === tab)),
+    () => filtered.filter((p) => (tab === 'bookmarked' ? bookmarks.has(p.id) : p.category === tab)),
     [filtered, tab, bookmarks],
   )
 
-  const tabLabel = (x: Tab) =>
-    x === 'all' ? t('all') : x === 'bookmarked' ? t('bookmarked') : categoryLabel[x][lang]
-  const tabAlt = (x: Tab) => (x === 'all' || x === 'bookmarked' || lang === 'ne' ? null : categoryLabel[x].ne)
+  const tabLabel = (x: Tab) => (x === 'bookmarked' ? t('bookmarked') : categoryLabel[x][lang])
 
   const onTabKey = (e: React.KeyboardEvent, i: number) => {
     let next = -1
@@ -73,16 +97,7 @@ export function Directory({ standalone = false }: { standalone?: boolean }) {
   }
 
   return (
-    <section className={`section directory${standalone ? ' standalone' : ''}`} id="directory" aria-labelledby={standalone ? 'page-title' : 'dir-title'}>
-      {!standalone && (
-        <div className="section-head" data-reveal>
-          <h2 id="dir-title" className="display-md">{t('registry')}</h2>
-          <p className="section-sub">
-            <strong>{num(portals.length, lang)}</strong> {t('registrySub')}
-          </p>
-        </div>
-      )}
-
+    <section className="section directory standalone" id="directory" aria-labelledby="page-title">
       <div className="dir-controls">
         <div className="tabs" role="tablist" aria-label={t('navDirectory')}>
           {TABS.map((x, i) => {
@@ -107,7 +122,6 @@ export function Directory({ standalone = false }: { standalone?: boolean }) {
                 <span className="tab-content">
                   {x === 'bookmarked' && <Icon name="bookmark" size={15} />}
                   <span>{tabLabel(x)}</span>
-                  {tabAlt(x) && <span className="tab-alt ne">{tabAlt(x)}</span>}
                   <span className="tab-count">
                     <AnimatePresence mode="popLayout" initial={false}>
                       <m.span
@@ -126,26 +140,10 @@ export function Directory({ standalone = false }: { standalone?: boolean }) {
             )
           })}
         </div>
-        <label className="filter">
-          <span className="sr-only">{t('filterLabel')}</span>
-          <Icon name="search" size={18} />
-          <input
-            type="search"
-            value={filter}
-            placeholder={t('filterPlaceholder')}
-            onChange={(e) => setFilter(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'ArrowDown') {
-                e.preventDefault()
-                gridRef.current?.querySelector<HTMLElement>('.card-link')?.focus()
-              }
-            }}
-          />
-        </label>
       </div>
 
       <div id="dir-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
-        {standalone && <h2 className="sr-only">{tabLabel(tab)}</h2>}
+        <h2 className="sr-only">{tabLabel(tab)}</h2>
         <p className="sr-only" aria-live="polite">
           {num(visible.length, lang)} {t(visible.length === 1 ? 'resultCount' : 'resultsCount')}
         </p>
@@ -157,7 +155,7 @@ export function Directory({ standalone = false }: { standalone?: boolean }) {
           <ul className="grid" ref={gridRef} role="list" onKeyDown={(e) => gridKeys(e, gridRef.current)}>
             <AnimatePresence mode="popLayout" initial={false}>
               {visible.map((p, i) => (
-                <Card key={p.id} portal={p} order={i} />
+                <Card key={p.id} portal={p} order={i} flash={flash === p.id} />
               ))}
             </AnimatePresence>
           </ul>
@@ -188,7 +186,7 @@ function gridKeys(e: React.KeyboardEvent, grid: HTMLUListElement | null) {
   }
 }
 
-const Card = memo(function Card({ portal: p, order }: { portal: Portal; order: number }) {
+const Card = memo(function Card({ portal: p, order, flash }: { portal: Portal; order: number; flash: boolean }) {
   const { t, lang, bookmarks, toggleBookmark, copyUrl } = useApp()
   const marked = bookmarks.has(p.id)
   const primary = lang === 'ne' ? p.nameNe : p.nameEn
@@ -200,7 +198,8 @@ const Card = memo(function Card({ portal: p, order }: { portal: Portal; order: n
   return (
     <m.li
       layout="position"
-      className="card"
+      id={`${PORTAL_HASH}${p.id}`}
+      className={flash ? 'card flash' : 'card'}
       initial={{ opacity: 0, y: 14, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1, transition: { ...spring.soft, delay: Math.min(order, 12) * 0.018 } }}
       exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.14 } }}
