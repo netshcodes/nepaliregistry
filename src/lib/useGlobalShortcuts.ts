@@ -1,22 +1,28 @@
+'use client'
+
 import { useEffect } from 'react'
-import { useApp } from '../state'
+import { useApp } from './store'
 
-const isTypingTarget = (el: EventTarget | null) =>
-  el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
+const isTyping = (el: Element | null) =>
+  el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || (el instanceof HTMLElement && el.isContentEditable)
 
+/** "/" and ⌘K / Ctrl+K open the command palette from anywhere on the page. */
 export function useGlobalShortcuts() {
-  const { paletteOpen, setPaletteOpen } = useApp()
+  const { paletteOpen, openPalette, closePalette } = useApp()
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
-        setPaletteOpen(!paletteOpen)
-      } else if (e.key === '/' && !paletteOpen && !isTypingTarget(e.target)) {
+        if (paletteOpen) closePalette()
+        else openPalette()
+        return
+      }
+      if (e.key === '/' && !paletteOpen && !isTyping(document.activeElement)) {
         e.preventDefault()
-        setPaletteOpen(true)
+        openPalette()
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [paletteOpen, setPaletteOpen])
+  }, [paletteOpen, openPalette, closePalette])
 }

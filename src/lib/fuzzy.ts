@@ -1,5 +1,5 @@
-import type { Portal } from '../data/portals'
-import { hostOf } from '../data/portals'
+import type { Portal } from '@/data/portals'
+import { hostOf } from '@/data/portals'
 
 const DEVANAGARI = /[\u0900-\u097F]/
 const NON_WORD = new RegExp('[^a-z0-9\\u0900-\\u097F]+', 'g')

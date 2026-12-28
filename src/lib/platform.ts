@@ -1,9 +1,14 @@
+'use client'
+
 import { useSyncExternalStore } from 'react'
 
-const noop = () => () => {}
-const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform)
+const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
 
-/** Platform modifier label; renders "Ctrl" on the server so hydration matches, then corrects on Macs. */
+/** "⌘" on Apple devices, "Ctrl" elsewhere; "Ctrl" during prerender so hydration matches. */
 export function useModKey() {
-  return useSyncExternalStore(noop, () => (isMac() ? '⌘' : 'Ctrl'), () => 'Ctrl')
+  return useSyncExternalStore(
+    () => () => {},
+    () => (isMac() ? '⌘' : 'Ctrl'),
+    () => 'Ctrl',
+  )
 }

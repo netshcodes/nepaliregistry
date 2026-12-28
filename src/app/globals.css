@@ -1,0 +1,335 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+  --canvas: #faf7f2;
+  --card: #ffffff;
+  --line: #e4dfd5;
+  --line-strong: #cfc7b8;
+  --ink: #121826;
+  --ink-2: #474d5c;
+  --ink-3: #626876;
+  --crimson: #c8102e;
+  --crimson-hover: #a80d26;
+  --crimson-ink: #b30e29;
+  --brass: #b8924a;
+  --brass-ink: #7a5c24;
+  --royal: #1c3f94;
+  --emerald: #0e8a5a;
+  --emerald-ink: #0b6e48;
+  --tint: rgb(28 63 148 / 0.06);
+  --shadow-card: 0 1px 2px rgb(18 24 38 / 0.04), 0 2px 8px -2px rgb(18 24 38 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(18 24 38 / 0.04), 0 18px 40px -14px rgb(18 24 38 / 0.22);
+  --glow: rgb(200 16 46 / 0.35);
+}
+
+[data-theme='dark'] {
+  --canvas: #0a0d14;
+  --card: #131824;
+  --line: #232b3e;
+  --line-strong: #34405a;
+  --ink: #eef0f5;
+  --ink-2: #b3b9c8;
+  --ink-3: #8f97aa;
+  --crimson: #d0203d;
+  --crimson-hover: #e0304c;
+  --crimson-ink: #ff7a90;
+  --brass: #c9a560;
+  --brass-ink: #d4b273;
+  --royal: #91b0ff;
+  --emerald: #34d399;
+  --emerald-ink: #4ade9f;
+  --tint: rgb(145 176 255 / 0.08);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 22px 44px -16px rgb(0 0 0 / 0.75);
+  --glow: rgb(255 92 118 / 0.45);
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-crimson: var(--crimson);
+  --color-crimson-hover: var(--crimson-hover);
+  --color-crimson-ink: var(--crimson-ink);
+  --color-brass: var(--brass);
+  --color-brass-ink: var(--brass-ink);
+  --color-royal: var(--royal);
+  --color-emerald: var(--emerald);
+  --color-emerald-ink: var(--emerald-ink);
+  --color-tint: var(--tint);
+  --color-night: #0b132b;
+  --color-night-2: #121c3d;
+  --color-snow: #f4f1ea;
+
+  --font-display: var(--font-instrument), var(--font-deva-serif), 'Times New Roman', serif;
+  --font-deva-display: var(--font-deva-serif), var(--font-instrument), serif;
+  --font-sans: var(--font-jakarta), var(--font-deva-sans), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--canvas);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 96px;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html[data-lang='ne'] body {
+    font-family: var(--font-deva-sans), var(--font-jakarta), sans-serif;
+  }
+
+  /* A visitor who chose Nepali sees the page once the client has switched language. */
+  html[data-lang='ne']:not([data-ready]) main {
+    visibility: hidden;
+  }
+
+  ::selection {
+    background: rgb(200 16 46 / 0.18);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--crimson);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .on-night :focus-visible {
+    outline-color: #f4f1ea;
+  }
+
+  button,
+  [role='button'] {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .kbd {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink-2);
+    box-shadow: inset 0 -1px 0 var(--line);
+  }
+
+  .hairline-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--brass) 20%, var(--brass) 80%, transparent);
+    opacity: 0.55;
+  }
+}
+
+/* Hero intro runs in CSS so it plays on the prerendered HTML before JavaScript arrives. */
+.mask-line {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.mask-line > span {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mask-line > span {
+    animation: mask-rise 1.15s var(--ease-out-expo) both;
+    animation-delay: calc(0.12s + var(--i, 0) * 0.11s);
+  }
+
+  .fade-up {
+    animation: fade-up 0.9s var(--ease-out-expo) both;
+    animation-delay: calc(0.35s + var(--i, 0) * 0.08s);
+  }
+
+  .contour-drift {
+    animation: contour-drift var(--dur, 60s) ease-in-out infinite alternate;
+  }
+
+  .contour-trace {
+    stroke-dasharray: 0.08 0.92;
+    animation: contour-trace var(--dur, 14s) linear infinite;
+  }
+
+  .pulse-dot::after {
+    animation: pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+}
+
+@keyframes mask-rise {
+  from {
+    transform: translateY(100%);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    transform: translateY(0);
+    clip-path: inset(0 0 -20% 0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes contour-drift {
+  to {
+    transform: translate(var(--dx, 18px), var(--dy, -10px)) rotate(var(--rot, 1.5deg));
+  }
+}
+
+@keyframes contour-trace {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  80%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.pulse-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--emerald);
+  flex: none;
+}
+
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--emerald);
+  opacity: 0;
+}
+
+/* Cursor-following spotlight on portal cards: a radial glow masked to the 1px border. */
+.spotlight {
+  --mx: 50%;
+  --my: 50%;
+  --spot: 0;
+}
+
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(240px circle at var(--mx) var(--my), var(--glow), transparent 65%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: var(--spot);
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx) var(--my), var(--tint), transparent 60%);
+  opacity: var(--spot);
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+/* Animated gradient border on the hero search bar. */
+.search-ring {
+  --angle: 0deg;
+  background:
+    linear-gradient(#111a36, #111a36) padding-box,
+    conic-gradient(from var(--angle), rgb(244 241 234 / 0.16), rgb(244 241 234 / 0.16)) border-box;
+  border: 1px solid transparent;
+  transition: box-shadow 0.4s ease;
+}
+
+.search-ring:hover,
+.search-ring:focus-visible {
+  background:
+    linear-gradient(#111a36, #111a36) padding-box,
+    conic-gradient(from var(--angle), #c8102e, #b8924a, #1c3f94, #6d8bff, #c8102e) border-box;
+  box-shadow:
+    0 0 0 6px rgb(200 16 46 / 0.12),
+    0 24px 60px -20px rgb(200 16 46 / 0.45);
+  outline: none;
+}
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .search-ring:hover,
+  .search-ring:focus-visible {
+    animation: spin-angle 4s linear infinite;
+  }
+}
+
+@keyframes spin-angle {
+  to {
+    --angle: 360deg;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
