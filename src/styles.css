@@ -260,8 +260,8 @@ kbd {
 .icon-btn {
   display: inline-grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   color: var(--ink-2);
   transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
@@ -274,6 +274,9 @@ kbd {
 }
 
 .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-weight: 500;
   color: var(--badge-ink);
   text-decoration: underline dotted;
@@ -511,8 +514,8 @@ kbd {
 
 /* The logo's box grows to a 44px tap target without moving anything. */
 .logo {
-  padding-block: 6px;
-  margin-block: -6px;
+  padding-block: 7px;
+  margin-block: -7px;
 }
 
 .header-controls {
@@ -1420,11 +1423,11 @@ h1.stack {
   font-family: var(--font-sans);
   position: absolute;
   right: 22px;
-  bottom: 10px;
+  bottom: 0;
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  min-height: 24px;
+  min-height: 44px;
   font-size: 11px;
   color: var(--ink-2);
   text-decoration: none;
@@ -1458,7 +1461,7 @@ h1.stack {
 
   .map-credit {
     right: 16px;
-    bottom: 6px;
+    bottom: -4px;
   }
 }
 
@@ -1896,7 +1899,7 @@ h1.stack {
 .tab {
   position: relative;
   flex: none;
-  height: 40px;
+  height: 44px;
   padding: 0 14px;
   border-radius: 999px;
   font-size: 15px;
@@ -2401,6 +2404,9 @@ h1.stack {
 .foot-links a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   gap: 6px;
   text-decoration: none;
   border-radius: 6px;
@@ -2998,14 +3004,6 @@ h1.stack {
     height: 20px;
   }
 
-  .icon-btn {
-    width: 44px;
-    height: 44px;
-  }
-
-  .tab {
-    height: 44px;
-  }
 
   .hero-search-go {
     width: 44px;

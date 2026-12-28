@@ -93,8 +93,8 @@ const dict = {
   footLeft: { en: 'Independent civic project.\nNot affiliated with the Government of Nepal.', ne: 'स्वतन्त्र नागरिक परियोजना।\nनेपाल सरकारसँग आबद्ध छैन।' },
   footCenter: { en: 'Every office,\none registry', ne: 'सबै निकाय,\nएउटै दर्ता' },
   footRight: { en: 'Links checked\n27–28 December 2026', ne: 'लिंक जाँच मिति\n२७–२८ डिसेम्बर २०२६' },
-  footStatus: { en: 'live', ne: 'प्रत्यक्ष' },
-  footDns: { en: 'DNS-verified', ne: 'DNS-प्रमाणित' },
+  footStatus: { en: 'HTTP verified', ne: 'HTTP प्रमाणित' },
+  footDns: { en: 'DNS verified', ne: 'DNS प्रमाणित' },
   source: { en: 'Source code', ne: 'स्रोत कोड' },
   skip: { en: 'Skip to content', ne: 'सामग्रीमा जानुहोस्' },
   registryPageSub: {
