@@ -3,7 +3,7 @@ import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import { useApp } from '../state'
 import { hostOf, portalById, portals, type Category, type Portal } from '../data/portals'
-import { categoryLabel, num, type Key } from '../i18n'
+import { categoryLabel, num, translate, type Key } from '../i18n'
 import { Icon } from './Icons'
 import { EASE_OUT, spring } from '../lib/motion'
 
@@ -69,6 +69,7 @@ export function Directory() {
   )
 
   const tabLabel = (x: Tab) => (x === 'bookmarked' ? t('bookmarked') : categoryLabel[x][lang])
+  const tabLabelEn = (x: Tab) => (x === 'bookmarked' ? translate('en')('bookmarked') : categoryLabel[x].en)
 
   const onTabKey = (e: React.KeyboardEvent, i: number) => {
     let next = -1
@@ -105,9 +106,9 @@ export function Directory() {
                 onKeyDown={(e) => onTabKey(e, i)}
               >
                 {selected && <m.span layoutId="tab-thumb" className="tab-thumb" transition={spring.snappy} />}
-                <span className="tab-content">
+                <span className="tab-content" lang="en">
                   {x === 'bookmarked' && <Icon name="bookmark" size={15} />}
-                  <span>{tabLabel(x)}</span>
+                  <span>{tabLabelEn(x)}</span>
                   <span className="tab-count">
                     <AnimatePresence mode="popLayout" initial={false}>
                       <m.span
@@ -117,7 +118,7 @@ export function Directory() {
                         exit={{ y: -8, opacity: 0 }}
                         transition={{ duration: 0.22, ease: EASE_OUT }}
                       >
-                        {num(counts[x], lang)}
+                        {counts[x]}
                       </m.span>
                     </AnimatePresence>
                   </span>

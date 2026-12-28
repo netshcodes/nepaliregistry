@@ -1831,6 +1831,7 @@ h1.stack {
 }
 
 .tab-content {
+  font-family: var(--font-sans);
   position: relative;
   display: inline-flex;
   align-items: center;
