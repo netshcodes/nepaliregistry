@@ -23,7 +23,7 @@ const dict = {
   },
   searchCta: { en: 'Search ministries, services, offices…', ne: 'मन्त्रालय, सेवा, कार्यालय खोज्नुहोस्…' },
   searchCtaShort: { en: 'Search the registry…', ne: 'दर्तामा खोज्नुहोस्…' },
-  try: { en: 'Try', ne: 'खोजेर हेर्नुहोस्' },
+  try: { en: 'Frequent', ne: 'बढी खोजिएका' },
   rail: { en: 'An independent register of .gov.np', ne: '.gov.np को स्वतन्त्र दर्ता' },
   kathmandu: { en: 'Kathmandu', ne: 'काठमाडौं' },
   sealCaption: { en: 'LIVE', ne: 'प्रत्यक्ष' },
