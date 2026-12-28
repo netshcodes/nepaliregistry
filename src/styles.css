@@ -3773,32 +3773,21 @@ h1.stack,
   position: relative;
   z-index: 1;
   display: grid;
-  gap: 10px;
-  margin-top: 4px;
+  gap: 18px;
+  margin-top: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+
+.card-fact {
+  min-width: 0;
 }
 
 .card-fact h4 {
-  margin: 0 0 4px;
-  font-size: 13px;
+  margin: 0 0 6px;
+  font-size: 14px;
   font-weight: 650;
-  color: var(--ink-2);
-}
-
-.card-facts a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-
-.detail-apply:hover {
-  text-decoration: underline;
-}
-
-.detail-apply {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
   color: var(--ink);
 }
 
@@ -3812,15 +3801,162 @@ h1.stack,
   min-height: 44px;
 }
 
+.fact-groups {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
 .fact-list {
   margin: 0;
   padding-left: 1.1em;
+  display: grid;
+  gap: 4px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
 }
 
-.fact-source {
-  margin-top: 4px;
-  font-size: 14px;
+.detail .fact-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
   color: var(--ink-2);
+}
+
+.fact-source a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 6px;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  color: var(--ink-2);
+}
+
+.fact-source a > .stack {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fact-table {
+  border-radius: var(--r-sm);
+  background: var(--card);
+  min-width: 0;
+}
+
+.fact-nested {
+  padding-bottom: 10px;
+}
+
+.fact-nested .fact-table {
+  background: var(--tint);
+}
+
+.fact-table > .fact-nested {
+  margin-inline: 10px;
+}
+
+.detail-services .card:has(.card-facts) {
+  padding-bottom: 20px;
+}
+
+.fact-table summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.fact-table summary::-webkit-details-marker {
+  display: none;
+}
+
+.fact-table summary::after {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 2px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.fact-table[open] > summary::after {
+  transform: rotate(-135deg);
+}
+
+.fact-table > :not(summary) {
+  margin-inline: 14px;
+}
+
+.detail .fact-note {
+  margin: 0 14px 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.fact-rows {
+  margin-block: 0;
+  display: grid;
+}
+
+.fact-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.fact-row dt {
+  flex: 1 1 10em;
+  min-width: 0;
+  color: var(--ink-2);
+}
+
+.fact-row dd {
+  margin: 0 0 0 auto;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.fact-row dd .stack {
+  justify-items: end;
+  text-align: end;
+}
+
+.detail .fact-table .fact-source {
+  margin: 0 14px;
+  border-top: 1px solid var(--line);
+}
+
+.detail h3,
+.detail h4,
+.detail summary,
+.detail dt,
+.detail dd {
+  font-family: var(--font-sans);
 }
 
 @media (max-width: 420px) {
@@ -3831,6 +3967,11 @@ h1.stack,
 
   .office-hero {
     padding: 18px 16px 20px;
+  }
+
+  .detail-services .card,
+  .verify-card {
+    padding: 18px 16px 12px;
   }
 }
 

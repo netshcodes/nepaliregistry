@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { useApp } from '../state'
 import { hostOf, portalById, type Portal } from '../data/portals'
 import type { Service } from '../data/services'
-import { publishedFacts, type PageFacts, type SourcedFact } from '../data/facts'
+import { facts, publishedFacts, type FactField, type SourcedFact } from '../data/facts'
 import { categoryLabel, type Lang } from '../i18n'
 import { Link } from '../lib/router'
 import { pageHref, servicesOn, sitesOn } from '../lib/pages'
@@ -148,30 +148,94 @@ function Verification({ portal, ofOffice }: { portal: Portal; ofOffice: boolean 
   )
 }
 
-function FactList({ items }: { items: SourcedFact[] }) {
-  const { lang } = useApp()
+const sourceHost = (url: string) => new URL(url).hostname.replace(/^www\./, '')
+
+function FactSource({ fact }: { fact: SourcedFact }) {
+  const { t } = useApp()
   return (
-    <ul className="fact-list">
-      {items.map((f) => (
-        <li key={`${f.sourceUrl}-${f.checkedOn}-${f.valueEn}`}>
-          <Pair en={f.valueEn} ne={f.valueNe} />
-          <p className="fact-source">
-            <a href={f.sourceUrl} target="_blank" rel="noopener noreferrer">
-              <Pair en="Source" ne="स्रोत" />
-              <span className="sr-only"> ({lang === 'ne' ? 'नयाँ ट्याबमा खुल्छ' : 'opens in a new tab'})</span>
-            </a>
-            {' · '}
-            <time dateTime={f.checkedOn}>
-              <Pair en={formatCheckDate(f.checkedOn, 'en')} ne={formatCheckDate(f.checkedOn, 'ne')} />
-            </time>
-          </p>
-        </li>
-      ))}
-    </ul>
+    <p className="fact-source">
+      <a href={fact.sourceUrl} target="_blank" rel="noopener noreferrer">
+        <Pair en={`Source: ${sourceHost(fact.sourceUrl)}`} ne={`स्रोत: ${sourceHost(fact.sourceUrl)}`} />
+        <span className="sr-only"> ({t('opensNewTab')})</span>
+      </a>
+      <span aria-hidden="true">·</span>
+      <time dateTime={fact.checkedOn}>
+        <Pair en={formatCheckDate(fact.checkedOn, 'en')} ne={formatCheckDate(fact.checkedOn, 'ne')} />
+      </time>
+    </p>
   )
 }
 
-const FACTS: { field: keyof PageFacts; id: string; en: string; ne: string }[] = [
+/** Consecutive facts from one source share a single source link. */
+function FactList({ items, tableLabel }: { items: SourcedFact[]; tableLabel?: { en: string; ne: string } }) {
+  if (tableLabel) {
+    return (
+      <details className="fact-table">
+        <summary>
+          <Pair en={tableLabel.en} ne={tableLabel.ne} />
+        </summary>
+        <div className="fact-nested">
+          <FactList items={items} />
+        </div>
+      </details>
+    )
+  }
+  const groups: SourcedFact[][] = []
+  for (const f of items) {
+    const last = groups[groups.length - 1]
+    const prev = last?.[0]
+    if (prev && !prev.rows && !f.rows && prev.sourceUrl === f.sourceUrl && prev.checkedOn === f.checkedOn) last.push(f)
+    else groups.push([f])
+  }
+  return (
+    <div className="fact-groups">
+      {groups.map((group) => {
+        const f = group[0]
+        if (f.rows) {
+          return (
+            <details key={f.valueEn} className="fact-table">
+              <summary>
+                <Pair en={f.valueEn} ne={f.valueNe} />
+              </summary>
+              {f.noteEn && f.noteNe && (
+                <p className="fact-note">
+                  <Pair en={f.noteEn} ne={f.noteNe} />
+                </p>
+              )}
+              <dl className="fact-rows">
+                {f.rows.map((r) => (
+                  <div key={r.labelEn} className="fact-row">
+                    <dt>
+                      <Pair en={r.labelEn} ne={r.labelNe} />
+                    </dt>
+                    <dd>
+                      <Pair en={r.valueEn} ne={r.valueNe} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <FactSource fact={f} />
+            </details>
+          )
+        }
+        return (
+          <div key={`${f.sourceUrl}-${f.valueEn}`} className="fact-group">
+            <ul className="fact-list">
+              {group.map((item) => (
+                <li key={item.valueEn}>
+                  <Pair en={item.valueEn} ne={item.valueNe} />
+                </li>
+              ))}
+            </ul>
+            <FactSource fact={f} />
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+const FACTS: { field: FactField; id: string; en: string; ne: string }[] = [
   { field: 'documents', id: 'detail-documents', en: 'Required documents', ne: 'आवश्यक कागजात' },
   { field: 'fees', id: 'detail-fees', en: 'Fees', ne: 'शुल्क' },
   { field: 'processingTime', id: 'detail-time', en: 'Processing time', ne: 'लाग्ने समय' },
@@ -215,7 +279,7 @@ function CardFacts({ slug }: { slug: string }) {
           <h4>
             <Pair en={f.en} ne={f.ne} />
           </h4>
-          <FactList items={f.items} />
+          <FactList items={f.items} tableLabel={f.field === 'fees' ? facts[slug]?.feeTables : undefined} />
         </section>
       ))}
     </div>
@@ -255,7 +319,6 @@ function ServiceCard({
       <p className="card-desc" id={descId}>
         <Pair en={descEn} ne={descNe} />
       </p>
-      <CardFacts slug={factSlug} />
       <div className="card-foot">
         <span className="card-host" lang="en">
           {hostOf(href)}
@@ -264,6 +327,7 @@ function ServiceCard({
           <Icon name="external" size={17} />
         </span>
       </div>
+      <CardFacts slug={factSlug} />
     </li>
   )
 }
