@@ -1,6 +1,6 @@
-/* NepaliRegistry, modeled on america.gov's 2026 design language:
-   sky hero panel, oversized serif display, grotesque UI text, navy pill buttons,
-   soft tinted tiles and squircle-ish radii. */
+/* NepaliRegistry: america.gov's layout language (sky hero panel, oversized serif display,
+   pill controls, floating menu and search dock) dressed in Nepal's colours: flag crimson
+   and deep blue, Himalayan dawn skies, ridge silhouettes and sparing Dhaka-weave accents. */
 
 :root {
   --font-sans: 'Instrument Sans Variable', 'Noto Sans Devanagari Variable', 'Helvetica Neue', Arial, sans-serif;
@@ -23,76 +23,94 @@
 :root,
 [data-theme='light'] {
   color-scheme: light;
-  --bg: #ffffff;
-  --ink: #000c1f;
-  --ink-2: rgb(0 12 31 / 0.68);
-  --ink-3: rgb(0 12 31 / 0.48);
-  --line: rgb(0 12 31 / 0.1);
-  --line-strong: rgb(0 12 31 / 0.22);
-  --primary: #002664;
-  --primary-hover: #0b3a85;
+  --bg: #fffdfa;
+  --ink: #0f1730;
+  --ink-2: rgb(15 23 48 / 0.7);
+  --ink-3: rgb(15 23 48 / 0.6);
+  --line: rgb(15 23 48 / 0.1);
+  --line-strong: rgb(15 23 48 / 0.22);
+  --primary: #c8102e;
+  --primary-hover: #a50d26;
   --primary-ink: #ffffff;
-  --tint: rgb(0 38 100 / 0.045);
-  --tint-hover: rgb(0 38 100 / 0.08);
-  --panel: #f1f3f7;
+  --blue: #003893;
+  --tint: rgb(0 56 147 / 0.045);
+  --tint-hover: rgb(0 56 147 / 0.08);
+  --panel: #f7f1ea;
   --card: #ffffff;
-  --badge-bg: #dce8fa;
-  --badge-ink: #0a47a3;
-  --sky-1: #e6ebf1;
-  --sky-2: #dbe3ec;
-  --cloud: rgb(255 255 255 / 0.75);
-  --ridge-far: rgb(255 255 255 / 0.42);
-  --ridge-near: rgb(255 255 255 / 0.5);
-  --ridge-snow: rgb(255 255 255 / 0.9);
+  --badge-bg: #e4ebf7;
+  --badge-ink: #003893;
+  /* Himalayan dawn: cold sky overhead warming to alpenglow at the ridgeline. */
+  --sky-1: #eaeef5;
+  --sky-2: #f6e3d6;
+  --cloud: rgb(255 255 255 / 0.72);
+  --ridge-far: rgb(0 56 147 / 0.09);
+  --ridge-mid: rgb(255 255 255 / 0.38);
+  --ridge-near: rgb(255 255 255 / 0.62);
+  --ridge-snow: rgb(255 255 255 / 0.95);
+  --contour: rgb(0 56 147 / 0.13);
   --input-bg: #ffffff;
-  --input-border: rgb(0 12 31 / 0.38);
-  --shadow-input: 0 10px 30px -12px rgb(0 20 60 / 0.25);
-  --shadow-pop: 0 24px 60px -20px rgb(0 12 31 / 0.35), 0 2px 8px rgb(0 12 31 / 0.06);
-  --scrim: rgb(225 228 233 / 0.55);
-  --mark: #fff1a8;
+  --input-border: rgb(15 23 48 / 0.36);
+  --shadow-input: 0 10px 30px -12px rgb(110 30 40 / 0.24);
+  --shadow-pop: 0 24px 60px -20px rgb(15 23 48 / 0.35), 0 2px 8px rgb(15 23 48 / 0.06);
+  --scrim: rgb(236 230 224 / 0.55);
+  --mark: rgb(220 20 60 / 0.14);
   --crimson: #c8102e;
   --ok: #1a7f37;
-  --cat-ministry: #0a47a3;
+  --cat-ministry: #003893;
   --cat-service: #13652b;
   --cat-constitutional: #7a4700;
   --cat-province: #b0133a;
+  --dhaka-1: #c8102e;
+  --dhaka-2: #003893;
+  --dhaka-3: #0f1730;
+  --dhaka-4: #f3c969;
+  --dhaka-bg: #fbf3e6;
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0b0d12;
-  --ink: #f5f7fa;
-  --ink-2: rgb(245 247 250 / 0.72);
-  --ink-3: rgb(245 247 250 / 0.5);
-  --line: rgb(255 255 255 / 0.1);
-  --line-strong: rgb(255 255 255 / 0.24);
-  --primary: #1769d1;
-  --primary-hover: #2c7de4;
+  --bg: #0b0f1d;
+  --ink: #f4f1ea;
+  --ink-2: rgb(244 241 234 / 0.72);
+  --ink-3: rgb(244 241 234 / 0.58);
+  --line: rgb(244 241 234 / 0.1);
+  --line-strong: rgb(244 241 234 / 0.24);
+  --primary: #d6294a;
+  --primary-hover: #e4415f;
   --primary-ink: #ffffff;
-  --tint: rgb(255 255 255 / 0.045);
-  --tint-hover: rgb(255 255 255 / 0.08);
-  --panel: #141821;
-  --card: #11141a;
-  --badge-bg: rgb(64 140 255 / 0.18);
-  --badge-ink: #a8c9ff;
-  --sky-1: #161b24;
-  --sky-2: #1c232e;
+  --blue: #8db0ff;
+  --tint: rgb(244 241 234 / 0.045);
+  --tint-hover: rgb(244 241 234 / 0.08);
+  --panel: #131a2d;
+  --card: #0f1426;
+  --badge-bg: rgb(90 140 255 / 0.18);
+  --badge-ink: #b3caff;
+  /* Night over the range: deep flag blue easing into a dusk violet. */
+  --sky-1: #111936;
+  --sky-2: #22183a;
   --cloud: rgb(255 255 255 / 0.05);
-  --ridge-far: rgb(255 255 255 / 0.05);
+  --ridge-far: rgb(140 170 255 / 0.07);
+  --ridge-mid: rgb(255 255 255 / 0.05);
   --ridge-near: rgb(255 255 255 / 0.08);
-  --ridge-snow: rgb(255 255 255 / 0.18);
-  --input-bg: #0b0d12;
+  --ridge-snow: rgb(255 255 255 / 0.22);
+  --contour: rgb(170 195 255 / 0.12);
+  --input-bg: #0b0f1d;
   --input-border: rgb(255 255 255 / 0.4);
   --shadow-input: 0 10px 30px -12px rgb(0 0 0 / 0.6);
   --shadow-pop: 0 24px 60px -20px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(255 255 255 / 0.08);
-  --scrim: rgb(5 7 10 / 0.6);
-  --mark: rgb(255 214 64 / 0.3);
-  --crimson: #ff5c73;
+  --scrim: rgb(5 7 14 / 0.6);
+  --mark: rgb(255 107 129 / 0.28);
+  --crimson: #ff6b81;
   --ok: #4ac26b;
-  --cat-ministry: #7fb0ff;
+  --cat-ministry: #8db0ff;
   --cat-service: #5fd17f;
   --cat-constitutional: #f0b45c;
   --cat-province: #ff7d96;
+  --dhaka-1: #e4415f;
+  --dhaka-2: #6f95f0;
+  --dhaka-3: #f4f1ea;
+  --dhaka-4: #e8b94f;
+  --dhaka-bg: #151a2e;
 }
 
 *,
@@ -157,7 +175,7 @@ kbd {
 }
 
 .ne,
-:lang(ne) {
+html:lang(ne) body {
   font-family: var(--font-ne);
 }
 
@@ -173,7 +191,7 @@ kbd {
   border: 0;
 }
 
-/* america.gov's double focus ring: page-colored gap, then ink */
+/* Double focus ring: page-colored gap, then ink. */
 :focus-visible {
   outline: none;
   box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink);
@@ -234,7 +252,7 @@ kbd {
 .btn-lg {
   height: 52px;
   padding: 0 26px;
-  box-shadow: 0 10px 24px -10px rgb(0 38 100 / 0.55);
+  box-shadow: 0 10px 24px -10px rgb(200 16 46 / 0.4);
 }
 
 .icon-btn {
@@ -564,7 +582,7 @@ kbd {
 
 .hero-search:hover {
   border-color: var(--ink);
-  box-shadow: 0 16px 40px -14px rgb(0 20 60 / 0.35);
+  box-shadow: 0 16px 40px -14px rgb(110 30 40 / 0.3);
 }
 
 .hero-search:active {
@@ -693,7 +711,7 @@ kbd {
   inset: 0;
   border-radius: 999px;
   background: var(--card);
-  box-shadow: 0 1px 4px rgb(0 12 31 / 0.18);
+  box-shadow: 0 1px 4px rgb(15 23 48 / 0.18);
 }
 
 .seg-content {
@@ -866,7 +884,7 @@ kbd {
   background: var(--card);
   color: var(--primary);
   margin-bottom: 14px;
-  box-shadow: 0 1px 2px rgb(0 12 31 / 0.08);
+  box-shadow: 0 1px 2px rgb(15 23 48 / 0.08);
 }
 
 [data-theme='dark'] .task-icon {
@@ -960,7 +978,7 @@ kbd {
   width: 190px;
   height: 220px;
   margin: -24px -8px -40px 0;
-  filter: drop-shadow(0 18px 24px rgb(0 12 31 / 0.18));
+  filter: drop-shadow(0 18px 24px rgb(15 23 48 / 0.18));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -993,7 +1011,7 @@ kbd {
   background: var(--card);
   font-size: 15px;
   font-weight: 500;
-  box-shadow: 0 6px 18px -8px rgb(0 12 31 / 0.25);
+  box-shadow: 0 6px 18px -8px rgb(15 23 48 / 0.25);
 }
 
 .chip-eq {
@@ -1266,7 +1284,7 @@ kbd {
   background: var(--tint);
 }
 
-/* ---------- About (america.gov "How it works" rows) ---------- */
+/* ---------- About ("How it works" rows) ---------- */
 
 .about {
   max-width: 1000px;
@@ -1357,7 +1375,7 @@ kbd {
   background: var(--card);
   font-size: 18px;
   font-weight: 500;
-  box-shadow: 0 8px 20px -10px rgb(0 12 31 / 0.3);
+  box-shadow: 0 8px 20px -10px rgb(15 23 48 / 0.3);
 }
 
 .type-arrow {
@@ -1509,7 +1527,7 @@ kbd {
   background: color-mix(in srgb, var(--bg) 86%, transparent);
   backdrop-filter: blur(16px) saturate(1.4);
   -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  box-shadow: 0 12px 32px -12px rgb(0 12 31 / 0.35);
+  box-shadow: 0 12px 32px -12px rgb(15 23 48 / 0.35);
   color: var(--ink-2);
   font-size: 15px;
   text-align: left;
@@ -1768,7 +1786,7 @@ kbd {
   border-radius: 18px;
   background: var(--ink);
   color: var(--bg);
-  box-shadow: 0 16px 40px -12px rgb(0 12 31 / 0.45);
+  box-shadow: 0 16px 40px -12px rgb(15 23 48 / 0.45);
   cursor: grab;
   touch-action: pan-y;
 }
@@ -1933,6 +1951,7 @@ kbd {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 
