@@ -49,6 +49,7 @@ const dict = {
   copyShort: { en: 'Copy', ne: 'कपी' },
   closeShort: { en: 'Close', ne: 'बन्द' },
   language: { en: 'Language', ne: 'भाषा' },
+  switchLang: { en: 'Switch to Nepali', ne: 'अंग्रेजीमा बदल्नुहोस्' },
   navDirectory: { en: 'Registry', ne: 'दर्ता' },
   navHow: { en: 'Method', ne: 'विधि' },
   navSearch: { en: 'Search', ne: 'खोज' },

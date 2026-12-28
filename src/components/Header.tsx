@@ -72,12 +72,22 @@ function LangToggle() {
       </button>
       <span className="lang-sep" aria-hidden="true">/</span>
       <button type="button" className="lang-opt" aria-pressed={lang === 'ne'} lang="ne" onClick={() => setLang('ne')}>
-        <span className="lang-full">नेपाली</span>
-        <span className="lang-short" aria-hidden="true">
-          ने
-        </span>
+        नेपाली
       </button>
     </div>
+  )
+}
+
+/** Phones get one chip that names the other language and switches only when tapped. */
+function LangSwitch() {
+  const { t, lang, setLang } = useApp()
+  const other = lang === 'en' ? 'ne' : 'en'
+  return (
+    <button type="button" className="lang-switch" lang={lang} aria-label={t('switchLang')} onClick={() => setLang(other)}>
+      <span key={other} lang={other} aria-hidden="true">
+        {other === 'ne' ? 'ने' : 'EN'}
+      </span>
+    </button>
   )
 }
 
@@ -152,6 +162,7 @@ export function Header() {
           </Link>
         )}
         <LangToggle />
+        <LangSwitch />
         <ThemeToggle />
       </div>
     </header>
