@@ -1115,6 +1115,22 @@ html[data-theme='dark'] .sunmoon .sm-rays {
   line-height: 1.35;
 }
 
+/* Each stacked copy keeps its own language's metrics, so the title box is the same in both languages. */
+.feat-title.stack {
+  display: grid;
+  justify-items: start;
+}
+
+.feat-title.stack > [lang='ne'] {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+.feat-title.stack > [lang='en'] {
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+}
+
 .feat-actions {
   display: flex;
   align-items: center;
@@ -1156,7 +1172,8 @@ html[data-theme='dark'] .sunmoon .sm-rays {
 }
 
 p.stack,
-h1.stack {
+h1.stack,
+.section-head h2.stack {
   display: grid;
   justify-items: center;
   text-align: center;
@@ -1700,6 +1717,15 @@ h1.stack {
   list-style: none;
 }
 
+/* Example chips keep one font whatever the page language, so the row wraps the same way. */
+.match-examples button {
+  font-family: var(--font-sans);
+}
+
+.match-examples button.ne {
+  font-family: var(--font-ne);
+}
+
 .match-examples button,
 .match-pause {
   display: inline-flex;
@@ -1864,6 +1890,95 @@ h1.stack {
 }
 
 /* ---------- Directory ---------- */
+
+.dir-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 560px);
+  height: 52px;
+  padding: 0 6px 0 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--input-border);
+  background: var(--input-bg);
+  box-shadow: var(--shadow-input);
+}
+
+.dir-search:focus-within {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink), var(--shadow-input);
+}
+
+.dir-search-icon {
+  flex: none;
+  color: var(--ink-2);
+}
+
+.dir-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+
+.dir-search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.dir-search-clear {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.dir-results {
+  margin: 0 0 18px;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.home-directory {
+  padding-bottom: clamp(40px, 6vw, 72px);
+  scroll-margin-top: 12px;
+}
+
+/* The heading box hugs its text so the focus ring after "Browse the registry" frames the title. */
+#dir-heading {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+/* Focus lands here after "Browse the registry"; show it only for keyboard users. */
+#dir-heading:focus {
+  outline: none;
+}
+
+#dir-heading:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+.tabs[hidden] {
+  display: none;
+}
 
 .dir-controls {
   display: flex;

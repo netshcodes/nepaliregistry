@@ -5,19 +5,42 @@ import { useApp } from '../state'
 import { hostOf, portalById, portals, type Category, type Portal } from '../data/portals'
 import { categoryLabel, num, translate, type Key } from '../i18n'
 import { Icon } from './Icons'
+import { search } from '../lib/fuzzy'
 import { EASE_OUT, spring } from '../lib/motion'
+import { Both } from './Both'
 
 type Tab = Category | 'bookmarked'
 const TABS: Tab[] = ['ministry', 'service', 'constitutional', 'province', 'bookmarked']
 const PORTAL_HASH = 'portal-'
 
-/** The registry on /registry: category tabs over the cards; searching happens in the palette. */
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** Hashes that point into the registry section on the homepage. */
+export const isRegistryHash = (hash: string) => {
+  const h = decodeURIComponent(hash.slice(1))
+  return h === 'registry' || h.startsWith(PORTAL_HASH) || (TABS as string[]).includes(h)
+}
+
+/**
+ * Brings the registry section into view: smooth unless the reader prefers reduced motion. With
+ * `focus`, keyboard focus moves to the section heading so the next Tab continues from there.
+ */
+export function scrollToRegistry({ focus = false, instant = false } = {}) {
+  const section = document.getElementById('registry')
+  if (!section) return
+  section.scrollIntoView({ behavior: instant || prefersReducedMotion() ? 'instant' : 'smooth', block: 'start' })
+  if (focus) document.getElementById('dir-heading')?.focus({ preventScroll: true })
+}
+
+/** The registry section of the homepage: a heading, a search box and category tabs over the cards. */
 export function Directory() {
-  const { t, lang, bookmarks } = useApp()
+  const { t, lang, bookmarks, index } = useApp()
   const [tab, setTab] = useState<Tab>('ministry')
+  const [query, setQuery] = useState('')
   const [flash, setFlash] = useState<string | null>(null)
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
   const gridRef = useRef<HTMLUListElement>(null)
+  const searchId = useId()
 
   useEffect(() => {
     const onTab = (e: Event) => setTab((e as CustomEvent<Tab>).detail)
@@ -25,11 +48,12 @@ export function Directory() {
       const hash = decodeURIComponent(window.location.hash.slice(1))
       if ((TABS as string[]).includes(hash)) {
         setTab(hash as Tab)
-        document.getElementById('directory')?.scrollIntoView({ behavior: 'smooth' })
+        scrollToRegistry()
       } else if (hash.startsWith(PORTAL_HASH)) {
         const p = portalById.get(hash.slice(PORTAL_HASH.length))
         if (!p) return
         setTab(p.category)
+        setQuery('')
         setFlash(p.id)
       }
     }
@@ -45,7 +69,7 @@ export function Directory() {
   useEffect(() => {
     if (!flash) return
     const raf = requestAnimationFrame(() => {
-      document.getElementById(`${PORTAL_HASH}${flash}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      document.getElementById(`${PORTAL_HASH}${flash}`)?.scrollIntoView({ behavior: prefersReducedMotion() ? 'instant' : 'smooth', block: 'center' })
     })
     const id = window.setTimeout(() => setFlash(null), 2600)
     return () => {
@@ -63,9 +87,15 @@ export function Directory() {
     return c
   }, [bookmarks])
 
-  const visible = useMemo(
+  const searching = query.trim().length > 0
+  const inTab = useMemo(
     () => portals.filter((p) => (tab === 'bookmarked' ? bookmarks.has(p.id) : p.category === tab)),
     [tab, bookmarks],
+  )
+  // A search looks across every category, best match first; the tabs only apply while it is empty.
+  const visible = useMemo(
+    () => (searching ? search(index, query, portals.length).map((hit) => hit.portal) : inTab),
+    [searching, index, query, inTab],
   )
 
   const tabLabel = (x: Tab) => (x === 'bookmarked' ? t('bookmarked') : categoryLabel[x][lang])
@@ -84,9 +114,42 @@ export function Directory() {
   }
 
   return (
-    <section className="section directory standalone" id="directory" aria-labelledby="dir-heading">
+    <section className="section directory home-directory" id="registry" aria-labelledby="dir-heading">
+      <div className="section-head" data-reveal>
+        <h2 className="display-md stack" id="dir-heading" tabIndex={-1}>
+          <Both k="registry" />
+        </h2>
+        <p className="section-sub stack">
+          <Both k="homeDirSub" />
+        </p>
+      </div>
       <div className="dir-controls">
-        <div className="tabs" role="tablist" aria-label={t('navDirectory')}>
+        <div className="dir-search" role="search">
+          <label className="sr-only" htmlFor={searchId}>
+            {t('dirSearchLabel')}
+          </label>
+          <Icon name="search" size={18} className="dir-search-icon" />
+          <input
+            id={searchId}
+            type="search"
+            className="dir-search-input"
+            value={query}
+            placeholder={t('dirSearchPlaceholder')}
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="search"
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => e.key === 'Escape' && query && (e.preventDefault(), setQuery(''))}
+          />
+          {searching && (
+            <button type="button" className="dir-search-clear" onClick={() => setQuery('')}>
+              <Icon name="close" size={16} />
+              <span className="sr-only">{t('clearSearch')}</span>
+            </button>
+          )}
+        </div>
+        <div className="tabs" role="tablist" aria-label={t('navDirectory')} hidden={searching}>
           {TABS.map((x, i) => {
             const selected = tab === x
             return (
@@ -129,20 +192,30 @@ export function Directory() {
         </div>
       </div>
 
-      <div id="dir-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
-        <h2 className="sr-only" id="dir-heading">{tabLabel(tab)}</h2>
+      <div
+        id="dir-panel"
+        role={searching ? 'region' : 'tabpanel'}
+        aria-labelledby={searching ? 'dir-results' : `tab-${tab}`}
+      >
+        {searching ? (
+          <p className="dir-results" id="dir-results">
+            {num(visible.length, lang)} {t(visible.length === 1 ? 'resultCount' : 'resultsCount')}
+          </p>
+        ) : (
+          <h3 className="sr-only">{tabLabel(tab)}</h3>
+        )}
         <p className="sr-only" aria-live="polite">
           {num(visible.length, lang)} {t(visible.length === 1 ? 'resultCount' : 'resultsCount')}
         </p>
         {visible.length === 0 ? (
           <m.p className="dir-empty" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
-            {tab === 'bookmarked' ? t('noBookmarks') : t('noMatches')}
+            {searching ? t('noResults') : tab === 'bookmarked' ? t('noBookmarks') : t('noMatches')}
           </m.p>
         ) : (
           <ul className="grid" ref={gridRef} role="list" onKeyDown={(e) => gridKeys(e, gridRef.current)}>
             <AnimatePresence mode="popLayout" initial={false}>
               {visible.map((p, i) => (
-                <Card key={p.id} portal={p} order={i} flash={flash === p.id} />
+                <Card key={p.id} portal={p} order={i} flash={flash === p.id} layout={!searching} />
               ))}
             </AnimatePresence>
           </ul>
@@ -234,7 +307,7 @@ function CheckBadge({ kind }: { kind: Check }) {
 
 const tagsOf = (p: Portal) => [...new Set(p.keywords)].filter((k) => k !== p.id).slice(0, 4)
 
-const Card = memo(function Card({ portal: p, order, flash }: { portal: Portal; order: number; flash: boolean }) {
+const Card = memo(function Card({ portal: p, order, flash, layout }: { portal: Portal; order: number; flash: boolean; layout: boolean }) {
   const { t, lang, bookmarks, toggleBookmark, copyUrl } = useApp()
   const [copied, setCopied] = useState(false)
   const marked = bookmarks.has(p.id)
@@ -254,7 +327,7 @@ const Card = memo(function Card({ portal: p, order, flash }: { portal: Portal; o
 
   return (
     <m.li
-      layout="position"
+      layout={layout ? 'position' : false}
       id={`${PORTAL_HASH}${p.id}`}
       className={flash ? 'card flash' : 'card'}
       initial={{ opacity: 0, y: 14, scale: 0.98 }}

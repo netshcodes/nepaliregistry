@@ -7,6 +7,7 @@ import { highlightRanges, normalize, search } from '../lib/fuzzy'
 import { num } from '../i18n'
 import { Link } from '../lib/router'
 import { Icon } from './Icons'
+import { Both } from './Both'
 import { spring } from '../lib/motion'
 
 type Script = 'roman' | 'deva' | 'english'
@@ -131,8 +132,8 @@ export function MatchDemo() {
       <div className="match-grid" data-reveal>
         <div className="match-copy">
           <span className="badge">{t('featSearchBadge')}</span>
-          <h2 id="match-title" className="feat-title">
-            {t('featSearchTitle')}
+          <h2 id="match-title" className="feat-title stack">
+            <Both k="featSearchTitle" />
           </h2>
 
           <div className={`match-field${user ? ' is-user' : ''}`}>
@@ -253,7 +254,7 @@ export function MatchDemo() {
               )
             })}
           </ul>
-          <Link className="btn btn-primary btn-lg match-cta" href="/registry">
+          <Link className="btn btn-primary btn-lg match-cta" href="#registry">
             {t('browseFullRegistry')}
             <Icon name="arrowRight" size={18} />
           </Link>

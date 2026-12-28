@@ -102,6 +102,13 @@ const dict = {
     ne: 'सबै आधिकारिक .gov.np पोर्टल, वर्गअनुसार। छान्नुहोस्, बुकमार्क गर्नुहोस् र ठेगाना कपी गर्नुहोस्।',
   },
   howPageSub: { en: 'How every address is found, checked and kept honest.', ne: 'हरेक ठेगाना कसरी भेटिन्छ, जाँचिन्छ र इमानदार राखिन्छ।' },
+  homeDirSub: {
+    en: 'Every official .gov.np portal. Search in any script, or browse by category.',
+    ne: 'सबै आधिकारिक .gov.np पोर्टल। कुनै पनि लिपिमा खोज्नुहोस्, वा वर्गअनुसार हेर्नुहोस्।',
+  },
+  dirSearchLabel: { en: 'Search the registry', ne: 'दर्तामा खोज्नुहोस्' },
+  dirSearchPlaceholder: { en: 'Search an office, service or keyword…', ne: 'कार्यालय, सेवा वा शब्द खोज्नुहोस्…' },
+  clearSearch: { en: 'Clear search', ne: 'खोज हटाउनुहोस्' },
 } as const
 
 export type Key = keyof typeof dict

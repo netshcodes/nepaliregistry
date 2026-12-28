@@ -61,7 +61,7 @@ export function Footer() {
         <p className="foot-right">{t('footRight')}</p>
       </div>
       <div className="foot-links">
-        <Link href="/registry">{t('navDirectory')}</Link>
+        <Link href="/#registry">{t('navDirectory')}</Link>
         <Link href="/method">{t('navHow')}</Link>
         <a href="https://github.com/netshcodes/nepaliregistry" target="_blank" rel="noopener noreferrer">
           <Icon name="github" size={15} /> {t('source')}

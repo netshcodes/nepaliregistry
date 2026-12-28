@@ -148,9 +148,8 @@ function ThemeToggle() {
 /** On phones the registry link leaves the top bar and sits under the page search instead. */
 export function MobileRegistryLink() {
   const { route } = useRouter()
-  if (route === '/registry') return null
   return (
-    <Link className="mobile-registry-link" href="/registry">
+    <Link className="mobile-registry-link" href={route === '/' ? '#registry' : '/#registry'}>
       <span className="stack">
         <Both k="browseRegistry" />
       </span>
@@ -168,14 +167,12 @@ export function Header() {
         <Disclaimer />
       </div>
       <div className="header-controls">
-        {route !== '/registry' && (
-          <Link className="btn btn-primary header-cta" href="/registry">
-            <span className="stack">
-              <Both k="browseRegistry" />
-            </span>
-            <Icon name="arrowRight" size={17} />
-          </Link>
-        )}
+        <Link className="btn btn-primary header-cta" href={route === '/' ? '#registry' : '/#registry'}>
+          <span className="stack">
+            <Both k="browseRegistry" />
+          </span>
+          <Icon name="arrowRight" size={17} />
+        </Link>
         <LangToggle />
         <LangSwitch />
         <ThemeToggle />

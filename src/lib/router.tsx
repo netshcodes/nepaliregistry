@@ -1,12 +1,17 @@
 import { createContext, useCallback, useContext, useEffect, useState, type AnchorHTMLAttributes, type MouseEvent, type ReactNode } from 'react'
 
-export type Route = '/' | '/registry' | '/method'
-export const ROUTES: Route[] = ['/', '/registry', '/method']
+export type Route = '/' | '/method'
+export const ROUTES: Route[] = ['/', '/method']
 
 export const TITLES: Record<Route, string> = {
   '/': 'Nepali Registry: every official Government of Nepal website, one search away',
-  '/registry': 'The registry: every official .gov.np portal · Nepali Registry',
   '/method': 'How it works: how the directory is verified · Nepali Registry',
+}
+
+/** The registry used to be its own page; old links such as /registry#portal-nrb now land on the homepage section. */
+export function legacyRegistryTarget(pathname: string, hash: string): string | null {
+  if ((pathname.replace(/\/+$/, '') || '/') !== '/registry') return null
+  return '/' + (hash && hash !== '#' ? hash : '#registry')
 }
 
 export function toRoute(pathname: string): Route {
@@ -27,7 +32,14 @@ export function RouterProvider({ initial, children }: { initial?: Route; childre
   const [route, setRoute] = useState<Route>(() => initial ?? (typeof window === 'undefined' ? '/' : toRoute(window.location.pathname)))
 
   useEffect(() => {
-    const onPop = () => setRoute(toRoute(window.location.pathname))
+    const legacy = legacyRegistryTarget(location.pathname, location.hash)
+    if (legacy) history.replaceState(null, '', legacy)
+    const onPop = () => {
+      const back = legacyRegistryTarget(location.pathname, location.hash)
+      if (back) history.replaceState(null, '', back)
+      setRoute(toRoute(location.pathname))
+      window.dispatchEvent(new HashChangeEvent('hashchange'))
+    }
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
   }, [])
@@ -38,13 +50,18 @@ export function RouterProvider({ initial, children }: { initial?: Route; childre
 
   const navigate = useCallback((href: string) => {
     const url = new URL(href, window.location.href)
+    const legacy = legacyRegistryTarget(url.pathname, url.hash)
+    if (legacy) url.href = new URL(legacy, url).href
     const next = toRoute(url.pathname)
     if (next === toRoute(window.location.pathname)) {
-      if (url.hash) {
-        history.replaceState(null, '', url.pathname + url.hash)
+      // Same page: a new hash is a history entry, so Back returns to where the reader was.
+      if (url.hash && url.hash !== location.hash) {
+        history.pushState(null, '', url.pathname + url.hash)
         window.dispatchEvent(new HashChangeEvent('hashchange'))
-      } else {
+      } else if (!url.hash) {
         window.scrollTo({ top: 0, behavior: 'smooth' })
+      } else {
+        window.dispatchEvent(new HashChangeEvent('hashchange'))
       }
       return
     }

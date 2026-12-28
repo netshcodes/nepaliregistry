@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { AnimatePresence, LazyMotion, MotionConfig } from 'motion/react'
 import * as m from 'motion/react-m'
 import gsap from 'gsap'
@@ -11,8 +11,7 @@ import { PageHero } from './components/PageHero'
 import { PassportFeature } from './components/Featured'
 import { MatchDemo } from './components/MatchDemo'
 import { GumbaBackdrop } from './components/Gumba'
-import { KathmanduBackdrop, KathmanduPins } from './components/KathmanduMap'
-import { Directory } from './components/Directory'
+import { Directory, isRegistryHash, scrollToRegistry } from './components/Directory'
 import { About } from './components/About'
 import { Footer } from './components/Footer'
 import { CommandBar } from './components/CommandBar'
@@ -23,16 +22,6 @@ import { EASE_OUT } from './lib/motion'
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 const loadFeatures = () => import('./lib/motionFeatures').then((mod) => mod.default)
-
-function RegistryPage() {
-  return (
-    <>
-      <PageHero title="registry" sub="registryPageSub" backdrop={<KathmanduBackdrop />} overlay={<KathmanduPins />} />
-      <PassportFeature />
-      <Directory />
-    </>
-  )
-}
 
 function RouteView({ route }: { route: Route }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -63,9 +52,10 @@ function RouteView({ route }: { route: Route }) {
         <>
           <Hero />
           <MatchDemo />
+          <PassportFeature />
+          <Directory />
         </>
       )}
-      {route === '/registry' && <RegistryPage />}
       {route === '/method' && (
         <>
           <PageHero title="howTitle" sub="howPageSub" backdrop={<GumbaBackdrop />} />
@@ -82,9 +72,19 @@ function Page() {
   const { route } = useRouter()
   useGlobalShortcuts()
 
+  // #registry, a category (#service) or a card (#portal-nrb) all mean "the registry section".
+  useEffect(() => {
+    const go = () => {
+      if (location.hash === '#registry') scrollToRegistry({ focus: true })
+    }
+    go()
+    window.addEventListener('hashchange', go)
+    return () => window.removeEventListener('hashchange', go)
+  }, [route])
+
   const settle = () => {
-    const target = window.location.hash ? document.getElementById('directory') : null
-    if (target) target.scrollIntoView({ behavior: 'instant' })
+    if (location.hash === '#registry') scrollToRegistry({ focus: true, instant: true })
+    else if (isRegistryHash(location.hash)) window.dispatchEvent(new HashChangeEvent('hashchange'))
     else window.scrollTo({ top: 0, behavior: 'instant' })
     ScrollTrigger.refresh()
   }

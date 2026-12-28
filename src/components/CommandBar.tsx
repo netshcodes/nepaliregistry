@@ -75,7 +75,7 @@ function Palette({ onClose }: { onClose: () => void }) {
 
   const showInRegistry = (p: Portal) => {
     onClose()
-    navigate(`/registry#portal-${p.id}`)
+    navigate(`/#portal-${p.id}`)
   }
 
   const onKeyDown = (e: React.KeyboardEvent) => {

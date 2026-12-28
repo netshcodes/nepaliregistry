@@ -1,5 +1,6 @@
 import * as m from 'motion/react-m'
 import { useApp } from '../state'
+import { Both } from './Both'
 import { portalById } from '../data/portals'
 import { spring } from '../lib/motion'
 
@@ -40,8 +41,12 @@ export function PassportFeature() {
     <section className="section featured" aria-label={t('featPassportMore')}>
       <article className="feat-card" data-reveal>
         <div className="feat-copy">
-          <span className="badge">{t('featPassportBadge')}</span>
-          <h2 className="feat-title">{t('featPassportTitle')}</h2>
+          <span className="badge stack">
+            <Both k="featPassportBadge" />
+          </span>
+          <h2 className="feat-title stack">
+            <Both k="featPassportTitle" />
+          </h2>
           <div className="feat-actions">
             <m.a
               className="btn btn-primary btn-lg"
@@ -51,11 +56,15 @@ export function PassportFeature() {
               whileTap={{ scale: 0.96 }}
               transition={spring.snappy}
             >
-              {t('featPassportCta')}
+              <span className="stack">
+                <Both k="featPassportCta" />
+              </span>
               <span className="sr-only"> ({t('opensNewTab')})</span>
             </m.a>
             <a className="text-link" href={dept.url} target="_blank" rel="noopener noreferrer">
-              {t('featPassportMore')}
+              <span className="stack">
+                <Both k="featPassportMore" />
+              </span>
               <span className="sr-only"> ({t('opensNewTab')})</span>
             </a>
           </div>
