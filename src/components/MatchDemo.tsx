@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, useInView, useReducedMotion } from 'motion/react'
 import * as m from 'motion/react-m'
 import { useApp } from '../state'
@@ -13,6 +13,9 @@ type Script = 'roman' | 'deva' | 'english'
 
 const DEMO = ['malpot', 'मालपोत', 'nagarikta', 'passport', 'loksewa']
 const POOL = ['dolma', 'moha', 'passport', 'psc']
+const SLOTS = POOL.length
+/** Card height plus gap, in px; matches --slot and the list gap in the stylesheet. */
+const SLOT_STEP = 94
 const DEVANAGARI = /[\u0900-\u097F]/
 
 const SCRIPT_LABEL: Record<Script, { en: string; ne: string }> = {
@@ -67,13 +70,21 @@ export function MatchDemo() {
   const [user, setUser] = useState(false)
   const [announce, setAnnounce] = useState('')
   const step = useRef(0)
+  const ghostText = useRef<HTMLSpanElement>(null)
+  const caret = useRef<HTMLSpanElement>(null)
+
+  // The caret follows the text by transform so the demo's typing never moves a box.
+  useLayoutEffect(() => {
+    if (caret.current) caret.current.style.transform = `translateX(${ghostText.current?.offsetWidth ?? 0}px)`
+  }, [query, user])
 
   const autoplay = !reduce && !paused && !user && inView
 
-  const hits = useMemo(() => (query.trim() ? search(index, query, 4).map((h) => h.portal) : []), [index, query])
+  const hits = useMemo(() => (query.trim() ? search(index, query, SLOTS).map((h) => h.portal) : []), [index, query])
+  // Always exactly SLOTS cards: matches first, then the resting examples as dimmed fillers.
   const cards = useMemo(() => {
     const rest = POOL.map((id) => portalById.get(id)!).filter((p) => !hits.includes(p))
-    return [...hits, ...rest].slice(0, 4)
+    return [...hits, ...rest].slice(0, SLOTS)
   }, [hits])
   const script = scriptOf(query, hits[0])
 
@@ -144,8 +155,10 @@ export function MatchDemo() {
             />
             {!user && (
               <span className="match-ghost" aria-hidden="true">
-                {query}
-                <span className="match-caret" />
+                <span ref={ghostText} className="match-ghost-text">
+                  {query}
+                </span>
+                <span ref={caret} className="match-caret" />
               </span>
             )}
             <span className="match-script" aria-hidden="true">
@@ -188,12 +201,18 @@ export function MatchDemo() {
                 }}
               >
                 <Icon name={playing ? 'pause' : 'play'} size={14} />
-                {playing ? t('pauseDemo') : t('playDemo')}
+                <span className="match-pause-label">
+                  <span className={playing ? undefined : 'is-off'}>{t('pauseDemo')}</span>
+                  <span className={playing ? 'is-off' : undefined}>{t('playDemo')}</span>
+                </span>
               </button>
             )}
           </div>
           <p className="sr-only" aria-live="polite" aria-atomic="true">
-            {user ? `${num(hits.length, lang)} ${t(hits.length === 1 ? 'resultCount' : 'resultsCount')}` : announce}
+            {(() => {
+              const msg = user ? `${num(hits.length, lang)} ${t(hits.length === 1 ? 'resultCount' : 'resultsCount')}` : announce
+              return <span key={msg}>{msg}</span>
+            })()}
           </p>
         </div>
 
@@ -211,7 +230,8 @@ export function MatchDemo() {
               return (
                 <m.li
                   key={p.id}
-                  layout
+                  initial={{ opacity: 0, y: i * SLOT_STEP }}
+                  animate={{ opacity: 1, y: i * SLOT_STEP }}
                   transition={spring.soft}
                   className={`match-card${matched ? ' is-match' : ''}${matched && i === 0 ? ' is-top' : ''}`}
                 >
@@ -219,7 +239,7 @@ export function MatchDemo() {
                     <span className={`match-card-name${lang === 'ne' ? ' ne' : ''}`}>{lang === 'ne' ? p.nameNe : p.nameEn}</span>
                     <span className="match-card-line">
                       {line ? (
-                        <span className={DEVANAGARI.test(line) ? 'ne' : undefined}>
+                        <span key={query} className={DEVANAGARI.test(line) ? 'ne' : undefined}>
                           <Marked text={line} query={query} />
                         </span>
                       ) : (

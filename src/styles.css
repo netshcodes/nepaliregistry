@@ -284,7 +284,7 @@ kbd {
 /* ---------- Hero ---------- */
 
 .hero-wrap {
-  padding: 0 var(--page-pad);
+  padding: max(30px, env(safe-area-inset-top)) var(--page-pad) 0;
 }
 
 .hero-panel {
@@ -923,42 +923,6 @@ html[data-theme='dark'] .sunmoon .sm-rays {
   width: 100%;
 }
 
-.hero-search.is-field {
-  cursor: text;
-}
-
-.hero-search.is-field:active {
-  transform: none;
-}
-
-.hero-search.is-field:focus-within {
-  border-color: var(--ink);
-  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink), var(--shadow-input);
-}
-
-.hero-search-input {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  font-size: 16px;
-  color: var(--ink);
-}
-
-.hero-search-input:focus-visible {
-  box-shadow: none;
-}
-
-.hero-search-input::placeholder {
-  color: var(--ink-2);
-}
-
-button.hero-search-go {
-  cursor: pointer;
-}
-
 /* ---------- Sections ---------- */
 
 .section {
@@ -1205,7 +1169,7 @@ button.hero-search-go {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   gap: clamp(28px, 4vw, 56px);
-  align-items: center;
+  align-items: start;
   padding: clamp(28px, 5vw, 56px);
   border-radius: var(--r-xl);
   background: var(--panel);
@@ -1224,6 +1188,7 @@ button.hero-search-go {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex: none;
   width: 100%;
   height: 60px;
   margin-top: 6px;
@@ -1269,6 +1234,7 @@ button.hero-search-go {
   position: absolute;
   left: 52px;
   right: 120px;
+  height: 28px;
   display: flex;
   align-items: center;
   font-size: 18px;
@@ -1279,9 +1245,11 @@ button.hero-search-go {
 }
 
 .match-caret {
+  position: absolute;
+  left: 2px;
+  top: 3px;
   width: 2px;
-  height: 1.15em;
-  margin-left: 2px;
+  height: 22px;
   border-radius: 1px;
   background: var(--primary);
 }
@@ -1302,7 +1270,7 @@ button.hero-search-go {
   flex: none;
   display: inline-grid;
   justify-items: end;
-  min-width: 92px;
+  width: 96px;
   overflow: hidden;
   height: 30px;
 }
@@ -1317,6 +1285,9 @@ button.hero-search-go {
   font-size: 12.5px;
   font-weight: 600;
   white-space: nowrap;
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .match-row {
@@ -1364,6 +1335,19 @@ button.hero-search-go {
   color: var(--ink);
 }
 
+/* Both labels share one cell so Pause and Play keep the button the same width. */
+.match-pause-label {
+  display: inline-grid;
+}
+
+.match-pause-label > span {
+  grid-area: 1 / 1;
+}
+
+.match-pause-label > .is-off {
+  visibility: hidden;
+}
+
 .match-preview {
   display: flex;
   flex-direction: column;
@@ -1380,16 +1364,26 @@ button.hero-search-go {
   color: var(--ink-2);
 }
 
+.match-preview {
+  --slot: 84px;
+}
+
+/* Four fixed slots stacked at the top of a fixed-height list: cards move between them by transform only. */
 .match-cards {
-  display: grid;
-  gap: 10px;
+  position: relative;
+  height: calc(var(--slot) * 4 + 30px);
   margin: 0;
   padding: 0;
   list-style: none;
+  contain: layout;
 }
 
 .match-card {
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--slot);
   border-radius: 20px;
   background: var(--bg);
   box-shadow: inset 0 0 0 1px var(--line);
@@ -1413,8 +1407,8 @@ button.hero-search-go {
   opacity: 1;
 }
 
-.match-card:not(.is-match) {
-  opacity: 0.62;
+.match-card:not(.is-match) .match-card-name {
+  color: var(--ink-2);
 }
 
 .match-card a {
@@ -1422,22 +1416,31 @@ button.hero-search-go {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 2px 12px;
-  min-height: 64px;
-  padding: 12px 16px 12px 18px;
+  align-content: center;
+  height: 100%;
+  overflow: hidden;
+  padding: 10px 16px 10px 18px;
   border-radius: inherit;
   text-decoration: none;
   color: var(--ink);
 }
 
 .match-card-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   font-weight: 600;
   font-size: 15.5px;
-  line-height: 1.25;
+  line-height: 21px;
+  max-height: 42px;
   letter-spacing: -0.01em;
 }
 
 .match-card-line {
   grid-column: 1;
+  height: 20px;
+  line-height: 20px;
   font-size: 13.5px;
   color: var(--ink-2);
   white-space: nowrap;
@@ -1449,7 +1452,6 @@ button.hero-search-go {
   background: var(--mark-bg, #fde68a);
   color: #1f1300;
   border-radius: 3px;
-  padding: 0 1px;
 }
 
 .match-card-go {
