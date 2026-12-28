@@ -22,8 +22,8 @@ try {
   const { portals } = await server.ssrLoadModule('/src/data/portals.ts')
   const { services } = await server.ssrLoadModule('/src/data/services.ts')
   const { buildIndex, buildServiceIndex } = await server.ssrLoadModule('/src/lib/fuzzy.ts')
-  const { searchFused, officeOf, FUSION } = await server.ssrLoadModule('/src/lib/fusion.ts')
-  const { scorer } = await server.ssrLoadModule('/src/lib/classifier/index.ts')
+  const { searchFused, officeOf, gatedPredictions, FUSION } = await server.ssrLoadModule('/src/lib/fusion.ts')
+  const { classifier } = await server.ssrLoadModule('/src/lib/classifier/index.ts')
   const { officePages } = await server.ssrLoadModule('/src/lib/pages.ts')
   const model = JSON.parse(readFileSync(new URL('../../src/lib/classifier/model.json', import.meta.url), 'utf8'))
 
@@ -35,7 +35,7 @@ try {
   const serviceIndex = buildServiceIndex(services)
   const limits = { offices: portals.length, services: 6 }
   const rank = (query, options) =>
-    [...new Set(searchFused(index, serviceIndex, query, limits, options ? scorer.predict : null, options ?? FUSION).offices.map(officeOf))]
+    [...new Set(searchFused(index, serviceIndex, query, limits, options ? classifier : null, options ?? FUSION).offices.map(officeOf))]
 
   const variants = {
     keyword: null,
@@ -50,7 +50,7 @@ try {
   }
 
   const results = rows.map((r) => {
-    const out = { ...r, ml: scorer.predict(r.query, 3) }
+    const out = { ...r, ml: classifier.predict(r.query, 3) }
     for (const [name, o] of Object.entries({ ...variants, ...sensitivity })) out[name] = rank(r.query, o)
     out.classifier = out.ml.map((p) => p.office)
     return out
@@ -73,8 +73,7 @@ try {
   console.table(Object.keys(sensitivity).map((v) => score(results, v)))
 
   for (const name of ['fused 0.15', 'fused 0.3']) {
-    const gate = variants[name].gate
-    const open = results.filter((r) => r.ml[0].score >= gate)
+    const open = results.filter((r) => gatedPredictions(classifier, r.query, variants[name]))
     const won = results.filter((r) => r.keyword[0] !== r.office && r[name][0] === r.office)
     const lost = results.filter((r) => r.keyword[0] === r.office && r[name][0] !== r.office)
     const won3 = results.filter((r) => !r.keyword.slice(0, 3).includes(r.office) && r[name].slice(0, 3).includes(r.office))
@@ -94,6 +93,46 @@ try {
       return score(ranked, variant)
     }),
   )
+
+  // Registry keywords: an exact keyword should put one of the offices that list it first.
+  const { normalize } = await server.ssrLoadModule('/src/lib/fuzzy.ts')
+  const byId = new Map(portals.map((p) => [p.id, p]))
+  const owners = new Map()
+  const own = (text, office) => {
+    const key = normalize(text)
+    owners.set(key, (owners.get(key) ?? new Set()).add(office))
+  }
+  for (const p of portals) for (const t of [p.nameEn, p.nameNe, p.id, new URL(p.url).hostname.replace(/^www\./, '').split('.')[0], ...p.keywords]) own(t, officeOf(p))
+  for (const s of services) for (const t of [s.nameEn, s.nameNe, ...s.keywords]) own(t, officeOf(byId.get(s.office)))
+  const keywords = [...new Set(officePages.flatMap((p) => p.keywords.map(normalize)))]
+  console.log('\nexact keywords')
+  console.table(
+    Object.entries(variants).map(([variant, o]) => ({
+      variant,
+      queries: keywords.length,
+      top1: keywords.filter((k) => owners.get(k).has(rank(k, o)[0])).length,
+    })),
+  )
+
+  const offTopic = readFileSync(new URL('./offtopic.csv', import.meta.url), 'utf8')
+    .trim()
+    .split('\n')
+    .slice(1)
+    .map((line) => line.slice(line.indexOf(',') + 1))
+  const unfiltered = (gate) => ({ ...FUSION, gate, minShare: 0, minMargin: 0, minKnown: 0 })
+  console.log('\noff-topic queries that return results')
+  console.table(
+    Object.entries({ ...variants, 'unfiltered 0.15': unfiltered(0.15), 'unfiltered 0.3': unfiltered(0.3) }).map(([variant, o]) => {
+      const hits = offTopic.filter((q) => rank(q, o).length)
+      return { variant, queries: offTopic.length, hits: hits.length }
+    }),
+  )
+  for (const name of ['fused 0.15', 'fused 0.3']) {
+    for (const q of offTopic) {
+      const r = rank(q, variants[name])
+      if (r.length) console.log(`  ${name}: ${q} -> ${r.slice(0, 3).join(' ')}`)
+    }
+  }
 
   if (details) {
     for (const r of results) {

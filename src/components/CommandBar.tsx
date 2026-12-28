@@ -43,7 +43,7 @@ function Palette({ onClose }: { onClose: () => void }) {
   const modKey = useModKey()
   const [query, setQuery] = useState(paletteSeed)
   const [active, setActive] = useState(0)
-  const predict = useClassifier(true)
+  const classifier = useClassifier(true)
   const panelRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
@@ -70,11 +70,11 @@ function Palette({ onClose }: { onClose: () => void }) {
       return [...marked, ...fromTasks].map((portal) => ({ kind: 'portal' as const, portal }))
     }
     // Services first, then the offices: the application page is what most searches are for.
-    const found = searchFused(index, serviceIndex, query, { offices: 12, services: 4 }, predict)
+    const found = searchFused(index, serviceIndex, query, { offices: 12, services: 4 }, classifier)
     const svc = found.services.map((service) => ({ kind: 'service' as const, service }))
     const offices = found.offices.slice(0, 12 - svc.length).map((portal) => ({ kind: 'portal' as const, portal }))
     return [...svc, ...offices]
-  }, [query, index, serviceIndex, bookmarks, predict])
+  }, [query, index, serviceIndex, bookmarks, classifier])
 
   useEffect(() => {
     listRef.current?.querySelector<HTMLElement>(`[data-index="${active}"]`)?.scrollIntoView({ block: 'nearest' })

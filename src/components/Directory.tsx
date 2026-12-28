@@ -105,10 +105,10 @@ export function Directory() {
   // A search looks across every category, best match first; the tabs only apply while it is empty.
   // Services come before offices: someone searching "driving license renewal" wants the application, not the department.
   const [searchUsed, setSearchUsed] = useState(false)
-  const predict = useClassifier(searchUsed || searching)
+  const classifier = useClassifier(searchUsed || searching)
   const found = useMemo(
-    () => (searching ? searchFused(index, serviceIndex, query, { offices: portals.length, services: 6 }, predict) : null),
-    [searching, index, serviceIndex, query, predict],
+    () => (searching ? searchFused(index, serviceIndex, query, { offices: portals.length, services: 6 }, classifier) : null),
+    [searching, index, serviceIndex, query, classifier],
   )
   const serviceHits = useMemo(() => found?.services ?? [], [found])
   // Offices follow the services: those that run a matched service first, then the other matches.

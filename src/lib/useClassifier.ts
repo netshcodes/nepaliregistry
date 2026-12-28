@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
-import type { Predict } from './fusion'
+import type { Classifier } from './fusion'
 
-let loaded: Predict | null = null
-let pending: Promise<Predict | null> | null = null
+let loaded: Classifier | null = null
+let pending: Promise<Classifier | null> | null = null
 
 /** Downloads the classifier once. A failed download leaves search on keywords and may be retried. */
-function loadClassifier(): Promise<Predict | null> {
+function loadClassifier(): Promise<Classifier | null> {
   pending ??= import('./classifier').then(
-    ({ scorer }) => (loaded = scorer.predict),
+    ({ classifier }) => (loaded = classifier),
     () => {
       pending = null
       return null
@@ -17,17 +17,17 @@ function loadClassifier(): Promise<Predict | null> {
 }
 
 /** The office classifier, loaded the first time `active` is true. Null until it arrives. */
-export function useClassifier(active: boolean): Predict | null {
-  const [predict, setPredict] = useState<Predict | null>(() => loaded)
+export function useClassifier(active: boolean): Classifier | null {
+  const [classifier, setClassifier] = useState<Classifier | null>(() => loaded)
   useEffect(() => {
-    if (!active || predict) return
+    if (!active || classifier) return
     let live = true
     loadClassifier().then((p) => {
-      if (live && p) setPredict(() => p)
+      if (live && p) setClassifier(p)
     })
     return () => {
       live = false
     }
-  }, [active, predict])
-  return predict
+  }, [active, classifier])
+  return classifier
 }
