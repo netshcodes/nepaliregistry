@@ -70,6 +70,10 @@ export function Footer() {
           <span className="dot" aria-hidden="true" /> {num(live, lang)} {t('footStatus')} · {num(portals.length - live, lang)} {t('footDns')}
         </span>
       </div>
+      <p className="foot-disclaimer">
+        <Icon name="info" size={14} aria-hidden="true" />
+        <span>{t('bannerMore')}</span>
+      </p>
     </footer>
   )
 }
