@@ -8,6 +8,7 @@ import { AppProvider, useApp } from './state'
 import { detailSlug, RouterProvider, useRouter, type Route } from './lib/router'
 import { Detail, NotFound } from './components/Detail'
 import { Review } from './components/Review'
+import { SubmissionsSection } from './components/Submissions'
 import { Hero } from './components/Hero'
 import { PageHero } from './components/PageHero'
 import { PassportFeature } from './components/Featured'
@@ -56,6 +57,7 @@ function RouteView({ route }: { route: Route }) {
           <MatchDemo />
           <PassportFeature />
           <Directory />
+          <SubmissionsSection />
         </>
       )}
       {route === '/method' && (
@@ -87,7 +89,7 @@ function Page() {
   }, [route])
 
   const settle = () => {
-    if (document.querySelector('.submit-layer')) scrollToRegistry({ instant: true })
+    if (document.querySelector('.submit-layer')) document.getElementById('submit-link')?.scrollIntoView({ behavior: 'instant', block: 'center' })
     else if (location.hash === '#registry') scrollToRegistry({ focus: true, instant: true })
     else if (isRegistryHash(location.hash)) window.dispatchEvent(new HashChangeEvent('hashchange'))
     else window.scrollTo({ top: 0, behavior: 'instant' })

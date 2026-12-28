@@ -5,7 +5,6 @@ import { useApp } from '../state'
 import { hostOf, portalById, type Category, type Portal } from '../data/portals'
 import { entryHref, type ListedPortal } from '../lib/submissions'
 import { APPROVED_PREFIX } from '../lib/submission'
-import { SubmitButton, SubmitDialog, SubmittedList } from './Submissions'
 import { checks, type CheckStatus } from '../data/checks'
 import { categoryLabel, num, translate, type Key } from '../i18n'
 import { Icon } from './Icons'
@@ -17,9 +16,8 @@ import { useFocusTrap } from '../lib/useFocusTrap'
 import { Link } from '../lib/router'
 import { pageHref } from '../lib/pages'
 
-type Tab = Category | 'bookmarked' | 'submitted'
-const TABS: Tab[] = ['ministry', 'service', 'constitutional', 'province', 'bookmarked', 'submitted']
-const isExtra = (x: Tab): x is 'bookmarked' | 'submitted' => x === 'bookmarked' || x === 'submitted'
+type Tab = Category | 'bookmarked'
+const TABS: Tab[] = ['ministry', 'service', 'constitutional', 'province', 'bookmarked']
 const PORTAL_HASH = 'portal-'
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -45,9 +43,6 @@ export function scrollToRegistry({ focus = false, instant = false } = {}) {
 export function Directory() {
   const { t, lang, bookmarks, index, serviceIndex, submissions } = useApp()
   const { directory, find } = submissions
-  const [submitOpen, setSubmitOpen] = useState(false)
-  const openSubmit = useCallback(() => setSubmitOpen(true), [])
-  const closeSubmit = useCallback(() => setSubmitOpen(false), [])
   const [tab, setTab] = useState<Tab>('ministry')
   const [query, setQuery] = useState('')
   const [flash, setFlash] = useState<string | null>(null)
@@ -64,12 +59,7 @@ export function Directory() {
     const onTab = (e: Event) => setTab((e as CustomEvent<Tab>).detail)
     const fromHash = () => {
       const hash = decodeURIComponent(window.location.hash.slice(1))
-      if (hash === 'submit') {
-        history.replaceState(null, '', '#registry')
-        scrollToRegistry({ instant: true })
-        document.getElementById('dir-heading')?.focus({ preventScroll: true })
-        setSubmitOpen(true)
-      } else if ((TABS as string[]).includes(hash)) {
+      if ((TABS as string[]).includes(hash)) {
         setTab(hash as Tab)
         scrollToRegistry()
       } else if (hash.startsWith(PORTAL_HASH)) {
@@ -105,13 +95,13 @@ export function Directory() {
   }, [flash])
 
   const counts = useMemo(() => {
-    const c: Record<Tab, number> = { ministry: 0, service: 0, constitutional: 0, province: 0, bookmarked: 0, submitted: submissions.pending.length }
+    const c: Record<Tab, number> = { ministry: 0, service: 0, constitutional: 0, province: 0, bookmarked: 0 }
     for (const p of directory) {
       c[p.category]++
       if (bookmarks.has(p.id)) c.bookmarked++
     }
     return c
-  }, [bookmarks, directory, submissions.pending.length])
+  }, [bookmarks, directory])
 
   const searching = query.trim().length > 0
   const inTab = useMemo(
@@ -132,10 +122,8 @@ export function Directory() {
     return [...new Set([...lead, ...found.offices.map((hit) => hit.portal)])]
   }, [found, serviceHits, inTab])
 
-  const tabLabel = (x: Tab) => (isExtra(x) ? t(x) : categoryLabel[x][lang])
-  const tabLabelEn = (x: Tab) => (isExtra(x) ? translate('en')(x) : categoryLabel[x].en)
-  const submittedTab = !searching && tab === 'submitted'
-  const shownCount = submittedTab ? submissions.pending.length : serviceHits.length + officeHits.length
+  const tabLabel = (x: Tab) => (x === 'bookmarked' ? t('bookmarked') : categoryLabel[x][lang])
+  const tabLabelEn = (x: Tab) => (x === 'bookmarked' ? translate('en')('bookmarked') : categoryLabel[x].en)
 
   useEffect(() => {
     if (!pickerOpen) return
@@ -297,17 +285,6 @@ export function Directory() {
                 </li>
               ))}
             </ul>
-            <div className="tab-sheet-foot">
-              <SubmitButton
-                onClick={() => {
-                  setPickerOpen(false)
-                  requestAnimationFrame(() => {
-                    document.querySelector<HTMLElement>('.tab-picker')?.focus()
-                    setSubmitOpen(true)
-                  })
-                }}
-              />
-            </div>
           </div>
         </div>
       )}
@@ -325,7 +302,7 @@ export function Directory() {
           <h3 className="sr-only">{tabLabel(tab)}</h3>
         )}
         <p className="sr-only" aria-live="polite">
-          {num(shownCount, lang)} {t(shownCount === 1 ? 'resultCount' : 'resultsCount')}
+          {num(serviceHits.length + officeHits.length, lang)} {t(serviceHits.length + officeHits.length === 1 ? 'resultCount' : 'resultsCount')}
         </p>
         {serviceHits.length > 0 && (
           <div className="svc-block">
@@ -358,9 +335,7 @@ export function Directory() {
           </div>
         )}
         {searching && officeHits.length > 0 && <h3 className="svc-heading">{t('officesHeading')}</h3>}
-        {submittedTab ? (
-          <SubmittedList formatDate={(iso) => formatCheckDate(iso, lang)} onSubmit={openSubmit} />
-        ) : officeHits.length === 0 && serviceHits.length === 0 ? (
+        {officeHits.length === 0 && serviceHits.length === 0 ? (
           <m.p className="dir-empty" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
             {searching ? t('noResults') : tab === 'bookmarked' ? t('noBookmarks') : t('noMatches')}
           </m.p>
@@ -374,23 +349,6 @@ export function Directory() {
           </ul>
         )}
       </div>
-      {!submittedTab && (
-        <div className="submit-cta">
-          <p>{t('submitMissing')}</p>
-          <SubmitButton onClick={openSubmit} />
-        </div>
-      )}
-      {submitOpen && (
-        <SubmitDialog
-          onClose={closeSubmit}
-          onView={() => {
-            setSubmitOpen(false)
-            setQuery('')
-            setTab('submitted')
-            requestAnimationFrame(() => scrollToRegistry({ focus: true }))
-          }}
-        />
-      )}
     </section>
   )
 }

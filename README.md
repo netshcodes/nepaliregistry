@@ -40,7 +40,7 @@ npm run lint
 
 ## Link submissions
 
-Visitors can submit a missing `.gov.np` link. Pending links appear in the **Submitted** tab as "Awaiting verification". The owner reviews them at `/review`, and approved links join the directory.
+Visitors can submit a missing `.gov.np` link from the card below the registry. Pending links appear under it in **User submitted, pending verification**. The owner reviews them at `/review`, and approved links join the directory.
 
 The API is a Cloudflare Worker (`worker/index.ts`) that serves `/api/*` next to the static site and stores submissions in D1 (`migrations/`).
 
