@@ -48,7 +48,7 @@ Keyword matching lives in `src/lib/fuzzy.ts`. It folds romanization variants (`c
 - The classifier is a TF-IDF model over character n-grams (3 to 5) with multinomial logistic regression across 75 offices. `src/lib/classifier/model.json` holds the weights and `src/lib/classifier/scorer.ts` runs it in the browser.
 - The model loads as a separate chunk, about 74 KB gzipped, the first time search is used. Until then, and if loading fails, search uses keywords alone.
 - Results are ranked with reciprocal rank fusion (`k = 60`). Exact matches of an office name, acronym or keyword stay on top.
-- The classifier is used only when its top prediction is at least 0.15. The query also needs at least two known n-grams, and either 20% of its n-grams must be known or the top prediction must lead the next by 0.45.
+- The classifier is used only when its top prediction is at least 0.15. The query also needs at least two known n-grams, and either 20% of its n-grams must be known or the top prediction must lead the next by 0.46.
 
 `npm run eval:search` compares keyword-only and fused search on the held-out queries in `scripts/search-eval/`. Add `-- --set short` for the short-query set or `-- --details` for each query.
 

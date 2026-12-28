@@ -10,6 +10,7 @@
     "test:lang": "node scripts/lang-switch.mjs",
     "make:og": "node scripts/make-og.mjs",
     "eval:search": "node scripts/search-eval/run.mjs",
+    "test:alias": "node scripts/alias-lookup.mjs",
     "preview": "vite preview",
     "test:submissions": "node scripts/dns-test.mjs && node scripts/no-db-test.mjs && node scripts/submissions-test.mjs",
     "dev:worker": "wrangler d1 migrations apply nepaliregistry-submissions --local && wrangler dev",
