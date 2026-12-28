@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { AnimatePresence } from 'motion/react'
+import { AnimatePresence, useReducedMotion } from 'motion/react'
 import * as m from 'motion/react-m'
 import { useApp, type ThemePref } from '../state'
 import { useFocusTrap } from '../lib/useFocusTrap'
@@ -19,14 +19,91 @@ export function Logo() {
   )
 }
 
+const TASKS = [
+  { en: 'Renew passport', ne: 'राहदानी नवीकरण' },
+  { en: 'Check PAN / tax', ne: 'प्यान / कर जाँच' },
+  { en: 'Get a driving license', ne: 'सवारी चालक अनुमतिपत्र' },
+  { en: 'Apply for Lok Sewa', ne: 'लोक सेवा आवेदन' },
+  { en: 'Find land records', ne: 'जग्गाको अभिलेख' },
+  { en: 'Visa & immigration', ne: 'भिसा र अध्यागमन' },
+]
+
+function NeedTo() {
+  const { t, lang, paletteOpen, setPaletteOpen } = useApp()
+  const modKey = useModKey()
+  const reduce = useReducedMotion()
+  const [i, setI] = useState(0)
+  const [focused, setFocused] = useState(false)
+
+  useEffect(() => {
+    if (reduce || focused || paletteOpen) return
+    const id = window.setInterval(() => {
+      if (!document.hidden) setI((n) => (n + 1) % TASKS.length)
+    }, 2400)
+    return () => window.clearInterval(id)
+  }, [reduce, focused, paletteOpen])
+
+  const task = TASKS[reduce ? 0 : i]
+
+  return (
+    <div className="need-to">
+      <span className="need-to-label" aria-hidden="true">
+        {t('navTasks')}
+      </span>
+      <div className="need-to-field">
+        <Icon name="search" size={17} className="need-to-icon" />
+        <input
+          type="search"
+          readOnly
+          className="need-to-input"
+          aria-label={`${t('navTasks')} ${t('searchLabel')} (${modKey} K)`}
+          aria-haspopup="dialog"
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          onClick={() => setPaletteOpen(true)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === 'ArrowDown') {
+              e.preventDefault()
+              setPaletteOpen(true)
+            } else if (e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey && e.key !== '/') {
+              e.preventDefault()
+              setPaletteOpen(true, e.key)
+            }
+          }}
+        />
+        <span className="need-to-roll" aria-hidden="true">
+          <AnimatePresence mode="popLayout" initial={false}>
+            <m.span
+              key={`${lang}-${task.en}`}
+              initial={{ y: '110%', opacity: 0 }}
+              animate={{ y: '0%', opacity: 1 }}
+              exit={{ y: '-110%', opacity: 0 }}
+              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {lang === 'ne' ? task.ne : task.en}
+            </m.span>
+          </AnimatePresence>
+        </span>
+        <kbd className="need-to-kbd" aria-hidden="true">
+          {modKey} K
+        </kbd>
+      </div>
+    </div>
+  )
+}
+
 export function Header() {
-  const { t } = useApp()
+  const { t, setPaletteOpen } = useApp()
   const [open, setOpen] = useState(false)
   const close = useCallback(() => setOpen(false), [])
 
   return (
     <header className="site-header" data-intro="header">
       <Logo />
+      <NeedTo />
+      <button type="button" className="icon-btn header-search" aria-label={t('navSearch')} onClick={() => setPaletteOpen(true)}>
+        <Icon name="search" size={20} />
+      </button>
       <button
         type="button"
         className="btn btn-primary btn-menu"
@@ -91,7 +168,6 @@ function MenuPanel({ onClose }: { onClose: () => void }) {
 
   const links: Array<[string, string]> = [
     ['#top', t('navHome')],
-    ['#tasks', t('navTasks')],
     ['#directory', t('navDirectory')],
     ['#directory?bookmarked', t('navBookmarks')],
     ['#how', t('navHow')],

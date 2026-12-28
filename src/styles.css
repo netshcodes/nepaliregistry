@@ -505,6 +505,121 @@ kbd {
   color: var(--ink-2);
 }
 
+.need-to {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 12px;
+}
+
+.need-to-label {
+  flex: none;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+:lang(ne) .need-to-label {
+  font-family: var(--font-ne-serif);
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+.need-to-field {
+  position: relative;
+  width: min(420px, 100%);
+  height: 44px;
+}
+
+.need-to-input {
+  width: 100%;
+  height: 100%;
+  padding: 0 64px 0 42px;
+  border-radius: 999px;
+  border: 1.5px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+
+.need-to-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.need-to-input:hover {
+  border-color: var(--ink);
+}
+
+.need-to-input:focus-visible {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+.need-to-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--ink-3);
+  pointer-events: none;
+}
+
+.need-to-roll {
+  position: absolute;
+  inset: 0 64px 0 42px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.need-to-roll > span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  will-change: transform;
+}
+
+.need-to-kbd {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+.header-search {
+  display: none;
+  margin-left: auto;
+}
+
+@media (max-width: 900px) {
+  .need-to-label {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .need-to {
+    display: none;
+  }
+
+  .header-search {
+    display: inline-grid;
+  }
+}
+
 .btn-menu {
   height: 44px;
   padding: 0 22px;
