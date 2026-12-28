@@ -556,7 +556,15 @@ kbd {
   color: var(--ink);
 }
 
+/* Each language copy carries its own icon, so the ⓘ always follows the visible text. */
+.disc-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
 .disclaimer-btn svg {
+  flex: none;
   opacity: 0.8;
 }
 
@@ -2686,20 +2694,21 @@ h1.stack {
 
 @media (max-width: 640px) {
   .site-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     padding: 16px;
     gap: 12px;
-    flex-wrap: nowrap;
     align-items: center;
   }
 
   .header-brand {
-    flex: 1;
     min-width: 0;
+    container: brand / inline-size;
   }
 
   .header-controls {
-    flex: none;
     gap: 8px;
+    margin-left: 0;
   }
 
   .logo {
@@ -2733,6 +2742,27 @@ h1.stack {
     max-width: calc(100vw - 64px);
   }
 
+  /* Narrow phones: the caption drops under the logo, then the type tightens, so it never runs under the chips. */
+  @container brand (max-width: 196px) {
+    .disclaimer {
+      margin-left: 0;
+    }
+
+    .disclaimer .tip {
+      left: 0;
+    }
+  }
+
+  @container brand (max-width: 156px) {
+    .logo-word {
+      font-size: 17px;
+    }
+
+    .disclaimer-btn {
+      font-size: 11.5px;
+    }
+  }
+
   .lang-toggle {
     display: none;
   }
@@ -2764,7 +2794,7 @@ h1.stack {
     cursor: pointer;
   }
 
-  .lang-switch > [lang='ne'] {
+  .lang-switch > [lang='ne']:not(.sr-only) {
     font-family: var(--font-ne);
     font-size: 16px;
   }

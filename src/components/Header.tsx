@@ -21,6 +21,7 @@ function Disclaimer() {
   const id = useId()
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLSpanElement>(null)
+  const openAtPress = useRef<boolean | null>(null)
 
   useEffect(() => {
     if (!open) return
@@ -46,14 +47,27 @@ function Disclaimer() {
         className="disclaimer-btn"
         aria-describedby={id}
         aria-expanded={open}
+        onPointerDown={() => (openAtPress.current = open)}
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          // A tap focuses (opening the tip) before it clicks; toggle from the state before the press.
+          const was = openAtPress.current ?? open
+          openAtPress.current = null
+          setOpen(!was)
+        }}
       >
         <span className="stack">
-          <Both k="independent" />
+          <Both
+            k="independent"
+            render={(text) => (
+              <span className="disc-label">
+                {text}
+                <Icon name="info" size={15} />
+              </span>
+            )}
+          />
         </span>
-        <Icon name="info" size={15} />
       </button>
       <span role="tooltip" id={id} className={open ? 'tip open' : 'tip'}>
         {t('bannerMore')}
@@ -83,8 +97,9 @@ function LangSwitch() {
   const { t, lang, setLang } = useApp()
   const other = lang === 'en' ? 'ne' : 'en'
   return (
-    <button type="button" className="lang-switch" lang={lang} aria-label={t('switchLang')} onClick={() => setLang(other)}>
-      <span key={other} lang={other} aria-hidden="true">
+    <button type="button" className="lang-switch" lang={lang} onClick={() => setLang(other)}>
+      <span className="sr-only">{t('switchLang')} </span>
+      <span key={other} lang={other}>
         {other === 'ne' ? 'ने' : 'EN'}
       </span>
     </button>
