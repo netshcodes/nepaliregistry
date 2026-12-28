@@ -1,0 +1,73 @@
+import { useRef } from 'react'
+import gsap from 'gsap'
+import { useGSAP } from '@gsap/react'
+import { useApp } from '../state'
+import { portals } from '../data/portals'
+import { num } from '../i18n'
+import { Icon } from './Icons'
+
+const WORD = 'NepaliRegistry'
+
+function Laurel({ flip = false }: { flip?: boolean }) {
+  return (
+    <svg width="26" height="64" viewBox="0 0 26 64" aria-hidden="true" focusable="false" style={flip ? { transform: 'scaleX(-1)' } : undefined}>
+      <path d="M20 4 C6 18 6 44 20 60" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      {[10, 18, 26, 34, 42, 50].map((y, i) => (
+        <ellipse key={y} cx={i < 3 ? 11 - i * 0.6 : 10 + (i - 3) * 0.8} cy={y} rx="6" ry="2.6" transform={`rotate(-38 ${10} ${y})`} fill="currentColor" />
+      ))}
+    </svg>
+  )
+}
+
+export function Footer() {
+  const { t, lang } = useApp()
+  const ref = useRef<HTMLElement>(null)
+  const live = portals.filter((p) => p.verified === 'http').length
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia()
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('.wordmark .ch', {
+          yPercent: 60,
+          opacity: 0,
+          stagger: 0.035,
+          ease: 'power4.out',
+          duration: 1,
+          scrollTrigger: { trigger: '.wordmark', start: 'top 92%', end: 'bottom 70%', scrub: 0.8 },
+        })
+      })
+      return () => mm.revert()
+    },
+    { scope: ref },
+  )
+
+  return (
+    <footer className="site-footer" ref={ref}>
+      <p className="wordmark">
+        <span className="sr-only">{WORD}</span>
+        {WORD.split('').map((c, i) => (
+          <span className="ch" key={i} aria-hidden="true">{c}</span>
+        ))}
+      </p>
+      <div className="foot-row">
+        <p className="foot-left">{t('footLeft')}</p>
+        <div className="foot-center">
+          <Laurel />
+          <p>{t('footCenter')}</p>
+          <Laurel flip />
+        </div>
+        <p className="foot-right">{t('footRight')}</p>
+      </div>
+      <div className="foot-links">
+        <a href="#how">{t('navHow')}</a>
+        <a href="https://github.com/netshcodes/nepaliregistry" target="_blank" rel="noopener noreferrer">
+          <Icon name="github" size={15} /> {t('source')}
+        </a>
+        <span className="foot-status">
+          <span className="dot" aria-hidden="true" /> {num(live, lang)} {t('footStatus')} · {num(portals.length - live, lang)} {t('footDns')}
+        </span>
+      </div>
+    </footer>
+  )
+}
