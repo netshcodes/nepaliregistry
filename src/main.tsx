@@ -19,6 +19,9 @@ if (canHydrate) {
       <App hydrating />
     </StrictMode>,
   )
+  // The hide rule is only for the pre-hydration flash. Leaving the marker on means the first
+  // switch to Nepali sets html lang=ne and hides the whole app.
+  container.removeAttribute('data-prerendered')
 } else {
   container.removeAttribute('data-prerendered')
   createRoot(container).render(

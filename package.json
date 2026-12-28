@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "lint": "oxlint",
+    "test:lang": "node scripts/lang-switch.mjs",
     "preview": "vite preview",
     "deploy": "wrangler deploy"
   },
@@ -27,6 +28,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "oxlint": "^1.98.0",
+    "playwright": "^1.66.1",
     "typescript": "~7.1.2",
     "vite": "^8.4.5",
     "wrangler": "^4.177.0"
