@@ -5,6 +5,7 @@ const SEALS = ['IRD', 'PSC', 'DoTM', 'NRB', 'ECN', 'SC', 'DoI', 'OAG', 'CIAA']
 
 export function About({ standalone = false }: { standalone?: boolean }) {
   const { t } = useApp()
+  const Title = standalone ? 'h2' : 'h3'
   return (
     <section className={`section about${standalone ? ' standalone' : ''}`} id="how" aria-labelledby={standalone ? 'page-title' : 'how-title'}>
       {!standalone && <h2 id="how-title" className="display-md center" data-reveal>{t('howTitle')}</h2>}
@@ -19,7 +20,7 @@ export function About({ standalone = false }: { standalone?: boolean }) {
           ))}
         </div>
         <div className="about-copy">
-          <h3 className="about-title">{t('how1Title')}</h3>
+          <Title className="about-title">{t('how1Title')}</Title>
           <p>{t('how1Body')}</p>
         </div>
       </div>
@@ -33,7 +34,7 @@ export function About({ standalone = false }: { standalone?: boolean }) {
           <span className="type-result">moha.gov.np</span>
         </div>
         <div className="about-copy">
-          <h3 className="about-title">{t('how2Title')}</h3>
+          <Title className="about-title">{t('how2Title')}</Title>
           <p>{t('how2Body')}</p>
         </div>
       </div>
@@ -44,7 +45,7 @@ export function About({ standalone = false }: { standalone?: boolean }) {
           <span className="lock-orb"><Icon name="lock" size={36} /></span>
         </div>
         <div className="about-copy">
-          <h3 className="about-title">{t('how3Title')}</h3>
+          <Title className="about-title">{t('how3Title')}</Title>
           <p>{t('how3Body')}</p>
         </div>
       </div>

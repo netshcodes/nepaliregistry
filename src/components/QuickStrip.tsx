@@ -25,7 +25,6 @@ export function QuickStrip() {
                 href={p.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${label}: ${lang === 'ne' ? p.nameNe : p.nameEn}, ${hostOf(p.url)} (${t('opensNewTab')})`}
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.97 }}
                 transition={spring.snappy}
@@ -34,9 +33,11 @@ export function QuickStrip() {
                   <Icon name={task.icon} size={22} />
                 </span>
                 <span className="task-label">{label}</span>
-                <span className={`task-alt ${lang === 'ne' ? '' : 'ne'}`}>{alt}</span>
+                <span className="sr-only">: {lang === 'ne' ? p.nameNe : p.nameEn},</span>
+                <span className={`task-alt ${lang === 'ne' ? '' : 'ne'}`} aria-hidden="true">{alt}</span>
                 <span className="task-foot">
                   <span className="task-host">{hostOf(p.url)}</span>
+                  <span className="sr-only"> ({t('opensNewTab')})</span>
                   <Icon name="arrowUpRight" size={18} className="task-arrow" />
                 </span>
               </m.a>

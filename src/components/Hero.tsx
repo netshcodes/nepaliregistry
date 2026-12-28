@@ -101,7 +101,6 @@ export function Hero() {
           <button
             type="button"
             className="hero-search"
-            aria-label={`${t('searchLabel')} (${modKey} K)`}
             aria-haspopup="dialog"
             onClick={() => openWith()}
             onKeyDown={(e) => {
@@ -112,6 +111,7 @@ export function Hero() {
             }}
           >
             <Icon name="search" size={20} className="hero-search-icon" />
+            <span className="sr-only">{`${t('searchLabel')} (${modKey} K)`}</span>
             <span className="hero-search-text" aria-hidden="true">
               {t('tryPrefix')}{' '}
               <span className="example-slot">

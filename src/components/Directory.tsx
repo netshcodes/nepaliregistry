@@ -145,6 +145,7 @@ export function Directory({ standalone = false }: { standalone?: boolean }) {
       </div>
 
       <div id="dir-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
+        {standalone && <h2 className="sr-only">{tabLabel(tab)}</h2>}
         <p className="sr-only" aria-live="polite">
           {num(visible.length, lang)} {t(visible.length === 1 ? 'resultCount' : 'resultsCount')}
         </p>
