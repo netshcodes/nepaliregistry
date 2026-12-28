@@ -10,6 +10,7 @@ import { search, searchServices } from '../lib/fuzzy'
 import { EASE_OUT, spring } from '../lib/motion'
 import { Both } from './Both'
 import { useFocusTrap } from '../lib/useFocusTrap'
+import { detailHref, Link } from '../lib/router'
 
 type Tab = Category | 'bookmarked'
 const TABS: Tab[] = ['ministry', 'service', 'constitutional', 'province', 'bookmarked']
@@ -302,14 +303,13 @@ export function Directory() {
                 const office = portalById.get(s.office)
                 return (
                   <li key={s.id} className="svc">
-                    <a className="svc-link" href={s.url} target="_blank" rel="noopener noreferrer">
+                    <Link className="svc-link" href={detailHref(s.slug)}>
                       <span className={lang === 'ne' ? 'ne' : undefined}>{lang === 'ne' ? s.nameNe : s.nameEn}</span>
-                      <span className="sr-only"> ({t('opensNewTab')})</span>
-                    </a>
+                    </Link>
                     <p className="svc-office">
                       {t('handledBy')}{' '}
                       {office ? (
-                        <a href={`#portal-${office.id}`}>{lang === 'ne' ? office.nameNe : office.nameEn}</a>
+                        <Link href={detailHref(office.id)}>{lang === 'ne' ? office.nameNe : office.nameEn}</Link>
                       ) : null}
                       <span className="svc-host" lang="en">{hostOf(s.url)}</span>
                     </p>
@@ -478,11 +478,9 @@ const Card = memo(function Card({ portal: p, order, flash, layout }: { portal: P
         </span>
       </div>
       <h3 className={`card-name ${lang === 'ne' ? 'ne' : ''}`}>
-        <a
+        <Link
           className="card-link"
-          href={p.url}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={detailHref(p.id)}
           aria-describedby={`desc-${p.id}`}
           onKeyDown={(e) => {
             if (e.metaKey || e.ctrlKey || e.altKey) return
@@ -497,8 +495,7 @@ const Card = memo(function Card({ portal: p, order, flash, layout }: { portal: P
           }}
         >
           {primary}
-          <span className="sr-only"> ({t('opensNewTab')})</span>
-        </a>
+        </Link>
       </h3>
       <p className={`card-alt ${lang === 'ne' ? '' : 'ne'}`} lang={lang === 'ne' ? 'en' : 'ne'}>{secondary}</p>
       <p className="card-desc" id={`desc-${p.id}`}>{desc}</p>

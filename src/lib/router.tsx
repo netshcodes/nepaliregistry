@@ -1,12 +1,36 @@
 import { createContext, useCallback, useContext, useEffect, useState, type AnchorHTMLAttributes, type MouseEvent, type ReactNode } from 'react'
+import { portalById } from '../data/portals'
+import { serviceBySlug } from '../data/services'
 
-export type Route = '/' | '/method'
-export const ROUTES: Route[] = ['/', '/method']
+/** A page path: '/', '/method', '/registry/<portal id or service slug>', or any other path (not found). */
+export type Route = string
+/** Pages with a fixed title; detail pages build theirs from the data. */
+export const ROUTES = ['/', '/method'] as const
 
-export const TITLES: Record<Route, string> = {
+export const TITLES: Record<string, string> = {
   '/': 'Nepali Registry: every official Government of Nepal website, one search away',
   '/method': 'How it works: how the directory is verified · Nepali Registry',
 }
+
+export const NOT_FOUND_TITLE = 'Page not found · Nepali Registry'
+
+/** "/registry/nrb/" -> "nrb"; null for any other path. */
+export function detailSlug(path: string): string | null {
+  const m = /^\/registry\/([^/]+)\/?$/.exec(path)
+  return m ? decodeURIComponent(m[1]) : null
+}
+
+export function titleFor(path: string): string {
+  if (TITLES[path]) return TITLES[path]
+  const slug = detailSlug(path)
+  const portal = slug ? portalById.get(slug) : undefined
+  if (portal) return `${portal.nameEn} · Nepali Registry`
+  const service = slug ? serviceBySlug.get(slug) : undefined
+  if (service) return `${service.nameEn} · Nepali Registry`
+  return NOT_FOUND_TITLE
+}
+
+export const detailHref = (slug: string) => `/registry/${slug}`
 
 /** The registry used to be its own page; old links such as /registry#portal-nrb now land on the homepage section. */
 export function legacyRegistryTarget(pathname: string, hash: string): string | null {
@@ -15,8 +39,7 @@ export function legacyRegistryTarget(pathname: string, hash: string): string | n
 }
 
 export function toRoute(pathname: string): Route {
-  const path = pathname.replace(/\/+$/, '') || '/'
-  return (ROUTES as string[]).includes(path) ? (path as Route) : '/'
+  return pathname.replace(/\/+$/, '') || '/'
 }
 
 interface RouterState {
@@ -45,7 +68,14 @@ export function RouterProvider({ initial, children }: { initial?: Route; childre
   }, [])
 
   useEffect(() => {
-    document.title = TITLES[route]
+    document.title = titleFor(route)
+    // Keep the canonical URL in step when moving between pages in place.
+    const slug = detailSlug(route)
+    const known = TITLES[route] || (slug && (portalById.has(slug) || serviceBySlug.has(slug)))
+    const canonical = `https://nepaliregistry.com${known ? route : '/'}`
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', known ? canonical : 'https://nepaliregistry.com/')
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', known ? canonical : 'https://nepaliregistry.com/')
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', titleFor(route))
   }, [route])
 
   const navigate = useCallback((href: string) => {

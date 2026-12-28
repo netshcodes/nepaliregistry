@@ -1,6 +1,6 @@
 /**
  * First-load language switch. Fresh storage, then the first switch in both directions,
- * on /, /method, and a detail route when one exists. Phone widths tap the language chip.
+ * on /, /method, and the office and service detail pages. Phone widths tap the language chip.
  *
  *   BASE=http://127.0.0.1:4173 node scripts/lang-switch.mjs
  *
@@ -22,7 +22,12 @@ async function detailRoute() {
 }
 
 const detail = await detailRoute()
-if (detail) routes.push(detail)
+if (!detail) {
+  console.log('FAIL detail route /registry/nrb is missing')
+  await browser.close()
+  process.exit(1)
+}
+routes.push(detail, '/registry/driving-licence')
 
 async function stateOf(page) {
   return page.evaluate(() => {

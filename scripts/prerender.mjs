@@ -4,7 +4,7 @@ import { dirname, resolve } from 'node:path'
 
 const SITE = 'https://nepaliregistry.com'
 const root = fileURLToPath(new URL('..', import.meta.url))
-const { render, ROUTES, TITLES } = await import(pathToFileURL(resolve(root, 'dist-ssr/entry-server.js')).href)
+const { render, PRERENDER, titleFor } = await import(pathToFileURL(resolve(root, 'dist-ssr/entry-server.js')).href)
 const template = readFileSync(resolve(root, 'dist/index.html'), 'utf8')
 const assets = readdirSync(resolve(root, 'dist/assets'))
 
@@ -18,19 +18,19 @@ const preload = [/^instrument-sans-latin-wght-normal-.*\.woff2$/, /^newsreader-l
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
-for (const route of ROUTES) {
-  const url = `${SITE}${route}`
-  const title = escape(TITLES[route])
+for (const route of PRERENDER) {
+  const url = `${SITE}${route === '/' ? '/' : route}`
+  const title = escape(titleFor(route))
   const html = template
     .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>\n    ${preload}`)
     .replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${url}"`)
     .replace(/<meta property="og:url" content="[^"]*"/, `<meta property="og:url" content="${url}"`)
     .replace(/<meta property="og:title" content="[^"]*"/, `<meta property="og:title" content="${title}"`)
-    .replace('<div id="root"></div>', `<div id="root" data-prerendered>${render(route)}</div>`)
+    .replace('<div id="root"></div>', `<div id="root" data-prerendered data-route="${route}">${render(route)}</div>`)
 
-  if (!html.includes('data-prerendered>')) throw new Error(`prerender ${route}: #root placeholder not found`)
+  if (!html.includes('data-prerendered')) throw new Error(`prerender ${route}: #root placeholder not found`)
   if (!html.includes(`<link rel="canonical" href="${url}"`)) throw new Error(`prerender ${route}: canonical not set`)
-  // `/registry/index.html` for directory-style hosts, `/registry.html` for clean-URL hosts and `vite preview`.
+  // `/registry/nrb/index.html` for directory-style hosts, `/registry/nrb.html` for clean-URL hosts and `vite preview`.
   const outs = route === '/' ? ['index.html'] : [`${route.slice(1)}/index.html`, `${route.slice(1)}.html`]
   for (const file of outs) {
     const out = resolve(root, 'dist', file)
@@ -66,5 +66,14 @@ for (const file of ['registry/index.html', 'registry.html']) {
   writeFileSync(out, redirect)
 }
 console.log('redirect /registry -> /#registry')
+
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${PRERENDER.map((route) => `  <url><loc>${SITE}${route === '/' ? '/' : route}</loc></url>`).join('\n')}
+</urlset>
+`
+writeFileSync(resolve(root, 'dist/sitemap.xml'), sitemap)
+writeFileSync(resolve(root, 'public/sitemap.xml'), sitemap)
+console.log(`sitemap ${PRERENDER.length} urls`)
 
 rmSync(resolve(root, 'dist-ssr'), { recursive: true, force: true })

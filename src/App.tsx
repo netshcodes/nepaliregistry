@@ -5,7 +5,8 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { AppProvider, useApp } from './state'
-import { RouterProvider, useRouter, type Route } from './lib/router'
+import { detailSlug, RouterProvider, useRouter, type Route } from './lib/router'
+import { Detail, NotFound } from './components/Detail'
 import { Hero } from './components/Hero'
 import { PageHero } from './components/PageHero'
 import { PassportFeature } from './components/Featured'
@@ -62,6 +63,7 @@ function RouteView({ route }: { route: Route }) {
           <About standalone />
         </>
       )}
+      {route !== '/' && route !== '/method' && (detailSlug(route) ? <Detail slug={detailSlug(route)!} /> : <NotFound />)}
       <FloatingSearch />
     </div>
   )

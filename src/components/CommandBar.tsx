@@ -11,7 +11,7 @@ import { categoryLabel, num } from '../i18n'
 import { useModKey } from '../lib/platform'
 import { Icon } from './Icons'
 import { spring } from '../lib/motion'
-import { useRouter } from '../lib/router'
+import { detailHref, useRouter } from '../lib/router'
 
 function Highlight({ text, query }: { text: string; query: string }) {
   const ranges = highlightRanges(text, query)
@@ -76,14 +76,14 @@ function Palette({ onClose }: { onClose: () => void }) {
   }, [active])
 
   const openPortal = (p: Portal) => {
-    window.open(p.url, '_blank', 'noopener,noreferrer')
     onClose()
+    navigate(detailHref(p.id))
   }
 
   const openItem = (item: Item) => {
     if (item.kind === 'portal') return openPortal(item.portal)
-    window.open(item.service.url, '_blank', 'noopener,noreferrer')
     onClose()
+    navigate(detailHref(item.service.slug))
   }
 
   const showInRegistry = (p: Portal) => {

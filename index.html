@@ -34,10 +34,44 @@
       html[lang='ne'] #root[data-prerendered] {
         visibility: hidden;
       }
+      /* A detail URL that was served the homepage fallback must not flash the homepage. */
+      html[data-route-miss] #root {
+        visibility: hidden;
+      }
     </style>
+    <script>
+      // Runs before #root is parsed. The homepage fallback for an unknown /registry/<slug>
+      // must be hidden as soon as that markup appears, before the browser paints it.
+      try {
+        var routePath = location.pathname.replace(/\/+$/, '') || '/'
+        var hideMismatch = function () {
+          var root = document.getElementById('root')
+          if (!root || !root.hasAttribute('data-prerendered')) return false
+          if ((root.getAttribute('data-route') || '/') !== routePath) {
+            document.documentElement.setAttribute('data-route-miss', '')
+          }
+          return true
+        }
+        if (!hideMismatch()) {
+          var watch = new MutationObserver(function () {
+            if (hideMismatch()) watch.disconnect()
+          })
+          watch.observe(document.documentElement, { childList: true, subtree: true })
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      try {
+        var path = location.pathname.replace(/\/+$/, '') || '/'
+        var root = document.getElementById('root')
+        if (root && root.getAttribute('data-prerendered') && (root.getAttribute('data-route') || '/') !== path) {
+          document.documentElement.setAttribute('data-route-miss', '')
+        }
+      } catch (e) {}
+    </script>
     <noscript>Nepali Registry needs JavaScript to search. Visit nepal.gov.np for the official government portal.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

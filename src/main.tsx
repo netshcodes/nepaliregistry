@@ -9,8 +9,12 @@ import App from './App'
 
 const container = document.getElementById('root')!
 const prerendered = container.hasAttribute('data-prerendered')
+const path = location.pathname.replace(/\/+$/, '') || '/'
+// Unknown /registry/<slug> URLs fall back to the homepage HTML on this host. Hydrating that
+// markup would flash the homepage, so those visits get a fresh render of the not-found page.
+const routeMatches = (container.dataset.route || '/') === path
 // The prerendered HTML is English; a visitor who chose Nepali gets a fresh client render instead.
-const canHydrate = prerendered && document.documentElement.lang !== 'ne'
+const canHydrate = prerendered && routeMatches && document.documentElement.lang !== 'ne'
 
 if (canHydrate) {
   hydrateRoot(
@@ -29,4 +33,5 @@ if (canHydrate) {
       <App />
     </StrictMode>,
   )
+  document.documentElement.removeAttribute('data-route-miss')
 }
