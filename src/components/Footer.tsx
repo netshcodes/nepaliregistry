@@ -63,6 +63,7 @@ export function Footer() {
       </div>
       <div className="foot-links">
         <Link href="/#registry">{t('navDirectory')}</Link>
+        <Link href="/map">{t('mapTitle')}</Link>
         <Link href="/method">{t('navHow')}</Link>
         <Link href="/#submit">{t('submitLink')}</Link>
         <a href="https://github.com/netshcodes/nepaliregistry" target="_blank" rel="noopener noreferrer">

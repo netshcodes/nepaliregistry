@@ -1,6 +1,11 @@
 import type { SVGProps } from 'react'
 
 const paths = {
+  map: 'M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15M15 6v15',
+  history: 'M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l3 2',
+  fit: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
+  plus: 'M5 12h14M12 5v14',
+  minus: 'M5 12h14',
   arrowRight: 'M5 12h14M13 6l6 6-6 6',
   arrowUpRight: 'M7 17 17 7M8 7h9v9',
   search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm9 16-4.35-4.35',

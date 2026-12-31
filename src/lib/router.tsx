@@ -8,11 +8,12 @@ import type { Lang } from '../i18n'
 /** A page path: '/', '/method', '/registry/<office id>', or any other path (not found). */
 export type Route = string
 /** Pages with a fixed title; detail pages build theirs from the data. */
-export const ROUTES = ['/', '/method'] as const
+export const ROUTES = ['/', '/method', '/map'] as const
 
 export const TITLES: Record<string, string> = {
   '/': 'Nepali Registry: every official Government of Nepal website, one search away',
   '/method': 'How it works: how the directory is verified · Nepali Registry',
+  '/map': 'Local government map · Nepali Registry',
   '/review': 'Review submissions · Nepali Registry',
 }
 

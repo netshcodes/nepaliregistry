@@ -50,6 +50,14 @@ const HOME = {
   },
 } as const
 
+const MAP = {
+  title: { en: 'Local government map · Nepali Registry', ne: 'स्थानीय तहको नक्सा · नेपाली रजिस्ट्री' },
+  description: {
+    en: 'Explore Nepal’s provinces, districts, municipalities and wards, open local government websites or look up a former VDC or municipal ward.',
+    ne: 'नेपालका प्रदेश, जिल्ला, स्थानीय तह र वडा नक्सामा हेर्नुहोस्। स्थानीय तहको वेबसाइट खोल्नुहोस् वा साबिकको गाविस वा नगरपालिकाको वडा खोज्नुहोस्।',
+  },
+}
+
 const METHOD = {
   title: {
     en: 'How it works: how the directory is verified · Nepali Registry',
@@ -139,7 +147,7 @@ function homeGraph(lang: Lang, url: string, title: string, description: string) 
   }
 }
 
-function methodGraph(lang: Lang, url: string, title: string, description: string) {
+function pageGraph(lang: Lang, url: string, title: string, description: string) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -156,7 +164,7 @@ function methodGraph(lang: Lang, url: string, title: string, description: string
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: BRAND[lang], item: abs(localizedPath('/', lang)) },
-          { '@type': 'ListItem', position: 2, name: METHOD.title[lang].split(' · ')[0], item: url },
+          { '@type': 'ListItem', position: 2, name: title.split(' · ')[0], item: url },
         ],
       },
     ],
@@ -216,10 +224,11 @@ export function seoFor(logical: string, lang: Lang): PageSeo {
     const description = HOME.description[lang]
     return { lang, logical: route, publicPath, url, title, description, robots: null, jsonLd: homeGraph(lang, url, title, description), indexable: true }
   }
-  if (route === '/method') {
-    const title = METHOD.title[lang]
-    const description = METHOD.description[lang]
-    return { lang, logical: route, publicPath, url, title, description, robots: null, jsonLd: methodGraph(lang, url, title, description), indexable: true }
+  if (route === '/method' || route === '/map') {
+    const page = route === '/map' ? MAP : METHOD
+    const title = page.title[lang]
+    const description = page.description[lang]
+    return { lang, logical: route, publicPath, url, title, description, robots: null, jsonLd: pageGraph(lang, url, title, description), indexable: true }
   }
   if (route === '/review') {
     return {

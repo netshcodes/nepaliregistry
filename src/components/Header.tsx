@@ -164,17 +164,22 @@ function ThemeToggle() {
 /** On phones the registry link leaves the top bar and sits under the page search instead. */
 export function MobileRegistryLink() {
   const { route } = useRouter()
+  const { t } = useApp()
   return (
-    <Link className="mobile-registry-link" href={route === '/' ? '#registry' : '/#registry'}>
-      <span className="stack">
-        <Both k="browseRegistry" />
-      </span>
-      <Icon name="arrowRight" size={16} />
-    </Link>
+    <nav className="mobile-links">
+      {route !== '/map' && <Link className="mobile-map" href="/map"><Icon name="map" size={18} />{t('mapShort')}</Link>}
+      <Link className="mobile-registry-link" href={route === '/' ? '#registry' : '/#registry'}>
+        <span className="stack">
+          <Both k={route === '/map' ? 'browseRegistry' : 'navDirectory'} />
+        </span>
+        <Icon name="arrowRight" size={16} />
+      </Link>
+    </nav>
   )
 }
 
 export function Header() {
+  const { t } = useApp()
   const { route } = useRouter()
   return (
     <header className="site-header" data-intro="header">
@@ -183,6 +188,11 @@ export function Header() {
         <Disclaimer />
       </div>
       <div className="header-controls">
+        {route !== '/map' && (
+          <Link className="header-map" href="/map" aria-label={t('mapTitle')}>
+            <Icon name="map" size={19} /><span>{t('mapShort')}</span>
+          </Link>
+        )}
         <Link className="btn btn-primary header-cta" href={route === '/' ? '#registry' : '/#registry'}>
           <span className="stack">
             <Both k="browseRegistry" />
