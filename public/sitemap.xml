@@ -25,6 +25,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/method" />
   </url>
   <url>
+    <loc>https://nepaliregistry.com/map</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/map" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/map" />
+  </url>
+  <url>
+    <loc>https://nepaliregistry.com/ne/map</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/map" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nepaliregistry.com/map" />
+  </url>
+  <url>
     <loc>https://nepaliregistry.com/registry/opmcm</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://nepaliregistry.com/registry/opmcm" />
     <xhtml:link rel="alternate" hreflang="ne" href="https://nepaliregistry.com/ne/registry/opmcm" />

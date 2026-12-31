@@ -5,29 +5,19 @@ import sharp from 'sharp'
 
 const src = process.argv[2] ?? 'assets/brand/nepaliregistry-logo.png'
 
-// The glass tile inside the artwork (measured from its rim highlight).
-const TILE = { left: 222, top: 230, width: 580, height: 564, radius: 96 }
-const SIDE = TILE.width
-const PAD_TOP = Math.round((SIDE - TILE.height) / 2)
-
-const mask = Buffer.from(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${SIDE}" height="${SIDE}"><rect x="0" y="${PAD_TOP}" width="${SIDE}" height="${TILE.height}" rx="${TILE.radius}" fill="#fff"/></svg>`,
-)
-
-const tile = await sharp(src)
-  .extract({ left: TILE.left, top: TILE.top - PAD_TOP, width: SIDE, height: SIDE })
-  .composite([{ input: mask, blend: 'dest-in' }])
-  .png()
-  .toBuffer()
+const tile = await sharp(src).png().toBuffer()
+const maskable = await sharp(tile).resize(384).extend({
+  top: 64, bottom: 64, left: 64, right: 64, background: '#1b366a',
+}).flatten({ background: '#1b366a' }).png().toBuffer()
 
 const png = (size, input = tile) => sharp(input).resize(size, size, { kernel: 'lanczos3' }).png({ compressionLevel: 9, palette: true, quality: 90, effort: 10 }).toBuffer()
 
 const out = 'public'
-await writeFile(`${out}/logo.webp`, await sharp(tile).resize(72, 72, { kernel: 'lanczos3' }).webp({ quality: 86, alphaQuality: 90, effort: 6 }).toBuffer())
+await writeFile(`${out}/logo.webp`, await sharp(tile).resize(192, 192, { kernel: 'lanczos3' }).webp({ quality: 86, alphaQuality: 90, effort: 6 }).toBuffer())
 await writeFile(`${out}/icon-192.png`, await png(192))
 await writeFile(`${out}/icon-512.png`, await png(512))
-await writeFile(`${out}/icon-maskable-512.png`, await png(512, await sharp(src).toBuffer()))
-await writeFile(`${out}/apple-touch-icon.png`, await sharp(src).resize(180, 180, { kernel: 'lanczos3' }).flatten({ background: '#0b1020' }).png({ compressionLevel: 9, palette: true, quality: 90, effort: 10 }).toBuffer())
+await writeFile(`${out}/icon-maskable-512.png`, await png(512, maskable))
+await writeFile(`${out}/apple-touch-icon.png`, await sharp(src).resize(180, 180, { kernel: 'lanczos3' }).flatten({ background: '#1b366a' }).png({ compressionLevel: 9, palette: true, quality: 90, effort: 10 }).toBuffer())
 
 // ICO with PNG-compressed 16, 32 and 48px entries.
 const sizes = [16, 32, 48]

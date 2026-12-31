@@ -10,7 +10,7 @@ import { chromium } from 'playwright'
 
 const BASE = process.env.BASE || 'http://127.0.0.1:4173'
 const chrome = process.env.CHROME || '/usr/local/bin/google-chrome'
-const routes = ['/', '/method']
+const routes = ['/', '/method', '/map']
 
 const browser = await chromium.launch({ executablePath: chrome, args: ['--no-sandbox'] })
 let failed = 0

@@ -17,6 +17,7 @@ import { PassportFeature } from './components/Featured'
 import { MatchDemo } from './components/MatchDemo'
 import { GumbaBackdrop } from './components/Gumba'
 import { Directory, isRegistryHash, scrollToRegistry } from './components/Directory'
+import { LocalMap } from './components/LocalMap'
 import { About } from './components/About'
 import { Footer } from './components/Footer'
 import { CommandBar } from './components/CommandBar'
@@ -68,8 +69,9 @@ function RouteView({ route }: { route: Route }) {
           <About standalone />
         </>
       )}
+      {route === '/map' && <LocalMap />}
       {route === '/review' && <Review />}
-      {route !== '/' && route !== '/method' && route !== '/review' && (detailSlug(route) ? <Detail slug={detailSlug(route)!} /> : <NotFound />)}
+      {route !== '/' && route !== '/method' && route !== '/map' && route !== '/review' && (detailSlug(route) ? <Detail slug={detailSlug(route)!} /> : <NotFound />)}
       <FloatingSearch />
     </div>
   )

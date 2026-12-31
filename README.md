@@ -7,6 +7,7 @@ Nepali Registry ([nepaliregistry.com](https://nepaliregistry.com)) is an indepen
 ## Features
 
 - **Search in three scripts.** The registry search box and the command bar (`/` or `Ctrl/⌘ K`) combine fuzzy keyword matching with an office classifier, so both short keywords and full questions find the right office.
+- **Local government map.** Select a province, district, municipality or ward, or look up an old VDC or municipal ward from 2011 or 2014. Each result links to its local government's website.
 - **Directory.** Category tabs with live counts (Ministries, Departments & agencies, Constitutional & Judicial Bodies, Provincial Governments, Bookmarked), a category sheet on small screens, and arrow-key grid navigation.
 - **Office pages.** Each office has a page at `/registry/<id>` with its online services, related subdomain sites, and the date it was last verified.
 - **Online services.** Services link straight to their application pages. Search shows them separately from offices, and service cards carry illustrations and sourced facts such as required documents, fees and processing time.
@@ -22,6 +23,7 @@ Nepali Registry ([nepaliregistry.com](https://nepaliregistry.com)) is an indepen
 | `/` | Homepage with search, the registry and the submission card |
 | `/ne`, `/ne/registry/<id>`, `/ne/method` | The same pages in Nepali |
 | `/registry/<id>` | Office page |
+| `/map`, `/ne/map` | Local government map and historical address lookup |
 | `/method` | How It Works |
 | `/review` | Private review queue for submissions |
 
@@ -38,6 +40,12 @@ Subdomain portals and services redirect to the office page that lists them.
 - `src/data/serviceArt.ts` maps services to the WebP illustrations in `public/service-art/`.
 
 No placeholder or guessed domains are included.
+
+## Local government map
+
+Open `/map` and select a region on the map or in the list. The search accepts English and Nepali names. The URL preserves selections, including old addresses. For example, `/map#old=2011&district=Kathmandu&area=Kirtipur+N.P.&ward=17` shows the mapping to Kirtipur Ward 9. The map draws present-day destinations. Selecting a former VDC highlights the wards it overlaps.
+
+The [map data notes](scripts/map/README.md) cover credits, limitations, rebuilding layers and identifying reused copies.
 
 ## Search
 
@@ -73,6 +81,8 @@ The Vite dev server serves the site only. To try link submissions locally, run t
 npm run build       # type-check, build and prerender into dist/
 npm run preview     # serve dist/ on http://localhost:4173
 npm run lint
+npm run test:map     # validate map layers, historical destinations and domain formats
+npm run test:map-ui  # run against preview, using the same BASE and CHROME as test:lang
 npm run eval:search
 ```
 
