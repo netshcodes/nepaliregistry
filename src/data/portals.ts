@@ -153,7 +153,7 @@ export const portals: Portal[] = [
     'passport, rahadani, raahadani, e-passport, epassport, mrp, passport renew, passport renewal, travel document',
     'Apply for, renew and track Nepali passports.',
     'राहदानीका लागि आवेदन, नवीकरण र स्थिति हेर्नुहोस्।'),
-  p('emrtds', 'service', 'https://emrtds.nepalpassport.gov.np', 'dns',
+  p('emrtds', 'service', 'https://online.nepalpassport.gov.np/', 'http',
     'e-Passport Online Application', 'ई-राहदानी अनलाइन आवेदन',
     'passport form, rahadani form, online passport, e-passport, emrtds, passport apply, passport renew',
     'Fill in the online pre-enrolment form for a new or renewed passport.',

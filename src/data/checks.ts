@@ -42,7 +42,7 @@ export const checks: Record<string, Check> = {
   'npc': { status: 'dns', checkedOn: '2026-12-27' },
   'nepal-portal': { status: 'http', checkedOn: '2026-12-27' },
   'passport': { status: 'http', checkedOn: '2026-12-27' },
-  'emrtds': { status: 'dns', checkedOn: '2026-12-27' },
+  'emrtds': { status: 'http', checkedOn: '2026-12-31' },
   'ird': { status: 'dns', checkedOn: '2026-12-27' },
   'ird-taxpayer': { status: 'http', checkedOn: '2026-12-27' },
   'dotm': { status: 'dns', checkedOn: '2026-12-27' },
